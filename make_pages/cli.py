@@ -23,6 +23,7 @@ import os
 import re
 import sys
 
+from .joomla_api import JoomlaAPIError
 from .data import (load_config, load_companion, name_maps, load_override,
                    slugify)
 from .armor import build_page as armor_page
@@ -269,7 +270,9 @@ def push_weapons(cfg, dry=False, only=None):
     if _use_old_images():
         wp = os.path.join(root, 'out', 'weapons', 'weapons-images.json')
         if os.path.exists(wp):
-            wmap = {x['alias']: x for x in json.load(open(wp, encoding='utf-8'))}
+            for x in json.load(open(wp, encoding='utf-8')):
+                # alias = имя нового файла без расширения
+                wmap[os.path.splitext(os.path.basename(x['new']))[0]] = x
     items = []
     for it in items_src:
         html = open(os.path.join(root, 'out', 'weapons', it['alias'] + '.html'),
