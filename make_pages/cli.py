@@ -113,29 +113,10 @@ def build_weapons(cfg):
 
 
 def cmd_push(cfg, sets, dry=False):
-    from .joomla_api import JoomlaAPI
-    site = os.environ.get('JOOMLA_SITE') or cfg.get('site')
-    token = os.environ.get('JOOMLA_TOKEN')
-    if not site or not token:
-        sys.exit('Нужны переменные окружения JOOMLA_SITE и JOOMLA_TOKEN '
-                 '(API-токен из профиля пользователя Joomla).')
-    made = cmd_build(cfg, sets)
-    api = JoomlaAPI(site, token)
-    for title, alias, path, html, set_key in made:
-        kind = 'power' if set_key in POWER_SETS else 'armor'
-        catid = cfg.cat_id(kind)
-        if not catid:
-            sys.exit('В config.json не указана категория categories.%s' % kind)
-        if dry:
-            print('[dry] %s -> категория %s' % (title, catid))
-            continue
-        status, art_id = api.upsert_article(title, alias, html, int(catid))
-        print('%s: %s (id %s, категория %s)' % (title, status, art_id, catid))
-
-
-def cmd_push(cfg, sets, dry=False):
     if getattr(sets, 'weapons', False):
-        return push_weapons(cfg, dry)
+        only = getattr(sets, 'only', None)
+        return push_weapons(cfg, dry,
+                            only=[a.strip() for a in only.split(',')] if only else None)
     from .joomla_api import JoomlaAPI
     site = os.environ.get('JOOMLA_SITE') or cfg.get('site')
     token = os.environ.get('JOOMLA_TOKEN')
@@ -156,10 +137,11 @@ def cmd_push(cfg, sets, dry=False):
         print('%s: %s (id %s, категория %s)' % (title, status, art_id, catid))
 
 
-def push_weapons(cfg, dry=False):
-    """Публикация всего оружия: категории ищутся на сайте по alias
-    (aliase совпадают со старым сайтом), материал — по alias в категории."""
-    from .joomla_api import JoomlaAPI
+def push_weapons(cfg, dry=False, only=None):
+    """Публикация оружия: категории ищутся на сайте по alias
+    (aliase совпадают со старым сайтом), материал — по alias в категории.
+    only — список alias для выборочной публикации."""
+    from .joomla_api import JoomlaAPI, JoomlaAPIError
     from .weapons import CAT_ALIAS
     site = os.environ.get('JOOMLA_SITE') or cfg.get('site')
     token = os.environ.get('JOOMLA_TOKEN')
@@ -168,6 +150,10 @@ def push_weapons(cfg, dry=False):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mf = os.path.join(root, 'out', 'weapons', 'weapons-push.json')
     items = json.load(open(mf, encoding='utf-8'))
+    if only:
+        items = [x for x in items if x['alias'] in set(only)]
+        if not items:
+            sys.exit('Ни один alias из --only не найден в weapons-push.json')
     api = JoomlaAPI(site, token)
     cat_ids = {}
     for a in sorted(set(CAT_ALIAS.values())):
@@ -180,17 +166,76 @@ def push_weapons(cfg, dry=False):
     if dry:
         print('[dry] страниц к публикации: %d' % len(items))
         return
-    ok = 0
+    # индекс существующих статей по alias (catid Joomla 5 API не отдаёт,
+    # поэтому кандидат обновляем «вслепую» — если он в другой категории,
+    # update перенесёт его в нужную; конфликт alias ловится отдельно)
+    index = {}
+    for a in api.iter_articles():
+        at = a['attributes']
+        index.setdefault(at.get('alias'), []).append(
+            (int(a['id']), at.get('created') or ''))
+    print('на сайте статей: %d' % sum(len(v) for v in index.values()))
+    RESTORE_FROM = '2026-12-01'   # реставрационные копии (затираем в корзину)
+    n_upd = n_new = n_trash = 0
+    fails = []
     for it in items:
-        status, art_id = api.upsert_article(it['title'], it['alias'],
-                                            open(os.path.join(root, 'out',
-                                                 'weapons', it['alias'] + '.html'),
-                                                 encoding='utf-8').read(),
-                                            cat_ids[it['cat_alias']])
-        ok += 1
-        if ok % 20 == 0:
-            print('  %d/%d …' % (ok, len(items)))
-    print('опубликовано: %d из %d' % (ok, len(items)))
+        alias = it['alias']
+        # НЕ использовать 'articletext' при обновлении: PATCH с ним
+        # обнуляет текст (Joomla 5 не парсит articletext в PATCH-пути).
+        # introtext+fulltext+'sppagebuilder':0 — SPPB перестаёт
+        # перехватывать рендер и статья показывает наш HTML.
+        attrs = {'title': it['title'], 'alias': alias,
+                 'introtext': open(os.path.join(root, 'out', 'weapons',
+                                               alias + '.html'),
+                                   encoding='utf-8').read(),
+                 'fulltext': '',
+                 'attribs': json.dumps({'sppagebuilder': '0',
+                                        'show_title': '1'}),
+                 'catid': cat_ids[it['cat_alias']], 'state': 1,
+                 'language': '*'}
+        cands = sorted(index.get(alias, []), key=lambda x: x[1])
+        if not cands:
+            api.create_article(attrs)
+            n_new += 1
+            print('%s: создан (id новый)' % it['title'])
+            continue
+        done = None
+        for cid, created in cands:
+            try:
+                api.update_article(cid, attrs)
+                done = cid
+                n_upd += 1
+                print('%s: обновлён id=%s (от %s)' % (it['title'], cid, created[:10]))
+                break
+            except JoomlaAPIError as e:
+                if 'same alias' not in str(e):
+                    fails.append({'title': it['title'], 'alias': alias,
+                                  'id': cid, 'error': str(e)[:200]})
+                    break
+        if done is None:
+            if not fails or fails[-1]['alias'] != alias:
+                fails.append({'title': it['title'], 'alias': alias,
+                              'id': None,
+                              'error': 'все кандидаты дали конфликт alias'})
+            continue
+        for cid, created in cands:
+            if cid != done and created >= RESTORE_FROM:
+                try:
+                    # смена alias (добавка -old-id) нужна, иначе конфликт
+                    # с только что обновлённой статьёй в той же категории
+                    api.update_article(cid, {'state': -2,
+                                             'alias': '%s-old-%d' % (alias, cid),
+                                             'catid': cat_ids[it['cat_alias']]})
+                    n_trash += 1
+                    print('   дубликат id=%s (от %s) -> корзина' % (cid, created[:10]))
+                except JoomlaAPIError as e:
+                    print('   дубликат id=%s НЕ убран: %s' % (cid, str(e)[:80]))
+    json.dump(fails, open(os.path.join(root, 'out', 'weapons',
+                                       'weapons-push-fails.json'), 'w',
+                          encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('опубликовано: %d из %d (обновлено %d, создано %d, '
+          'дубликатов в корзину %d, ошибок %d -> weapons-push-fails.json)'
+          % (n_upd + n_new, len(items), n_upd, n_new, n_trash, len(fails)))
 
 
 def main(argv=None):
@@ -208,6 +253,8 @@ def main(argv=None):
         if name == 'push':
             p.add_argument('--dry', action='store_true',
                            help='собрать и показать план, не отправлять')
+            p.add_argument('--only', default=None,
+                           help='опубликовать только эти alias (через запятую)')
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     if args.cmd == 'build':

@@ -89,7 +89,9 @@ class JoomlaAPI:
         return resp['data']['attributes']
 
     def update_article(self, art_id, attrs):
-        resp = self._req('PUT', '/content/articles/%d' % art_id, attrs)
+        # PUT /content/articles/{id} на этом сайте (Joomla 5) даёт 404 —
+        # частичное обновление через PATCH работает штатно
+        resp = self._req('PATCH', '/content/articles/%d' % art_id, attrs)
         return resp['data']['attributes']
 
     def upsert_article(self, title, alias, articletext, catid, state=1, language='*'):
@@ -101,3 +103,35 @@ class JoomlaAPI:
             return ('updated', updated['id'])
         created = self.create_article(attrs)
         return ('created', created['id'])
+
+    # ------------------------------------------------------------- media ----
+    def upload_file(self, dest_dir, name, data):
+        """Загрузка файла в media. dest_dir вида '/images/weapons'.
+        data — bytes; для overwrite используется PUT на тот же путь."""
+        import base64
+        import urllib.parse
+        b64 = base64.b64encode(data).decode('ascii')
+        q = '?path=' + urllib.parse.quote(dest_dir)
+        try:
+            self._req('POST', '/content/media/files' + q,
+                      {'name': name, 'content': b64})
+            return 'created'
+        except JoomlaAPIError as e:
+            if e.status in (400, 409, 422):  # уже существует -> перезапись
+                self._req('PUT', '/content/media/files%s&name=%s'
+                          % (q, urllib.parse.quote(name)),
+                          {'name': name, 'content': b64})
+                return 'updated'
+            raise
+
+    def ensure_dir(self, path):
+        """Создаёт папку в media, если её нет (parent уже существует)."""
+        import urllib.parse
+        parent, _, name = path.rstrip('/').rpartition('/')
+        try:
+            self._req('POST', '/content/media/directories?path=' +
+                      urllib.parse.quote(parent or '/'),
+                      {'name': name, 'path': parent or '/'})
+        except JoomlaAPIError as e:
+            if e.status not in (400, 409, 422):
+                raise
