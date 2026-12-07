@@ -11,16 +11,18 @@
    Вариантные таблицы на мобильном НЕ транспонируются.
    ============================================================================ */
 
-/* --- bootstrap-сетка (самодостаточное подмножество) --- */
-.container{width:100%;padding:0 15px;margin:0 auto}
-@media(min-width:1200px){.container{max-width:1140px}}
-.row{display:flex;flex-wrap:wrap;margin:-15px}
-.row>*{width:100%;padding:15px}
-@media(min-width:768px){.col-md-6{flex:0 0 50%;max-width:50%}}
+/* --- bootstrap-сетка (самодостаточное подмножество; скоуп .catalog,
+   чтобы не конфликтовать с сеткой шаблона сайта) --- */
+.catalog *,.catalog *::before,.catalog *::after{box-sizing:border-box}
+.catalog .container{width:100%;padding:0 15px;margin:0 auto}
+@media(min-width:1200px){.catalog .container{max-width:1140px}}
+.catalog .row{display:flex;flex-wrap:wrap;margin:-15px}
+.catalog .row>*{width:100%;padding:15px}
+@media(min-width:768px){.catalog .col-md-6{flex:0 0 50%;max-width:50%}}
 @media(min-width:992px){
-.col-lg-5{flex:0 0 41.6667%;max-width:41.6667%}
-.col-lg-6{flex:0 0 50%;max-width:50%}
-.col-lg-7{flex:0 0 58.3333%;max-width:58.3333%}}
+.catalog .col-lg-5{flex:0 0 41.6667%;max-width:41.6667%}
+.catalog .col-lg-6{flex:0 0 50%;max-width:50%}
+.catalog .col-lg-7{flex:0 0 58.3333%;max-width:58.3333%}}
 
 /* --- база (в границах каталога; body обслуживает шаблон сайта) --- */
 .catalog img{max-width:100%;height:auto}

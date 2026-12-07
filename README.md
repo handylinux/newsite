@@ -69,21 +69,73 @@ Python 3.8+, зависимостей нет (только стандартна�
 
 ```bash
 # 1. companion-репозиторий рядом (или указать repo_dir в config.json)
-git clone <companion-репозиторий> ../fallout-2d20-site
+git clone https://github.com/rpg-companios/Fallout-2d20-companion.git ../Fallout-2d20-companion
 
 # 2. конфиг
 cp config.example.json config.json   # поправить repo_dir, категории
 
 # 3. сборка в статичные файлы (смотрим глазами перед отправкой)
 python -m make_pages build --set x01 --set leatherArmor
-python -m make_pages build --all-power --all-armor   # всё
-# -> out/<alias>.html
+python -m make_pages build --all-power --all-armor   # вся броня
+python -m make_pages build --weapons                 # всё оружие (140 страниц)
+# -> out/<alias>.html, out/weapons/<alias>.html
 
 # 4. публикация через Joomla API
 JOOMLA_SITE=https://ваш-сайт JOOMLA_TOKEN=<API-токен> \
     python -m make_pages push --set x01
+JOOMLA_SITE=… JOOMLA_TOKEN=… python -m make_pages push --weapons
 #   --dry  — собрать и показать план, ничего не отправляя
 ```
+
+## Оружие (конвейер)
+
+```bash
+# 1. (разово, при обновлении дампа) извлечение из дампа старого сайта:
+python3 tools/extract_weapons_dump.py /путь/c54016_fallout_2d20_ru.sql
+#   -> overrides/weapons-dump.json (143 статьи, 140 оружий, 744 мод-спойлера;
+#      лендинги категорий отсеиваются; токены {/CD}/{Термин} 1:1, дубли
+#      тултипов вырезаны словарём datacache/rereplacer-70.sql)
+
+# 2. сборка: python -m make_pages build --weapons
+#    -> out/weapons/*.html + weapons-push.json (манифест)
+#       + weapons-mismatch.json (сверка цифр с companion)
+#       + weapons-missing-terms.json (термины вне ReReplacer)
+#       + weapons-images.json (карта старая->новая картинка)
+
+# 3. sql/73_weapons_categories.sql — выполнить в базе (алиасы категорий
+#    как на старом сайте: snaryazhenie -> strelkovoe-oruzhie, vzryvchatka, ...)
+
+# 4. картинки: old images/* -> images/weapons/<alias>.<ext> (карта в
+#    weapons-images.json); отсутствующие — с fandom по названию.
+
+# 5. публикация: python -m make_pages push --weapons
+#    (категории ищутся по alias, статьи — idempotent по alias+catid;
+#     ЗАТИРАЮТ содержимое существующих материалов — решено пользователем)
+```
+
+Терминология: push оружия идёт ПОСЛЕ активации правил ReReplacer (sql/70):
+в текстах страниц токены `{/CD}` (боевой кубик) и `{Термин}` (тултип).
+Новые термины, которых нет в sql/70, — `out/weapons/weapons-missing-terms.json`.
+
+## CSS и JS для сайта (подключить один раз)
+
+В статье НЕТ ни `<style>`, ни `<script>` — вся стилизация в двух файлах,
+они встраиваются в шаблон (например, Helix: custom CSS/JS, или любым
+способом «переназначения»). Подключать на ВСЕХ страницах каталога
+(или в шаблоне глобально — классы уникальны, конфликтов нет):
+
+- `assets/catalog.css` — стили каталога. Скоуплен под `.catalog`
+  (обёртка есть в каждой статье), bootstrap-сетка самодостаточна:
+  при наличии на сайте bootstrap v5 его сетка не конфликтует —
+  правила каталога специфичнее.
+- `assets/catalog.js` — поведение: табы (fade 150ms), аккордеоны
+  (slide 400ms, максимум 1 открыт в панели), мобильная транспонировка
+  мод-таблиц (<768px). Не зависит от jQuery. Вешается автоматически по
+  классам — инициализации не требует. Подключать в шаблоне (defer).
+
+Требование к контент-фильтрам Joomla: группа, под которой публикуются
+материалы, не должна вырезать `div/table/button/data-*` (у super admin
+фильтрации нет по умолчанию).
 
 ## Настройка Joomla (один раз)
 
@@ -132,6 +184,7 @@ API-клиент их не трогает.
 | Препараты | 33 записи RU («Стимулятор», «Аддиктол», …) | consumables/chems + chems-ru |
 | Журналы | 95 записей RU | consumables/magazines |
 | Одежда | 3 записи (в companion мало — одежда из книги) | equipment/clothes |
+| **Оружие** | **140 страниц собрано 1:1 со старого сайта** (744 мод-таблицы; Гладкоствол = эталон v3) | дамп (overrides/weapons-dump.json) + companion для сверки |
 | Качества/эффекты оружия | 42 RU-имени («Вплотную», «Порочный», «Ненадежное»…) | system/qualities + damageEffects |
 
 Известное расхождение источников: в helper-репо (Fallout-2d20-helper)

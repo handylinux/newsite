@@ -64,6 +64,20 @@ class JoomlaAPI:
                 return
             offset += limit
 
+    def find_category(self, alias):
+        """Категория com_content по alias (для push: id на целевом сайте)."""
+        offset = 0
+        while True:
+            resp = self._req('GET', '/content/categories?page[limit]=100&page[offset]=%d' % offset)
+            data = resp.get('data') or []
+            for item in data:
+                a = item.get('attributes', {})
+                if a.get('alias') == alias and a.get('published', 1) != -2:
+                    return a
+            if len(data) < 100:
+                return None
+            offset += 100
+
     def find_article(self, catid, alias):
         for item in self.iter_articles(catid):
             if item['attributes'].get('alias') == alias:

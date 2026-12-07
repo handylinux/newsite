@@ -18,6 +18,7 @@ cli.py — командный интерфейс.
   Путь к companion-репозиторию — repo_dir в config.json или env F2D20_REPO.
 """
 import argparse
+import json
 import os
 import sys
 
@@ -52,6 +53,8 @@ def collect_sets(args):
 
 
 def cmd_build(cfg, sets):
+    if getattr(sets, 'weapons', False):
+        return build_weapons(cfg)
     D = load_companion(cfg)
     maps = name_maps(D)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +70,46 @@ def cmd_build(cfg, sets):
         made.append((title, alias, path, html, s))
         print('%-28s -> %s (%d КБ)' % (title, path, len(html.encode('utf-8')) // 1024))
     return made
+
+
+def build_weapons(cfg):
+    """Все страницы оружия: out/weapons/<alias>.html + weapons-push.json."""
+    from .data import load_companion
+    from .weapons import build_all, CAT_ALIAS
+    D = load_companion(cfg)
+    pages, unmatched, matched_n = build_all(D, cfg)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out_dir = os.path.join(root, 'out', 'weapons')
+    os.makedirs(out_dir, exist_ok=True)
+    manifest = []
+    for html, info in pages:
+        path = os.path.join(out_dir, info['alias'] + '.html')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(html)
+        manifest.append({k: info[k] for k in ('title', 'alias', 'cat_alias',
+                                              'image_old', 'image_new')})
+    json.dump(manifest, open(os.path.join(out_dir, 'weapons-push.json'), 'w',
+                             encoding='utf-8'), ensure_ascii=False, indent=1)
+    mism = [{'title': i['title'], 'alias': i['alias'], 'mismatch': i['mismatch']}
+            for h, i in pages if i.get('mismatch')]
+    json.dump(mism, open(os.path.join(out_dir, 'weapons-mismatch.json'), 'w',
+                         encoding='utf-8'), ensure_ascii=False, indent=1)
+    imgs = [{'old': i['image_old'], 'new': i['image_new'], 'title': i['title']}
+            for h, i in pages if i['image_old']]
+    json.dump(imgs, open(os.path.join(out_dir, 'weapons-images.json'), 'w',
+                         encoding='utf-8'), ensure_ascii=False, indent=1)
+    from .weapons import missing_terms
+    mt = missing_terms(pages)
+    json.dump(mt, open(os.path.join(out_dir, 'weapons-missing-terms.json'), 'w',
+                       encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('оружия: %d | сопоставлено с companion: %d | без пары: %d'
+          % (len(pages), matched_n, len(unmatched)))
+    if unmatched:
+        print('  БЕЗ ПАРЫ:', '; '.join(unmatched))
+    print('  расхождений цифр: %d -> out/weapons/weapons-mismatch.json' % len(mism))
+    print('  картинок к переносу: %d -> out/weapons/weapons-images.json' % len(imgs))
+    print('  терминов вне ReReplacer: %d -> weapons-missing-terms.json' % len(mt))
+    return pages
 
 
 def cmd_push(cfg, sets, dry=False):
@@ -90,6 +133,66 @@ def cmd_push(cfg, sets, dry=False):
         print('%s: %s (id %s, категория %s)' % (title, status, art_id, catid))
 
 
+def cmd_push(cfg, sets, dry=False):
+    if getattr(sets, 'weapons', False):
+        return push_weapons(cfg, dry)
+    from .joomla_api import JoomlaAPI
+    site = os.environ.get('JOOMLA_SITE') or cfg.get('site')
+    token = os.environ.get('JOOMLA_TOKEN')
+    if not site or not token:
+        sys.exit('Нужны переменные окружения JOOMLA_SITE и JOOMLA_TOKEN '
+                 '(API-токен из профиля пользователя Joomla).')
+    made = cmd_build(cfg, sets)
+    api = JoomlaAPI(site, token)
+    for title, alias, path, html, set_key in made:
+        kind = 'power' if set_key in POWER_SETS else 'armor'
+        catid = cfg.cat_id(kind)
+        if not catid:
+            sys.exit('В config.json не указана категория categories.%s' % kind)
+        if dry:
+            print('[dry] %s -> категория %s' % (title, catid))
+            continue
+        status, art_id = api.upsert_article(title, alias, html, int(catid))
+        print('%s: %s (id %s, категория %s)' % (title, status, art_id, catid))
+
+
+def push_weapons(cfg, dry=False):
+    """Публикация всего оружия: категории ищутся на сайте по alias
+    (aliase совпадают со старым сайтом), материал — по alias в категории."""
+    from .joomla_api import JoomlaAPI
+    from .weapons import CAT_ALIAS
+    site = os.environ.get('JOOMLA_SITE') or cfg.get('site')
+    token = os.environ.get('JOOMLA_TOKEN')
+    if not site or not token:
+        sys.exit('Нужны переменные окружения JOOMLA_SITE и JOOMLA_TOKEN.')
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    mf = os.path.join(root, 'out', 'weapons', 'weapons-push.json')
+    items = json.load(open(mf, encoding='utf-8'))
+    api = JoomlaAPI(site, token)
+    cat_ids = {}
+    for a in sorted(set(CAT_ALIAS.values())):
+        cat = api.find_category(a)
+        if cat is None:
+            sys.exit('На сайте нет категории с alias "%s" — сначала '
+                     'sql/73_weapons_categories.sql' % a)
+        cat_ids[a] = int(cat['id'])
+        print('категория %s -> id %s' % (a, cat['id']))
+    if dry:
+        print('[dry] страниц к публикации: %d' % len(items))
+        return
+    ok = 0
+    for it in items:
+        status, art_id = api.upsert_article(it['title'], it['alias'],
+                                            open(os.path.join(root, 'out',
+                                                 'weapons', it['alias'] + '.html'),
+                                                 encoding='utf-8').read(),
+                                            cat_ids[it['cat_alias']])
+        ok += 1
+        if ok % 20 == 0:
+            print('  %d/%d …' % (ok, len(items)))
+    print('опубликовано: %d из %d' % (ok, len(items)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='make_pages')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -99,6 +202,8 @@ def main(argv=None):
                        help='ключ сета (x01, leatherArmor, t45, ...)')
         p.add_argument('--all-power', action='store_true')
         p.add_argument('--all-armor', action='store_true')
+        p.add_argument('--weapons', action='store_true',
+                       help='всё оружие (дамп -> наш формат)')
         p.add_argument('--config', default=None)
         if name == 'push':
             p.add_argument('--dry', action='store_true',

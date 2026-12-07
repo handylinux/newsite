@@ -166,7 +166,8 @@ def build_article(title, img_src, parts_html, descr=None,
         rows.append(VARS_ROW % (variants[0], variants[1] or ''))
     for m_title, m_html in (mods or []):
         rows.append(MODS_ROW % (esc(m_title), m_html))
-    return '<div class="container">\n' + ''.join(rows) + '</div>\n'
+    return ('<div class="catalog"><div class="container">\n' + ''.join(rows) +
+            '</div></div>\n')
 
 def build_weapon_article(title, img_src, hstat_html, descr=None,
                          notes=None, mods=None):
@@ -188,4 +189,5 @@ def build_weapon_article(title, img_src, hstat_html, descr=None,
         rows.append(NOTE_ROW % (esc(n_title), esc(n_text)))
     for m_title, m_html in (mods or []):
         rows.append(MODS_ROW % (esc(m_title), m_html))
-    return '<div class="container">\n' + ''.join(rows) + '</div>\n'
+    return ('<div class="catalog"><div class="container">\n' + ''.join(rows) +
+            '</div></div>\n')
