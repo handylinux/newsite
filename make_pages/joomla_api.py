@@ -105,33 +105,55 @@ class JoomlaAPI:
         return ('created', created['id'])
 
     # ------------------------------------------------------------- media ----
+    def _media_path(self, path):
+        """media-адаптер сайта корнем считает /images: путь сайта
+        '/images/weapons' в API = '/weapons'; '/images/x.png' -> '/x.png'."""
+        p = path.rstrip('/')
+        return p[len('/images'):] if p.startswith('/images') else p
+
     def upload_file(self, dest_dir, name, data):
-        """Загрузка файла в media. dest_dir вида '/images/weapons'.
-        data — bytes; для overwrite используется PUT на тот же путь."""
+        """Загрузка файла в media. dest_dir — путь САЙТА вида '/images/weapons'.
+        Перезапись — PUT на полный путь файла в терминах адаптера.
+        Маршруты webservices-media: /media/files, /media/directories."""
         import base64
         import urllib.parse
         b64 = base64.b64encode(data).decode('ascii')
-        q = '?path=' + urllib.parse.quote(dest_dir)
+        d = self._media_path(dest_dir)
+        q = '?path=' + urllib.parse.quote(d or '/')
         try:
-            self._req('POST', '/content/media/files' + q,
-                      {'name': name, 'content': b64})
+            self._req('POST', '/media/files' + q, {'name': name, 'content': b64})
             return 'created'
         except JoomlaAPIError as e:
             if e.status in (400, 409, 422):  # уже существует -> перезапись
-                self._req('PUT', '/content/media/files%s&name=%s'
-                          % (q, urllib.parse.quote(name)),
+                self._req('PUT', '/media/files?path=%s'
+                          % urllib.parse.quote((d + '/' + name) if d else '/' + name),
                           {'name': name, 'content': b64})
                 return 'updated'
             raise
 
     def ensure_dir(self, path):
-        """Создаёт папку в media, если её нет (parent уже существует)."""
+        """Создаёт папку в media, если её нет (path — путь сайта)."""
         import urllib.parse
-        parent, _, name = path.rstrip('/').rpartition('/')
+        p = self._media_path(path)
+        parent, _, name = p.rstrip('/').rpartition('/')
         try:
-            self._req('POST', '/content/media/directories?path=' +
+            self._req('POST', '/media/directories?path=' +
                       urllib.parse.quote(parent or '/'),
-                      {'name': name, 'path': parent or '/'})
+                      {'name': name})
         except JoomlaAPIError as e:
             if e.status not in (400, 409, 422):
                 raise
+
+    def file_exists(self, full_path):
+        """Есть ли файл/папка в media (full_path — путь сайта '/images/...')."""
+        import urllib.parse
+        p = self._media_path(full_path)
+        parent, _, name = p.rstrip('/').rpartition('/')
+        try:
+            r = self._req('GET', '/media/files?path=' + urllib.parse.quote(parent or '/'))
+            for it in (r.get('data') or []):
+                if it.get('attributes', {}).get('name') == name:
+                    return True
+        except JoomlaAPIError:
+            return False
+        return False

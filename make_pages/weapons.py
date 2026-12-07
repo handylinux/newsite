@@ -124,7 +124,7 @@ def build_page(D, cfg, rec, matched=None):
     if ext == 'jpeg':
         ext = 'jpg'
     alias = slugify(title)
-    img = 'images/weapons/%s.%s' % (alias, ext)
+    img = '/images/weapons/%s.%s' % (alias, ext)
 
     hstat_html = render_hstat(hero)
 

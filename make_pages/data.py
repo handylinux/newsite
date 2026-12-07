@@ -53,7 +53,7 @@ class Config(dict):
 
     @property
     def images_base(self):
-        return self.get('images_base', 'images/armor')
+        return self.get('images_base', '/images/armor')
 
     def cat_id(self, kind):
         return (self.get('categories') or {}).get(kind)
@@ -199,4 +199,6 @@ def slugify(title):
 
 
 def image_src(cfg, slug):
-    return '%s/%s.png' % (cfg.images_base, slug)
+    # ведущий слеш обязателен: страницы живут на вложенных URL (/oruzhie/…),
+    # относительный src на них ищет файл не в том месте
+    return '/%s/%s.png' % (cfg.images_base.lstrip('/'), slug)
