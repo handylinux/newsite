@@ -19,6 +19,22 @@ companion-репозитория (`data/companion/equipment` + i18n `ru-RU`) в
 - Данные 1:1 с источником: секции/таблицы рисуются только то, что есть
   в данных; русские тексты книги/старого сайта кладутся в `overrides/`.
 
+## Источники данных
+
+- **Companion (основной, данные + переводы)**: `rpg-companios/Fallout-2d20-companion`
+  — `modules/fallout/data/…` + `modules/fallout/i18n/ru-RU/data/…`. Есть всё:
+  оружие/моды/броня/СБ, **качества и эффекты оружия (RU)**, consumables
+  (еда 78 / напитки 22 / препараты 33 / журналы 95), одежда, общий товар.
+  Понимает оба расклада (новый `modules/fallout` и старый `data/companion`).
+- `datacache/` — мини-копия переводов (качества/эффекты/consumables/одежда)
+  на случай недоступности клона; /tmp не переживает перезапуск сессии.
+- **helper (только PA-моды)**: `handylinux/Fallout-2d20-helper` — fr-тексты
+  модов; русские тексты PA-модов берём из книги/старого сайта (overrides).
+
+```bash
+git clone https://github.com/rpg-companios/Fallout-2d20-companion.git ../Fallout-2d20-companion
+```
+
 ## Структура
 
 ```
@@ -41,6 +57,8 @@ overrides/             данные сверх companion (наши русски�
   pa_system_mods_ru.json   21 системный мод (старый сайт = книга)
   x01.json                 X-01: описание, плашки, 6 обшивок, 20 Mk
   leatherArmor.json        кожаная: карточки/варианты/17 модов (v9)
+datacache/             переводы системных словарей (страховка):
+                       качества/эффекты RU, consumables-ru, одежда, имена оружия
 out/                   собранные страницы (build), в git не входит
 config.example.json    образец конфига (скопировать в config.json)
 ```
@@ -109,6 +127,12 @@ API-клиент их не трогает.
 | X-01 | полная (3 секции модов, 47 модов, 2 плашки) | companion + книга (overrides) |
 | Кожаная | полная (17 модов, варианты) | overrides (v9) |
 | Остальные силовые/обычные | каркас + карточки + варианты | companion (моды — следующими overrides) |
+| Еда | 78 записей RU в companion (старый сайт: 77) | consumables/food + food-ru |
+| Напитки | 22 записи RU («Нюка-Кола», …) | consumables/drinks + drinks-ru |
+| Препараты | 33 записи RU («Стимулятор», «Аддиктол», …) | consumables/chems + chems-ru |
+| Журналы | 95 записей RU | consumables/magazines |
+| Одежда | 3 записи (в companion мало — одежда из книги) | equipment/clothes |
+| Качества/эффекты оружия | 42 RU-имени («Вплотную», «Порочный», «Ненадежное»…) | system/qualities + damageEffects |
 
 Известное расхождение источников: в helper-репо (Fallout-2d20-helper)
 вес улучшений Mk и обшивок вдвое меньше книжного — источник истины
