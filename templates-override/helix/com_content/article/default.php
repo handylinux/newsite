@@ -53,9 +53,21 @@ $isNotPublishedYet = $this->item->publish_up > $currentDate;
 $isExpired         = !is_null($this->item->publish_down) && $this->item->publish_down < $currentDate;
 
 // ===== Каталог: страница каталога = в тексте есть наш заголовок id="own-title".
-// Для неё скрываем Joomla-заголовок (наш уже есть в контенте) и готовим
-// кнопку «Назад в категорию» в стиле штатных «Вперед/Назад» =====
-$isCatalog   = strpos((string) ($this->item->text ?? ''), 'id="own-title"') !== false;
+// Опция show_own_title (атрибуты материала, ставится генератором):
+//   1 — наш контентный заголовок ВЫРЕЗАЕТСЯ из текста (полное скрытие),
+//       заголовок страницы показывает Joomla (его рендер не трогается);
+//   0 (по умолчанию) — наш заголовок виден, Joomla-заголовок тоже выводится
+//       по своей штатной опции show_title.
+// На страницах каталога над контентом появляется кнопка «Назад в категорию:
+// {категория}» — теми же классами, что штатные «Вперед/Назад». =====
+$textRaw      = (string) ($this->item->text ?? '');
+$isCatalog    = strpos($textRaw, 'id="own-title"') !== false;
+$showOwnTitle = (int) $this->item->params->get('show_own_title', 0);
+$catalogText  = $textRaw;
+if ($isCatalog && $showOwnTitle) {
+    // пара строк полного скрытия: наш заголовок не попадает в HTML
+    $catalogText = preg_replace('#<h2 id="own-title"[^>]*>.*?</h2>\s*#s', '', $catalogText, 1);
+}
 $backCatHtml = '';
 if ($isCatalog && !empty($this->item->catid)) {
     try {
@@ -92,8 +104,7 @@ if ($isCatalog && !empty($this->item->catid)) {
     <?php // Каталог: кнопка «Назад в категорию» — над заголовком (только на страницах каталога) ?>
     <?php echo $backCatHtml; ?>
 
-    <?php // Каталог: заголовок Joomla — только НЕ на страницах каталога (у тех свой в контенте) ?>
-    <?php if ($params->get('show_title') && !$isCatalog) : ?>
+    <?php if ($params->get('show_title')) : ?>
     <div class="page-header">
         <<?php echo $htag; ?>>
             <?php echo $this->escape($this->item->title); ?>
@@ -143,7 +154,8 @@ if ($isCatalog && !empty($this->item->catid)) {
             echo $this->item->toc;
         endif; ?>
     <div class="com-content-article__body">
-        <?php echo $this->item->text; ?>
+        <?php // Каталог: текст с уже учтённой опцией show_own_title (наш заголовок может быть вырезан) ?>
+        <?php echo $catalogText; ?>
     </div>
 
         <?php if ($info == 1 || $info == 2) : ?>
