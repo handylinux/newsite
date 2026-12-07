@@ -1,27 +1,23 @@
 <?php
-/**
- * catalog.php — альтернативный макет материала «Каталог» для Helix Ultimate.
- *
- * База: штатный components/com_content/tmpl/article/default.php (Joomla 5).
- * Правки помечены комментарием «Каталог:». Файлы кладутся РЯДОМ с default.php:
- *   templates/shaper_helixultimate/html/com_content/article/catalog.php
- *   templates/shaper_helixultimate/html/com_content/article/catalog.xml
- * Сам default.php НЕ заменяется и НЕ правится (в Helix это заглушка
- * HTMLOverride::loadTemplate()). Материалы без макета «Каталог» работают
- * как раньше.
- *
- * Опции макета (вкладка «Опции» материала, см. catalog.xml):
- *   show_own_title      1 — заголовок рисует вёрстка каталога (.page-title),
- *                           Joomla-заголовок не выводится (полное скрытие);
- *                       0 — наш .page-title вырезается из текста,
- *                           показывается Joomla-заголовок.
- *   show_back_category  1 — кнопка «Назад в категорию: {категория}» над
- *                           заголовком; теми же классами, что штатные
- *                           «Вперед/Назад» (nav.pagenavigation, btn btn-sm
- *                           btn-secondary, icon-chevron-left).
- */
 
 /**
+ * default.php — переопределение статьи com_content для Helix Ultimate.
+ *
+ * ЗАМЕНЯЕТ собой Helix-заглушку (require ...HTMLOverride::loadTemplate()).
+ * База: штатный components/com_content/tmpl/article/default.php (Joomla 5),
+ * добавлены две правки, помеченные «Каталог:»:
+ *
+ *   1. Страницы каталога определяются по нашему заголовку в контенте
+ *      (id="own-title", ставится генератором make_pages). У таких страниц
+ *      Joomla-заголовок НЕ выводится (иначе он дублирует наш) и над
+ *      контентом появляется кнопка «Назад в категорию: {категория}» —
+ *      теми же классами, что штатные «Вперед/Назад» внизу страницы
+ *      (nav.pagenavigation, btn btn-sm btn-secondary, icon-chevron-left).
+ *   2. Все остальные статьи сайта работают как раньше — правки их
+ *      не касаются (детекция по id="own-title").
+ *
+ * Путь на сайте: templates/shaper_helixultimate/html/com_content/article/default.php
+ *
  * @package     Joomla.Site
  * @subpackage  com_content
  *
@@ -43,11 +39,6 @@ use Joomla\Component\Content\Administrator\Extension\ContentComponent;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
 
 /** @var \Joomla\Component\Content\Site\View\Article\HtmlView $this */
-
-// ===== Каталог: опции макета =====
-$showOwnTitle = (int) $this->item->params->get('show_own_title', 1);
-$showBackCat  = (int) $this->item->params->get('show_back_category', 1);
-
 // Create shortcuts to some parameters.
 $params  = $this->item->params;
 $canEdit = $params->get('access-edit');
@@ -61,9 +52,12 @@ $currentDate       = Factory::getDate()->format('Y-m-d H:i:s');
 $isNotPublishedYet = $this->item->publish_up > $currentDate;
 $isExpired         = !is_null($this->item->publish_down) && $this->item->publish_down < $currentDate;
 
-// ===== Каталог: кнопка «Назад в категорию» (стиль «Вперед/Назад») =====
+// ===== Каталог: страница каталога = в тексте есть наш заголовок id="own-title".
+// Для неё скрываем Joomla-заголовок (наш уже есть в контенте) и готовим
+// кнопку «Назад в категорию» в стиле штатных «Вперед/Назад» =====
+$isCatalog   = strpos((string) ($this->item->text ?? ''), 'id="own-title"') !== false;
 $backCatHtml = '';
-if ($showBackCat && !empty($this->item->catid)) {
+if ($isCatalog && !empty($this->item->catid)) {
     $lang    = ($this->item->language === '*') ? '' : $this->item->language;
     $catUrl  = Route::_((new RouteHelper())->getCategoryRoute((int) $this->item->catid, $lang));
     $catName = htmlspecialchars((string) ($this->item->category_title ?? ''), ENT_QUOTES, 'UTF-8');
@@ -73,13 +67,6 @@ if ($showBackCat && !empty($this->item->catid)) {
         . '<span class="icon-chevron-left" aria-hidden="true"></span>'
         . '<span aria-hidden="true">Назад в категорию: ' . $catName . '</span>'
         . '</a></span></nav>';
-}
-
-// ===== Каталог: при show_own_title=1 вырезаем наш .page-title из текста,
-//      Joomla-заголовок ниже не выводится; при show_own_title=0 текст идёт как есть =====
-$catalogText = (string) ($this->item->text ?? '');
-if ($showOwnTitle) {
-    $catalogText = preg_replace('#<h2 class="page-title">.*?</h2>\s*#s', '', $catalogText, 1);
 }
 ?>
 <div class="com-content-article item-page<?php echo $this->pageclass_sfx; ?>">
@@ -97,11 +84,11 @@ if ($showOwnTitle) {
     <?php $useDefList = $params->get('show_modify_date') || $params->get('show_publish_date') || $params->get('show_create_date')
     || $params->get('show_hits') || $params->get('show_category') || $params->get('show_parent_category') || $params->get('show_author') || $assocParam; ?>
 
-    <?php // Каталог: кнопка «Назад в категорию» — над заголовком ?>
+    <?php // Каталог: кнопка «Назад в категорию» — над заголовком (только на страницах каталога) ?>
     <?php echo $backCatHtml; ?>
 
-    <?php // Каталог: Joomla-заголовок — только при show_own_title=0 (и штатном show_title) ?>
-    <?php if ($params->get('show_title') && !$showOwnTitle) : ?>
+    <?php // Каталог: заголовок Joomla — только НЕ на страницах каталога (у тех свой в контенте) ?>
+    <?php if ($params->get('show_title') && !$isCatalog) : ?>
     <div class="page-header">
         <<?php echo $htag; ?>>
             <?php echo $this->escape($this->item->title); ?>
@@ -151,8 +138,7 @@ if ($showOwnTitle) {
             echo $this->item->toc;
         endif; ?>
     <div class="com-content-article__body">
-        <?php // Каталог: текст с уже учтённой опцией show_own_title ?>
-        <?php echo $catalogText; ?>
+        <?php echo $this->item->text; ?>
     </div>
 
         <?php if ($info == 1 || $info == 2) : ?>

@@ -112,7 +112,7 @@ def render_accsection(spo_list):
 # --------------------------------------------------------------- строки ----
 TITLE_ROW = ('  <!-- Строка 0: заголовок страницы (по центру, без черты) -->\n'
              '  <div class="row">\n'
-             '    <div class="col-12"><h2 class="page-title">%s</h2></div>\n'
+             '    <div class="col-12"><h2 id="own-title" class="page-title">%s</h2></div>\n'
              '  </div>\n')
 
 HERO_ROW = ('  <!-- Строка 1: картинка + «Стандартный комплект» (карточки частей) -->\n'
@@ -177,7 +177,7 @@ def build_weapon_article(title, img_src, hstat_html, descr=None,
     head = ('  <!-- Строка 1: 6+6 — заголовок оружия и картинка | таблица характеристик -->\n'
             '  <div class="row">\n'
             '    <div class="col-12 col-lg-6 weapon-head">\n'
-            '      <h2 class="page-title">%s</h2>\n'
+            '      <h2 id="own-title" class="page-title">%s</h2>\n'
             '      <div class="hero-img"><img alt="%s" src="%s"></div>\n'
             '    </div>\n'
             '    <div class="col-12 col-lg-6">%s</div>\n'
