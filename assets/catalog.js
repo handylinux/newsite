@@ -14,6 +14,14 @@
 (function () {
   'use strict';
 
+  /* страница каталога -> класс на контейнере статьи (для CSS-выравнивания
+     кнопки «Назад в категорию», Joomla-заголовка и info-строки по ширине
+     нашего контейнера 1140px; на остальных страницах класса нет) */
+  var catRoot = document.querySelector('.catalog');
+  if (catRoot) {
+    (catRoot.closest('.item-page') || document.body).classList.add('catalog-page');
+  }
+
   /* мобильная транспонировка мод-таблиц */
   function bt(on) {
     var t = document.querySelectorAll('table.bt-able');

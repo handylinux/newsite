@@ -16,6 +16,14 @@
 
 .back-to-category{margin:0 0 1rem}
 
+/* на каталогных страницах кнопка «Назад в категорию», Joomla-заголовок
+   и info-строка должны стоять в той же колее 1140px, что и контент
+   (.catalog .container), а не на всю ширину колонки шаблона.
+   Класс .catalog-page ставит catalog.js (есть .catalog -> класс). */
+.catalog-page .back-to-category,
+.catalog-page .page-header,
+.catalog-page .article-info{width:100%;max-width:1140px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px}
+
 /* --- bootstrap-сетка (самодостаточное подмножество; скоуп .catalog,
    чтобы не конфликтовать с сеткой шаблона сайта) --- */
 .catalog *,.catalog *::before,.catalog *::after{box-sizing:border-box}
