@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    catalog.xml — описание альтернативного макета «Каталог».
+    Кладётся рядом с catalog.php:
+    templates/shaper_helixultimate/html/com_content/article/catalog.xml
+    Даёт макету человекочитаемое имя в списке «Альтернативный макет»
+    и два переключателя на вкладке «Опции» материала.
+-->
+<metadata>
+    <layout title="Каталог (свой заголовок, «назад в категорию»)" option="Каталог">
+        <message>
+            <![CDATA[Кнопка «Назад в категорию» над заголовком; заголовок ведёт вёрстка каталога (.page-title). Переключатели — ниже, на этой же вкладке.]]>
+        </message>
+    </layout>
+    <fields name="params">
+        <fieldset name="catalog" label="Каталог">
+            <field name="show_own_title"
+                   type="radio"
+                   label="Наш заголовок (в контенте страницы)"
+                   description="Вкл — Joomla-заголовок скрыт, заголовок рисует вёрстка каталога. Выкл — контентный заголовок вырезается, показывается Joomla-заголовок."
+                   layout="joomla.form.field.radio.buttons"
+                   class="btn-group"
+                   filter="integer"
+                   default="1">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+            <field name="show_back_category"
+                   type="radio"
+                   label="Кнопка «Назад в категорию»"
+                   description="Кнопка в стиле «Вперед/Назад» над заголовком материала."
+                   layout="joomla.form.field.radio.buttons"
+                   class="btn-group"
+                   filter="integer"
+                   default="1">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+        </fieldset>
+    </fields>
+</metadata>
