@@ -184,19 +184,15 @@ def push_weapons(cfg, dry=False, only=None):
         # обнуляет текст (Joomla 5 не парсит articletext в PATCH-пути).
         # introtext+fulltext+'sppagebuilder':0 — SPPB перестаёт
         # перехватывать рендер и статья показывает наш HTML.
-        # show_title=0 — заголовок рисует наша вёрстка (.page-title),
-        # иначе дубли; show_hits=0 — в info-строке остаётся только
-        # ссылка на категорию, и она стоит НАД заголовком. Оба параметра
-        # per-article: на конкретной странице можно включить обратно
-        # (Материал -> Опции -> Показывать заголовок / Просмотры).
+        # Joomla-заголовок и кнопка «Назад в категорию» управляются
+        # шаблоном (детекция id="own-title" в default.php) — тут
+        # show_title/show_hits не трогаем (per-article в админке).
         attrs = {'title': it['title'], 'alias': alias,
                  'introtext': open(os.path.join(root, 'out', 'weapons',
                                                alias + '.html'),
                                    encoding='utf-8').read(),
                  'fulltext': '',
-                 'attribs': json.dumps({'sppagebuilder': '0',
-                                        'show_title': '0',
-                                        'show_hits': '0'}),
+                 'attribs': json.dumps({'sppagebuilder': '0'}),
                  'catid': cat_ids[it['cat_alias']], 'state': 1,
                  'language': '*'}
         cands = sorted(index.get(alias, []), key=lambda x: x[1])

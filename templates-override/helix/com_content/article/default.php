@@ -58,15 +58,20 @@ $isExpired         = !is_null($this->item->publish_down) && $this->item->publish
 $isCatalog   = strpos((string) ($this->item->text ?? ''), 'id="own-title"') !== false;
 $backCatHtml = '';
 if ($isCatalog && !empty($this->item->catid)) {
-    $lang    = ($this->item->language === '*') ? '' : $this->item->language;
-    $catUrl  = Route::_((new RouteHelper())->getCategoryRoute((int) $this->item->catid, $lang));
-    $catName = htmlspecialchars((string) ($this->item->category_title ?? ''), ENT_QUOTES, 'UTF-8');
-    $backCatHtml = '<nav class="pagenavigation back-to-category" aria-label="Категория">'
-        . '<span class="pagination ms-0">'
-        . '<a class="btn btn-sm btn-secondary previous" href="' . $catUrl . '">'
-        . '<span class="icon-chevron-left" aria-hidden="true"></span>'
-        . '<span aria-hidden="true">Назад в категорию: ' . $catName . '</span>'
-        . '</a></span></nav>';
+    try {
+        $lang    = ($this->item->language === '*') ? '' : $this->item->language;
+        $catName = htmlspecialchars((string) ($this->item->category_title ?? ''), ENT_QUOTES, 'UTF-8');
+        $catUrl  = RouteHelper::getCategoryRoute((int) $this->item->catid, $lang);
+        $backCatHtml = '<nav class="pagenavigation back-to-category" aria-label="Категория">'
+            . '<span class="pagination ms-0">'
+            . '<a class="btn btn-sm btn-secondary previous" href="' . Route::_($catUrl) . '">'
+            . '<span class="icon-chevron-left" aria-hidden="true"></span>'
+            . '<span aria-hidden="true">Назад в категорию: ' . $catName . '</span>'
+            . '</a></span></nav>';
+    } catch (\Throwable $e) {
+        // страница не должна падать из-за кнопки: текст ошибки — в HTML-комментарий
+        $backCatHtml = '<!-- catalog-btn-error: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . ' -->';
+    }
 }
 ?>
 <div class="com-content-article item-page<?php echo $this->pageclass_sfx; ?>">
