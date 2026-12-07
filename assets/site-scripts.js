@@ -1,22 +1,25 @@
 /* ============================================================================
    site-scripts.js — ВЕСЬ пользовательский JS сайта в одном файле.
-   Подключение (один раз, в шаблоне):
-     Helix Ultimate -> Template Options -> Custom Code -> Custom JS:
-       (function(){var s=document.createElement('script');
-        s.src='/images/site-scripts.js?v=1';s.defer=true;
-        document.head.appendChild(s);})();
-   Сам файл лежит в media: /images/site-scripts.js (обновляя файл,
-   меняйте ?v=1 на ?v=2 — сброс кэша браузера).
+   Файл кладётся в /templates/shaper_helixultimate/js/custom.js — Helix
+   подключает его сам в <head> БЕЗ defer, поэтому весь код обёрнут
+   в ready(): выполняется после готовности DOM (и не ломается, если
+   скрипт вдруг окажется с defer или в конце body).
+   Исходники: репо f2d20-joomla-pages/assets/{catalog.js, site-scripts.js}
 
    Содержимое:
-   1. Каталог (табы, аккордеоны, мобильные мод-таблицы) — исходник
-      в репо f2d20-joomla-pages/assets/catalog.js (вставлен как есть).
-   2. Перки (cards-container / perks.json) — перенесён дословно
-      из Custom JS шаблона; на страницах без #cards-container
-      просто выходит по console.error — это нормально.
+   1. Каталог (табы, аккордеоны, мобильные мод-таблицы).
+   2. Перки (cards-container / perks.json) — на страницах без перков
+      просто пишет в консоль и выходит.
    ============================================================================ */
 
+function ready(fn) {
+  if (document.readyState !== 'loading') fn();
+  else document.addEventListener('DOMContentLoaded', fn);
+}
+
 /* ==================== 1. КАТАЛОГ (catalog.js) ==================== */
+
+ready(function () {
 
 /* ============================================================================
    catalog.js — поведение каталога (табы, аккордеоны, мобильные мод-таблицы).
@@ -103,9 +106,11 @@
   auto();
 })();
 
+});
+
 /* ==================== 2. ПЕРКИ (перенесён из Custom JS) ==================== */
 
-document.addEventListener("DOMContentLoaded", function() {
+ready(function() {
     const container = document.getElementById('cards-container');
     if (!container) {
         console.error('Контейнер #cards-container не найден');
