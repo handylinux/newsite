@@ -24,7 +24,7 @@ MAXH = 320
 
 PORTRAITS = {
     'posvyashchjonnyj-v-bratstvo-stali': 'images/2025/09/05/img_4337.png',
-    'zhitel-nkr': 'images/2025/03/29/1c9661c6-bac9-4089-be4a-bf5a4fc09ccc_removalai_preview.png',
+    'zhitel-nkr': 'images/origins/ncr-citizen.png',  # обновлён из rpg-companions
     'minitmen': 'images/2025/03/29/background-removed-1.png',
     'ditya-atoma': 'images/2025/05/07/img_4113.png',
     'obitatel-ubezhishcha': 'images/2025/03/29/ec06bbc7-2516-46a5-9214-de0e82667ec6_removalai_preview.png',
