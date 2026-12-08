@@ -409,7 +409,9 @@ body{background-image:url("data:image/webp;base64,UklGRlw5AABXRUJQVlA4IFA5AACw+g
   var hs = document.querySelectorAll('.asp-h');
   for (var i = 0; i < hs.length; i++) hs[i].addEventListener('click', function () {
     var el = this.parentElement;
-    var pane = el.closest('.atab-pane');
+    /* группа = вкладка каталога, плашка черт (.note-block) или ряд комплектов (.load-row);
+       правило общее: открыт ровно один спойлер на группу */
+    var pane = el.closest('.atab-pane, .note-block, .load-row');
     var was = el.classList.contains('open');
     if (pane) {
       var all = pane.querySelectorAll('.asp');

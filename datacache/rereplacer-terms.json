@@ -673,12 +673,12 @@
   {
    "token": "{пистолет-пулемет}",
    "kind": "weapon",
-   "target_title": "10-мм пистолет-пулемёт?",
-   "url": null,
-   "source": "datacache/weapons-ru.json",
-   "http": null,
-   "status": "unresolved",
-   "note": "в каталоге «10-мм пистолет-пулемёт» и «12,7-мм пистолет-пулемёт» — какой имелся в виду",
+   "target_title": "Пистолет-пулемёт Томпсона (Томми-ган)",
+   "url": "/oruzhie/strelkovoe-oruzhie/pistolet-pulemyot-tompsona-tommi-gan",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "для Минитмена это Томпсон; название в статье оставлено как в источнике",
    "used_in": [
     "minitmen"
    ]

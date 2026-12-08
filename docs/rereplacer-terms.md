@@ -59,7 +59,7 @@
 | 50 | `{мачете}` | weapon | Мачете — `/oruzhie/oruzhie-blizhnego-boya/machete` | ✅ ok | Дикарь |  |
 | 51 | `{охотничья винтовка}` | weapon | Охотничья винтовка — `/oruzhie/strelkovoe-oruzhie/okhotnichya-vintovka` | ✅ ok | Дикарь, Минитмен |  |
 | 52 | `{пара кастетов}` | weapon | Кастет — `/oruzhie/oruzhie-blizhnego-boya/kastet` | ✅ ok | Житель НКР |  |
-| 53 | `{пистолет-пулемет}` | weapon | 10-мм пистолет-пулемёт? | ⚠️ unresolved | Минитмен | в каталоге «10-мм пистолет-пулемёт» и «12,7-мм пистолет-пулемёт» — какой имелся в виду |
+| 53 | `{пистолет-пулемет}` | weapon | Пистолет-пулемёт Томпсона (Томми-ган) — `/oruzhie/strelkovoe-oruzhie/pistolet-pulemyot-tompsona-tommi-gan` | ✅ ok | Минитмен | для Минитмена это Томпсон; название в статье оставлено как в источнике |
 | 54 | `{помповый дробовик}` | weapon | Помповый дробовик — `/oruzhie/strelkovoe-oruzhie/pompovyj-drobovik` | ✅ ok | Дикарь |  |
 | 55 | `{Пороховой Бландербасс}` | weapon | — | ❌ missing | Дикарь | в каталоге нет; похожие: Пороховой мушкетон / Пороховой мушкет / Пороховой пистолет |
 | 56 | `{револьвер .44 калибра}` | weapon | Револьвер Калибра .44 — `/oruzhie/strelkovoe-oruzhie/revolver-kalibra-44` | ✅ ok | Житель НКР |  |
