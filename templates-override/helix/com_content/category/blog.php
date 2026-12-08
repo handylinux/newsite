@@ -35,7 +35,9 @@ if (preg_match('/(^|\s)vitrina(\s|$)/i', $sfx)) {
 }
 
 // Перки: маркер в метаключевых словах категории (не зависит от меню).
-if (str_contains((string) ($this->category->metakey ?? ''), 'perks-page')) {
+// Файл витрины не залит → не роняем страницу, а отдаём штатный блог.
+if (str_contains((string) ($this->category->metakey ?? ''), 'perks-page')
+    && is_file(__DIR__ . '/blog_perks.php')) {
     require __DIR__ . '/blog_perks.php';
     return;
 }

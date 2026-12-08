@@ -23,11 +23,7 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 /** @var \Joomla\Component\Content\Site\View\Category\HtmlView $this */
 
 // perk.js (фильтр по атрибутам) — только на категориях с маркером.
-$this->document->getWebAssetManager()->registerAndUseScript(
-    'perks.filter',
-    'templates/shaper_helixultimate/js/perk.js',
-    ['defer' => true]
-);
+HTMLHelper::_('script', 'templates/shaper_helixultimate/js/perk.js', ['defer' => true]);
 
 $sfx   = trim((string) $this->params->get('pageclass_sfx', ''));
 $htag  = $this->params->get('show_page_heading') ? 'h2' : 'h1';
