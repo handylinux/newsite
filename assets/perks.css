@@ -224,3 +224,15 @@ table.xposed td {
 .perks-blog .perk-card-item {
     scroll-margin-top: 100px;
 }
+
+/* === Пагинация: обязательный зазор после сетки + поверх любых наложений
+   (в одноколоночном режиме зазора не было вовсе) === */
+.perks-blog .perks-grid {
+    margin-bottom: 28px;
+}
+.perks-blog .com-content-category-blog__navigation {
+    clear: both;
+    position: relative;
+    z-index: 2;
+}
+
