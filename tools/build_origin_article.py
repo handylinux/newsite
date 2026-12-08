@@ -335,7 +335,7 @@ def render_fragment(spec, D):
 
         # ---- комплекты снаряжения: спойлеры в 2 колонки
         out.append('<div class="sec-block"><h3 class="sec">Выберите комплект снаряжения</h3><div class="sec-line"></div></div>')
-        out.append('<div class="row">')
+        out.append('<div class="row load-row">')
         for li_idx, it in enumerate(sec['items']):
             out.append('  <div class="col-md-6">')
             out.append('    <div class="asp">')

@@ -177,13 +177,24 @@ body{background-image:url("data:image/webp;base64,UklGRlw5AABXRUJQVlA4IFA5AACw+g
 .origins-article .orig-list li { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
 .origins-article .orig-list li::marker { color: #c8a41a; }
 
-/* --- ЧЕРТЫ: кремовая плашка с оранжевой тенью — воздух сверху и снизу --- */
-.origins-article .note-block { margin: 15px 10% 15px; }
+/* --- ЧЕРТЫ: кремовая плашка с оранжевой тенью — воздух внутри плашки (padding),
+   margin оставляем каталожный (8px 10% 0), чтобы тень-смещение не отрывалась --- */
+.origins-article .note-block {
+    margin: 8px 10% 0;
+    padding-top: 40px;      /* 25px из catalog.css + 15px воздуха внутри плашки */
+    padding-bottom: 40px;
+}
+/* воздух МЕЖДУ двумя плашками черт — только margin, иначе они слипаются */
+.origins-article .note-block + .note-block { margin-top: 26px; }
 .origins-article .note-block .asp .asp-bi p.descr { margin: 0; }
 
 /* --- КОМПЛЕКТЫ СНАРЯЖЕНИЯ: плотнее, как отступы между спойлерами черт --- */
-.origins-article .sec-block:has(+ .row) { margin: 18px auto 10px; }
-.origins-article .row > .col-md-6 > .asp { margin-bottom: 10px; }
+.origins-article .sec-block:has(+ .load-row) { margin: 20px auto 4px; }
+/* ряд комплектов: каталожный .row даёт по 15px padding каждой колонке (на мобильном
+   это 30px дыры между карточками) — вертикаль убираем, между карточками 10px */
+.origins-article .load-row { margin-top: 0; margin-bottom: 0; }
+.origins-article .load-row > * { padding-top: 0; padding-bottom: 0; }
+.origins-article .load-row .asp { margin: 0 0 10px; }
 .origins-article .load-list { margin: 12px 0 4px; padding-left: 22px; }
 .origins-article .load-list li { margin: 0 0 9px; font-size: 15.5px; line-height: 1.55; }
 .origins-article .load-list li::marker { color: #c8a41a; }
@@ -193,8 +204,9 @@ body{background-image:url("data:image/webp;base64,UklGRlw5AABXRUJQVlA4IFA5AACw+g
     .origins-article .container { padding: 24px 15px 46px; }
     .origins-article .page-title { font-size: 34px; letter-spacing: -.02em; }
     .origins-article .orig-hero .hero-img img { max-height: 320px; }
-    .origins-article .note-block { margin: 15px 0; }
-    .origins-article .sec-block:has(+ .row) { margin: 18px auto 10px; }
+    .origins-article .note-block { padding-top: 32px; padding-bottom: 32px; }
+    .origins-article .sec-block:has(+ .load-row) { margin: 18px auto 6px; }
+    .origins-article .note-block + .note-block { margin-top: 22px; }
 }
 
 </style></head>
@@ -266,7 +278,7 @@ body{background-image:url("data:image/webp;base64,UklGRlw5AABXRUJQVlA4IFA5AACw+g
 </div>
 
 <div class="sec-block"><h3 class="sec">Выберите комплект снаряжения</h3><div class="sec-line"></div></div>
-<div class="row">
+<div class="row load-row">
   <div class="col-md-6">
     <div class="asp">
       <button class="asp-h" type="button">МОДЕРНИСТ<span class="asp-caret">&#9656;</span></button>
