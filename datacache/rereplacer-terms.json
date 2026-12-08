@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-08",
+ "updated": "2026-12-12",
  "purpose": "Единый справочник токенов ReReplacer: что во что разворачивается. По нему потом одним скриптом генерится SQL правил (search = token, replace = <a href>текст</a>).",
  "conventions": {
   "token": "ровно то, что стоит в тексте статьи, включая падеж и {}",
@@ -74,7 +74,8 @@
    "status": "ok",
    "note": "",
    "used_in": [
-    "dikar"
+    "dikar",
+    "minitmen"
    ]
   },
   {
@@ -440,7 +441,8 @@
    "status": "ok",
    "note": "",
    "used_in": [
-    "nkr"
+    "nkr",
+    "minitmen"
    ]
   },
   {
@@ -492,7 +494,8 @@
    "status": "planned",
    "note": "статья появится",
    "used_in": [
-    "nkr"
+    "nkr",
+    "minitmen"
    ]
   },
   {
@@ -531,7 +534,8 @@
    "status": "planned",
    "note": "таблица ещё не опубликована",
    "used_in": [
-    "nkr"
+    "nkr",
+    "minitmen"
    ]
   },
   {
@@ -622,7 +626,8 @@
    "status": "planned",
    "note": "",
    "used_in": [
-    "nkr"
+    "nkr",
+    "minitmen"
    ]
   },
   {
@@ -688,6 +693,110 @@
    "note": "модифицированной версии нет — решить, вести ли на базовую «Охотничью винтовку»",
    "used_in": [
     "nkr"
+   ]
+  },
+  {
+   "token": "{Лазерный мушкет}",
+   "kind": "weapon",
+   "target_title": "Лазерный мушкет",
+   "url": "/oruzhie/energooruzhie/lazernyj-mushket",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{пистолет-пулемет}",
+   "kind": "weapon",
+   "target_title": "10-мм пистолет-пулемёт?",
+   "url": null,
+   "source": "datacache/weapons-ru.json",
+   "http": null,
+   "status": "unresolved",
+   "note": "в каталоге «10-мм пистолет-пулемёт» и «12,7-мм пистолет-пулемёт» — какой имелся в виду",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{Повседневная одежда}",
+   "kind": "clothes",
+   "target_title": "Повседневная одежда",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "предмет в данных есть, страница одежды ещё не собрана",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{Обычная шляпа}",
+   "kind": "clothes",
+   "target_title": "Обычная шляпа",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "предмет в данных есть, страница одежды ещё не собрана",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{кожаный нагрудник}",
+   "kind": "armor",
+   "target_title": "Кожаная броня",
+   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
+   "source": "статья Минитмена",
+   "http": 404,
+   "status": "planned",
+   "note": "ссылка на тип, детали внутри статьи",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{кожаный наруч}",
+   "kind": "armor",
+   "target_title": "Кожаная броня",
+   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
+   "source": "статья Минитмена",
+   "http": 404,
+   "status": "planned",
+   "note": "ссылка на тип, детали внутри статьи",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{Металлический нагрудник}",
+   "kind": "armor",
+   "target_title": "Металлическая броня",
+   "url": "/snaryazhenie/bronya/metallicheskaya-bronya",
+   "source": "статья Минитмена",
+   "http": 404,
+   "status": "planned",
+   "note": "ссылка на тип, детали внутри статьи",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{таблице \"Случайные препараты\"}",
+   "kind": "table",
+   "target_title": "Случайные препараты",
+   "url": null,
+   "source": "статья Минитмена",
+   "http": null,
+   "status": "planned",
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "minitmen"
    ]
   }
  ]
