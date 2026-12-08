@@ -177,3 +177,25 @@ python3 tools/push_origin_article.py <ключ> [<ключ> …] | --all [--no-s
 `images/origins/thumbs/<alias>.webp` на сайте. Эти пути прописаны в
 «Интро-изображение» статей. Итог: 8,1 МБ → 186 КБ на все 15 происхождений
 (9–16 КБ на карточку). В статье портрет остаётся оригиналом — там он крупный.
+
+## 9. Публикация происхождения: важный шаг с SPPB
+
+Текст непоставленной статьи на сайте живёт **не в `introtext`**, а в конструкторе:
+таблица `jos_sppagebuilder` (`view_id` = id статьи, `extension` = `com_content`,
+`extension_view` = `article`, содержимое — колонка `content`).
+Поэтому статья может выглядеть «полной», хотя `length(introtext)=0`.
+
+Порядок публикации:
+
+1. `python3 tools/build_origin_article.py <ключ> --body <скачанное тело>`
+   (тело брать с живой страницы: `soup.find('div', class_='com-content-article__body')`,
+   иначе в разбор попадает меню и куки-баннер);
+2. `python3 tools/push_origin_article.py <ключ> --no-style` — пишет наш HTML в `introtext`;
+3. **выключить старую SPPB-страницу**: `update jos_sppagebuilder set published=0 where view_id=<id>`;
+   пока `published=1`, статья показывает старый конструктор и наш текст не виден
+   (у всех ранее опубликованных происхождений `published=0`);
+4. миниатюра портрета: `tools/make_origins_thumbs.py --upload`, путь в `image_intro`;
+5. короткий текст карточки — в `metadesc` (`datacache/origins-intros.json`);
+6. `rm -rf cache/*` — иначе страница отдаётся из кэша.
+
+Бэкап старой страницы конструктора — `datacache/origin-articles-backup/sppb-<sppb_id>-<alias>.json`.
