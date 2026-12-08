@@ -1,0 +1,189 @@
+/* ============================================================
+   ПЕРКИ — нативная статья id=517 (alias perki, категория perki/25).
+   Замена SPPB-страницы: статья содержит
+     <div class="perks-frame">
+       <div id="perk-filter-panel"><div id="filter-attributes"></div></div>
+       <div id="cards-container" class="cards-grid"></div>
+     </div>
+   Карточки строит js/custom.js (блок «2. ПЕРКИ») из /images/perks/perks.json.
+   Этот блок добавляется в templates/shaper_helixultimate/css/custom.css.
+   ============================================================ */
+
+/* Рамка всего блока (на старом SPPB жила на .perks-page .article) */
+.perks-frame {
+    box-sizing: border-box;
+    width: 100%;
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)), url('/images/food-truck-pattern.jpg');
+    background-repeat: repeat;
+    background-position: center;
+    box-shadow: 7px 5px 0px 0px #C3C3C3;
+    padding: 25px;
+}
+
+/* === Сетка карточек: 2 колонки, на мобильных 1 === */
+#cards-container.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+@media (max-width: 768px) {
+    #cards-container.cards-grid { grid-template-columns: 1fr; }
+}
+
+/* === Базовая карточка и заголовок ===
+   Оригинальные стили утеряны (в дампах старого сайта их нет) —
+   написаны заново в духе table.xposed: пергамент + чёрная рамка. */
+.perk-card {
+    background: #f0dea8;
+    border: 1px solid #000;
+    box-shadow: 4px 3px 0px 0px #C3C3C3;
+}
+.perk-card-header {
+    background: #000;
+    color: #fff;
+    font-weight: 600;
+    padding: 8px 15px;
+    font-size: 1.05rem;
+}
+
+/* === Раскладка карточки: иконка 30% / текст 70% (как было) === */
+.perk-card-body {
+    display: flex;
+    flex-direction: row;
+    background: transparent;
+}
+.perk-card-image-col {
+    width: 30%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: transparent;
+}
+.perk-card-image-col img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.perk-card-text-col {
+    width: 70%;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    background: transparent;
+}
+.perk-card-text-col p {
+    margin: 0 0 5px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+.perk-card-desc {
+    margin-top: 8px;
+    line-height: 1.5;
+    font-size: 0.92rem;
+}
+
+/* === Адаптивность карточек === */
+@media (max-width: 480px) {
+    .perk-card-body { flex-direction: column; }
+    .perk-card-image-col { width: 100%; padding: 15px 15px 5px 15px; }
+    .perk-card-image-col img { max-width: 120px; margin: 0 auto; }
+    .perk-card-text-col { width: 100%; padding: 5px 15px 15px 15px; }
+}
+
+/* === Панель фильтров (стили со старой страницы, без изменений) === */
+#filter-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(110, 110, 110, 0.2);
+}
+#filter-attributes span {
+    font-weight: 600;
+}
+#filter-attributes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select: none;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px 10px;
+    transition: background 0.2s;
+}
+#filter-attributes label:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+#filter-attributes input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+#filter-attributes button {
+    padding: 5px 16px;
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+#filter-attributes button:hover {
+    background: #c82333;
+}
+
+/* === Тултипы в описаниях перков (стили со старой страницы) === */
+.dotted-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 1px dotted #999;
+    color: inherit;
+}
+.tooltip-text {
+    visibility: hidden;
+    width: 310px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 8px;
+    position: absolute;
+    z-index: 100;
+    bottom: 100%;
+    left: 90%;
+    transform: translateX(-90%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 13px;
+    line-height: 1.1;
+}
+.dotted-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+@media (min-width: 769px) {
+    .tooltip-text {
+        visibility: hidden;
+        width: 500px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 4px;
+        padding: 8px;
+        position: absolute;
+        z-index: 100;
+        bottom: 100%;
+        left: 85%;
+        transform: translateX(-85%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+}
