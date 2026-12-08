@@ -43,6 +43,7 @@ SOURCES = {
     'supermutant':                       'images/origins/super-mutant.png',
     'ten':                               'images/origins/shadow.png',
     'mister-pomoshchnik':                'images/origins/mister-handy.png',
+    'vyzhivshij':                        'images/2025/03/29/4887b186-47fc-4251-b858-bf8a49602f39_removalai_preview.png',
 }
 
 

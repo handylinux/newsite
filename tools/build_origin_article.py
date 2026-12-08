@@ -342,6 +342,72 @@ ARTICLES = {
             },
         },
     },
+    'vyzhivshij': {
+        'id': 333,
+        'alias': 'vyzhivshij',
+        'title': 'Выживший',
+        'origin': 'Выживший',
+        'portrait': 'images/origins/portraits/vyzhivshij.png',
+        'about_title': 'О происхождении',
+        'lead_sentences': 1,
+        # источник — дамп старого сайта (статья 9): SPPB-панелей там нет,
+        # комплекты размечены жирными подзаголовками
+        'kit_sections': [
+            ('НАЕМНИК', 'Наёмник'),
+            ('РЕЙДЕР', 'Рейдер'),
+            ('ПОСЕЛЕНЕЦ', 'Поселенец'),
+            ('ТОРГОВЕЦ', 'Торговец'),
+            ('СТРАННИК', 'Странник'),
+        ],
+        # опечатки старого текста (правятся и в абзацах, и в списках)
+        'text_patches': [
+            ('нашли собщество', 'нашли сообщество'),
+            ('Убеежища 15', 'Убежища 15'),
+            ('выключательлезвие', 'выкидной нож'),
+            ('перк . Каждая', 'перк. Каждая'),
+        ],
+        'wrap': {
+            # НАЁМНИК
+            (0, 0): ['Жесткая одежда'],
+            (0, 1): ['Нагрудник', 'рука в кожаном доспехе', 'нога в кожаном доспехе'],
+            (0, 2): ['мачете', 'бейсбольная бита', 'монтировка'],
+            (0, 3): ['автоматический пистолет 10 мм', 'пистолет 44 калибра',
+                     'охотничье ружье', 'пистолет с затвором'],
+            (0, 4): [],                                 # патроны не оборачиваем
+            (0, 5): [],                                 # заметка + крышки
+            (0, 6): [],
+            # РЕЙДЕР
+            (1, 0): ['Жгут проводов'],
+            (1, 1): ['Нагрудный доспех рейдера', 'доспех рейдера'],
+            (1, 2): ['свинцовая труба', 'бильярдный кий', 'монтировка'],
+            (1, 3): ['Трубчатый пистолет'],
+            (1, 4): ['Jet', 'RadAway'],
+            (1, 5): ['коктейль Молотова', 'стимпак'],
+            (1, 6): [],                                 # 15 крышек
+            # ПОСЕЛЕНЕЦ
+            (2, 0): ['Жесткая одежда'],
+            (2, 1): ['выкидной нож', 'трубный ключ', 'скалка', 'кастет'],
+            (2, 2): ['Трубчатый пистолет'],
+            (2, 3): [],                                 # еда со стола
+            (2, 4): ['личная безделушка'],
+            (2, 5): [],                                 # 45 колпачков
+            # ТОРГОВЕЦ
+            (3, 0): ['Жесткая одежда'],
+            (3, 1): ['Нагрудник', 'рука в кожаном доспехе', 'нога в кожаном доспехе'],
+            (3, 2): ['Трубчатый пистолет'],
+            (3, 3): ['личная безделушка'],
+            (3, 4): [],                                 # столы добычи
+            (3, 5): ['Брамин стаи'],
+            (3, 6): [],                                 # 50 колпачков
+            # СТРАННИК
+            (4, 0): ['Экипировка бродяги'],
+            (4, 1): ['выкидной нож', 'трубный ключ', 'скалка', 'кастет'],
+            (4, 2): ['Трубчатый пистолет'],
+            (4, 3): ['Jet', 'RadAway'],
+            (4, 4): ['личная безделушка'],
+            (4, 5): [],                                 # 30 колпачков
+        },
+    },
 }
 
 
@@ -381,6 +447,16 @@ def parse_body(raw):
                 if cells:
                     rows.append(cells)
             if rows:
+                head_up = [c['text'].upper() for c in rows[0]]
+                if (len(rows[0]) == 3 and any('ОСОБЕН' in h for h in head_up)
+                        and any('ПРЕИМУЩ' in h for h in head_up)
+                        and any('НЕДОСТАТ' in h for h in head_up)):
+                    # старая вёрстка черт таблицей: ОСОБЕННОСТЬ | ПРЕИМУЩЕСТВО | НЕДОСТАТОК.
+                    # Черта должна быть с именем и жить в плашке — превращаем строки в черты.
+                    items = [{'title': r[0]['text'], 'adv': r[1]['text'], 'draw': r[2]['text'],
+                              'paras': [], 'list': []} for r in rows[1:]]
+                    sections.append({'kind': 'group', 'items': items})
+                    continue
                 target = intro_sec if cur is None else cur
                 target.setdefault('tables', []).append(rows)
                 # маркер: таблица должна стоять в тексте там же, где в источнике
@@ -423,6 +499,29 @@ def parse_body(raw):
             cur = {'kind': 'text', 'title': re.sub(r'\s+', ' ', el.get_text(' ', strip=True)).strip(), 'paras': [], 'list': []}
             sections.append(cur)
             continue
+        if el.name == 'p':
+            txt_p = re.sub(r'\s+', ' ', el.get_text(' ', strip=True))
+            kids = [k for k in el.children if getattr(k, 'name', None) is not None]
+            # старая вёрстка (до SPPB) размечена жирным вместо заголовков: <p><strong>НАЕМНИК</strong></p>
+            if (len(kids) == 1 and kids[0].name in ('strong', 'b') and txt_p
+                    and len(txt_p) <= 80 and kids[0].get_text(' ', strip=True).strip() == txt_p):
+                cur = {'kind': 'text', 'title': txt_p.strip(), 'paras': [], 'list': []}
+                sections.append(cur)
+                continue
+            # несколько абзацев, склеенных через <br /> — разлепляем обратно
+            if el.find('br'):
+                parts, buf = [], []
+                for node in el.children:
+                    if getattr(node, 'name', None) == 'br':
+                        parts.append(buf); buf = []
+                    else:
+                        buf.append(node.get_text(' ', strip=True) if getattr(node, 'name', None) else str(node))
+                parts.append(buf)
+                for part in parts:
+                    t = re.sub(r'\s+', ' ', ' '.join(part)).strip()
+                    if t:
+                        (intro if cur is None else cur['paras']).append(t)
+                continue
         if el.name in ('ul', 'ol'):
             if cur is not None:
                 cur['list'].extend(re.sub(r'\s+', ' ', li.get_text(' ', strip=True))
@@ -746,6 +845,27 @@ def main():
 
     raw = Path(args.body).read_text(encoding='utf-8') if args.body else fetch_body(spec.get('id'), spec['alias'], sef=spec.get('sef'))
     D = parse_body(raw)
+
+    # комплекты, размеченные на старом сайте жирными подзаголовками (SPPB-панелей там не было):
+    # собираем их в один блок «Выберите комплект снаряжения»
+    if spec.get('kit_sections'):
+        names = {t.upper(): disp for t, disp in spec['kit_sections']}
+        items, rest = [], []
+        for sec in D['sections']:
+            if sec.get('kind') == 'text' and sec['title'].upper() in names:
+                paras = [q for q in sec['paras']
+                         if not re.match(r'(?i)^вы получаете следующее оборудование', q)]
+                items.append({'title': names[sec['title'].upper()], 'paras': paras,
+                              'list': sec['list'], 'adv': '', 'draw': ''})
+            else:
+                rest.append(sec)
+        D['sections'] = rest + ([{'kind': 'group', 'items': items}] if items else [])
+
+    # лид — только первое предложение вступления, остальное уходит в «О происхождении»
+    if spec.get('lead_sentences') == 1 and D['intro']:
+        m = re.match(r'^(.*?[.!?])\s+(.*)$', D['intro'][0], re.S)
+        if m:
+            D['intro'][0:1] = [m.group(1), m.group(2)]
 
     fragment = render_fragment(spec, D)
     preview = render_preview(spec, D, fragment)
