@@ -83,7 +83,9 @@
 .origins-article .orig-table thead th { white-space: nowrap; }
 
 @media (max-width: 767px) {
-    /* на узком экране JS транспонирует таблицу в карточки — фиксированные ширины мешают */
+    /* двухколоночные таблицы на телефоне не транспонируются — просто даём первой
+       колонке больше места, чтобы слова не рвались по слогам */
     .origins-article .orig-table { table-layout: auto; }
-    .origins-article .orig-table th:first-child { width: auto; }
+    .origins-article .orig-table th:first-child,
+    .origins-article .orig-table td:first-child { width: 42%; }
 }

@@ -480,8 +480,11 @@ def render_tables(tables, spec, sec_title=''):
         head, body = None, rows
         if rows and all(c['th'] for c in rows[0]):
             head, body = rows[0], rows[1:]
+        # 2 столбца на телефоне читаются нормально — транспонировать не нужно,
+        # .bt-able (свёртка в «поле | значение») включаем только для широких таблиц
+        wide = max(len(r) for r in rows) > 2
         out.append('<div class="table-wrap">')
-        out.append('<table class="acard-table bt-able orig-table">')
+        out.append('<table class="acard-table%s orig-table">' % (' bt-able' if wide else ''))
         if head:
             out.append('  <thead><tr>%s</tr></thead>'
                        % ''.join('<th>%s</th>' % esc(c['text']) for c in head))
