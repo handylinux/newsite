@@ -117,6 +117,15 @@ ARTICLES = {
         'origin': 'Минитмен',
         'portrait': 'images/2025/03/29/background-removed-1.png',
         'about_title': 'О происхождении',
+        # при переносе статья потеряла первый абзац — возвращаем из старого сайта (статья 126)
+        'intro_prepend': [
+            '«Защищать людей в любую минуту». Вы принадлежите к уникальной группе выживших '
+            'в Содружестве, которые ставят других выше себя. В условиях угрозы со стороны рейдеров, '
+            'радиоактивных мутантов и морально разложившихся группировок, кочующих по пустошам, '
+            'очередное поселение всегда нуждается в вашей помощи.',
+        ],
+        # заголовок потерял название черты — возвращаем (старый сайт, статья 126)
+        'trait_titles': {'ЧЕРТА': 'Черта: Объеденившись мы выстоим'},
         'wrap': {
             (0, 0): ['Повседневная одежда'],
             (0, 1): ['Обычная шляпа'],
@@ -238,7 +247,7 @@ def data_uri_file(url_path, max_w, quality=72):
 def render_fragment(spec, D):
     """Фрагмент статьи в наших классах — то, что вставляется в Joomla."""
     out = []
-    intro = D['intro']
+    intro = list(spec.get('intro_prepend', [])) + D['intro']
     sections = list(D['sections'])
 
     out.append('<h1 class="page-title">%s</h1>' % esc(spec['title']))
@@ -273,7 +282,8 @@ def render_fragment(spec, D):
         if sec['kind'] == 'text' and is_trait_title(sec['title']):
             nxt = sections[i + 1] if i + 1 < len(sections) else None
             out.append('<div class="note-block">')
-            out.append('  <h3 class="note-title">%s</h3>' % esc(sec['title']))
+            out.append('  <h3 class="note-title">%s</h3>'
+                       % esc(spec.get('trait_titles', {}).get(sec['title'], sec['title'])))
             for p in sec['paras']:
                 out.append('  <p class="descr">%s</p>' % esc(p))
             if traits_lead:
