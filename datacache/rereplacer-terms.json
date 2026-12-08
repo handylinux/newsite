@@ -8,7 +8,8 @@
   "status": "ok — ссылка жива (200) | planned — статья есть/будет, на сайте пока 404 | missing — цели нет вообще | unresolved — расхождение названий, нужен разбор",
   "armor_rule": "ссылка ведёт на ТИП брони (Боевая/Кожаная/…); детали (нагрудник, понож, наруч) внутри статьи",
   "ammo_rule": "патроны и стрелы НЕ оборачиваются",
-  "same_target_variants": "падежные формы — отдельные правила с тем же href; поле target_title связывает их в скрипте"
+  "same_target_variants": "падежные формы — отдельные правила с тем же href; поле target_title связывает их в скрипте",
+  "token_rule": "токен — КОРОТКОЕ имя типа/предмета: {кожаный}, {деревянный}, {металлический}, {Повседневная одежда}. Всё художественное — «(стилизованная под …)», «левый или правый на выбор», «из шкуры», «либо …, либо …» — остаётся обычным текстом вне {}. Один предмет/тип = одно правило: детали не дробим и падежные формы не плодим (casesensitive=0 покрывает регистр)"
  },
  "rules": [
   {
@@ -170,32 +171,6 @@
    ]
   },
   {
-   "token": "{Кожаный нагрудник}",
-   "kind": "armor",
-   "target_title": "Кожаная броня",
-   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
-   "source": "out/kozhanaya-bronya.html",
-   "http": 404,
-   "status": "planned",
-   "note": "статья сгенерирована, на сайте 404",
-   "used_in": [
-    "dikar"
-   ]
-  },
-  {
-   "token": "{Деревянный нагрудник и деревянный наруч или деревянный понож}",
-   "kind": "armor",
-   "target_title": "Деревянная броня",
-   "url": null,
-   "source": "—",
-   "http": null,
-   "status": "missing",
-   "note": "набора брони нет ни в out/, ни в данных — нужна статья «Деревянная броня»",
-   "used_in": [
-    "dikar"
-   ]
-  },
-  {
    "token": "{Крепкая одежда}",
    "kind": "clothes",
    "target_title": "Прочная одежда",
@@ -209,14 +184,14 @@
    ]
   },
   {
-   "token": "{Охотничье одеяние из шкуры}",
+   "token": "{Охотничье одеяние}",
    "kind": "clothes",
    "target_title": "Шкура?",
    "url": null,
    "source": "datacache/clothes-ru.json (Шкура)",
    "http": null,
    "status": "unresolved",
-   "note": "точного предмета нет; ближайшее — «Шкура»",
+   "note": "«из шкуры» — уточнение в тексте, не в токене; точной статьи нет, ближайшее — «Шкура»",
    "used_in": [
     "dikar"
    ]
@@ -512,19 +487,6 @@
    ]
   },
   {
-   "token": "{Кожаный нагрудник, или кожаный наруч и кожаный доспех понож}",
-   "kind": "armor",
-   "target_title": "Кожаная броня",
-   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
-   "source": "out/kozhanaya-bronya.html",
-   "http": null,
-   "status": "planned",
-   "note": "ссылка на тип, детали внутри статьи",
-   "used_in": [
-    "nkr"
-   ]
-  },
-  {
    "token": "{таблице \"Случайная еда\"}",
    "kind": "table",
    "target_title": null,
@@ -748,45 +710,6 @@
    ]
   },
   {
-   "token": "{кожаный нагрудник}",
-   "kind": "armor",
-   "target_title": "Кожаная броня",
-   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
-   "source": "статья Минитмена",
-   "http": 404,
-   "status": "planned",
-   "note": "ссылка на тип, детали внутри статьи",
-   "used_in": [
-    "minitmen"
-   ]
-  },
-  {
-   "token": "{кожаный наруч}",
-   "kind": "armor",
-   "target_title": "Кожаная броня",
-   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
-   "source": "статья Минитмена",
-   "http": 404,
-   "status": "planned",
-   "note": "ссылка на тип, детали внутри статьи",
-   "used_in": [
-    "minitmen"
-   ]
-  },
-  {
-   "token": "{Металлический нагрудник}",
-   "kind": "armor",
-   "target_title": "Металлическая броня",
-   "url": "/snaryazhenie/bronya/metallicheskaya-bronya",
-   "source": "статья Минитмена",
-   "http": 404,
-   "status": "planned",
-   "note": "ссылка на тип, детали внутри статьи",
-   "used_in": [
-    "minitmen"
-   ]
-  },
-  {
    "token": "{таблице \"Случайные препараты\"}",
    "kind": "table",
    "target_title": "Случайные препараты",
@@ -795,6 +718,47 @@
    "http": null,
    "status": "planned",
    "note": "таблица ещё не опубликована",
+   "used_in": [
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{кожаный}",
+   "kind": "armor",
+   "target_title": "Кожаная броня",
+   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
+   "source": "статьи Дикаря / НКР / Минитмена",
+   "http": 404,
+   "status": "planned",
+   "note": "тип брони; детали (нагрудник / наруч / понож) и выбор стороны — вне токена",
+   "used_in": [
+    "dikar",
+    "nkr",
+    "minitmen"
+   ]
+  },
+  {
+   "token": "{деревянный}",
+   "kind": "armor",
+   "target_title": "Деревянная броня",
+   "url": null,
+   "source": "статья Дикаря",
+   "http": null,
+   "status": "missing",
+   "note": "статьи «Деревянная броня» нет ни в out/, ни в данных",
+   "used_in": [
+    "dikar"
+   ]
+  },
+  {
+   "token": "{металлический}",
+   "kind": "armor",
+   "target_title": "Металлическая броня",
+   "url": "/snaryazhenie/bronya/metallicheskaya-bronya",
+   "source": "статья Минитмена",
+   "http": 404,
+   "status": "planned",
+   "note": "тип брони; деталь — вне токена",
    "used_in": [
     "minitmen"
    ]
