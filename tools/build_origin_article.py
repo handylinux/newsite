@@ -34,6 +34,14 @@ ARTICLES = {
         'title': 'Посвящённый в Братство Стали',
         'origin': 'Братство Стали',                 # имя в витрине «Происхождения» (для портрета)
         'portrait': 'images/2025/09/05/img_4337.png',
+        # возврат утраченного при переносе (старый сайт, статья 2): первое предложение
+        # вступления про Марипозу и Роджера Максона
+        'text_patches': [
+            ('У Братства Стали есть своя мифология',
+             'Рожденный из ужасных откровений Марипозы, Роджер Максон сформировал Братство Стали, '
+             'чтобы его людям — и, в конечном счете, остальным выжившим в этом новом мире — было '
+             'во что верить. У Братства Стали есть своя мифология'),
+        ],
         # заголовки секций, которые рендерим как «О происхождении» (первый абзац уходит в шапку)
         'about_title': 'О происхождении',
         # что оборачивать в {} в комплектах: (индекс комплекта, индекс строки) -> [фрагменты]
@@ -223,6 +231,14 @@ def wrap_item(text, terms):
     return out
 
 
+def patched(spec, text):
+    """Возврат утраченных при переносе фрагментов (spec['text_patches'])."""
+    for needle, repl in spec.get('text_patches', []):
+        if needle in text:
+            text = text.replace(needle, repl)
+    return text
+
+
 def esc(x):
     # quote=False: кавычки внутри токенов {} должны остаться как есть,
     # иначе ReReplacer будет искать &quot; вместо "
@@ -254,7 +270,7 @@ def render_fragment(spec, D):
     out.append('')
     out.append('<div class="row orig-hero">')
     if intro:
-        out.append('  <div class="col-md-6"><p class="descr orig-lead">%s</p></div>' % esc(intro[0]))
+        out.append('  <div class="col-md-6"><p class="descr orig-lead">%s</p></div>' % esc(patched(spec, intro[0])))
     out.append('</div>')
 
     traits_lead = ''
@@ -265,7 +281,7 @@ def render_fragment(spec, D):
         out.append('')
         out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>' % esc(spec['about_title']))
         for p in intro[1:]:
-            out.append('<p class="descr">%s</p>' % esc(p))
+            out.append('<p class="descr">%s</p>' % esc(patched(spec, p)))
         out.append('')
 
     def is_trait_title(t):
@@ -350,7 +366,7 @@ def render_fragment(spec, D):
         if sec['kind'] == 'text':
             out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>' % esc(sec['title']))
             for p in sec['paras']:
-                out.append('<p class="descr">%s</p>' % esc(p))
+                out.append('<p class="descr">%s</p>' % esc(patched(spec, p)))
             if sec['list']:
                 out.append('<ul class="orig-list">')
                 for li in sec['list']:
