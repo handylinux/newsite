@@ -137,3 +137,6 @@ python3 tools/push_origin_article.py <ключ> [<ключ> …] | --all [--no-s
   Смотреть по прямым ссылкам:
   `/?option=com_content&view=article&id=<id>:<alias>&catid=27`;
 - бэкап исходных SPPB-текстов — `datacache/origin-articles-backup/article-<id>-sppb.html`.
+
+С появлением SSH-доступа `assets/origins-article.css` живёт в `custom.css`
+шаблона (см. `docs/deploy-ssh.md`), поэтому пушим с `--no-style`.
