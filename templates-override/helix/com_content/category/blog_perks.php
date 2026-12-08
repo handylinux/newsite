@@ -22,10 +22,10 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 
 /** @var \Joomla\Component\Content\Site\View\Category\HtmlView $this */
 
-// perk.js (фильтр по атрибутам) — только на категориях с маркером.
-// Прямой тег: assets, добавленные во время рендера компонента, могут не
-// попасть в уже отрендеренный head — <script> в теле срабатывает всегда.
-echo '<script src="/templates/shaper_helixultimate/js/perk.js" defer></script>';
+// Панель фильтра — отдельный модуль Custom HTML (вёрстка и позиция —
+// в админке). Логика фильтра — блок «ПЕРКИ: фильтр» в js/custom.js
+// шаблона: находит #filter-attributes и сетку .perks-grid, вешает
+// обработчики. Здесь JS не подключается.
 
 $sfx   = trim((string) $this->params->get('pageclass_sfx', ''));
 $htag  = $this->params->get('show_page_heading') ? 'h2' : 'h1';
@@ -55,8 +55,6 @@ $items = array_merge(
 			<?php echo HTMLHelper::_('content.prepare', $this->category->description, '', 'com_content.category'); ?>
 		</div>
 	<?php endif; ?>
-
-	<div id="perk-filter-panel"><div id="filter-attributes"></div></div>
 
 	<div class="perks-grid">
 		<?php foreach ($items as $item) :
