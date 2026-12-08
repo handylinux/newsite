@@ -14,6 +14,7 @@
  *     (категория → «Изменить категорию» → вкладка «Публикация») выводится
  *     карточками перков (blog_perks.php из этой же папки) — независимо от
  *     пункта меню: работает и по прямой ссылке, и через любой пункт;
+ *   • маркер  origins-page  → витрина происхождений (blog_origins.php).
  *   • ни vitrina, ни маркера → нативный вывод ядра Joomla, без единого
  *     изменения (все обычные блоги сайта работают как работали).
  *
@@ -39,6 +40,15 @@ if (preg_match('/(^|\s)vitrina(\s|$)/i', $sfx)) {
 if (str_contains((string) ($this->category->metakey ?? ''), 'perks-page')
     && is_file(__DIR__ . '/blog_perks.php')) {
     require __DIR__ . '/blog_perks.php';
+    return;
+}
+
+// Происхождения: тот же механизм — маркер origins-page в метаключевых
+// категории; витрина карточек «иллюстрация на жёлтой панели + описание
+// с тенью + кнопка Подробнее» (blog_origins.php из этой же папки).
+if (str_contains((string) ($this->category->metakey ?? ''), 'origins-page')
+    && is_file(__DIR__ . '/blog_origins.php')) {
+    require __DIR__ . '/blog_origins.php';
     return;
 }
 
