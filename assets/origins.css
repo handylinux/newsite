@@ -77,7 +77,10 @@
     display: flex;                 /* кнопка всегда прижата к низу карточки */
     flex-direction: column;
     padding: 30px 20px 30px 30px;
-    background-image: url('/images/food-truck-pattern.jpg');
+    /* как у перков: серый полупрозрачный слой + паттерн, иначе на светлом
+       фоне текстура не читается */
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)),
+                      url('/images/food-truck-pattern.jpg');
     background-repeat: repeat;
     box-shadow: 7px 5px 0 #C3C3C3;
 }

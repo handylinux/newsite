@@ -67,6 +67,12 @@ $chev = '<svg width="36px" height="23px" viewBox="0 0 66 43" version="1.1" xmlns
 // Текст карточки: только лид статьи (<p class="descr orig-lead">…</p>),
 // а не весь интротекст (в статьях происхождений интротекст = шапка статьи).
 $cardtext = static function ($item): string {
+    // 1) короткое описание из «Метаданные → Описание» (как было на старой витрине)
+    $md = trim((string) ($item->metadesc ?? ''));
+    if ($md !== '') {
+        return '<p>' . htmlspecialchars($md, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
+    // 2) иначе — лид статьи
     $html = (string) ($item->introtext ?? '');
     if (preg_match('#<p[^>]*class="[^"]*orig-lead[^"]*"[^>]*>(.*?)</p>#is', $html, $m)) {
         return '<p>' . $m[1] . '</p>';
