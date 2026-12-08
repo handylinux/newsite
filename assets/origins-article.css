@@ -90,13 +90,19 @@
     .origins-article .orig-table td:first-child { width: 42%; }
 }
 
-/* Зебра в таблицах статей: светлая строка — как у плашки черт (#F8F1DA),
-   чётная — плотный кремовый каталога rgb(255,235,205). */
+/* Цвета таблиц статей — как в эталонной палитре (скриншот пользователя, PWA):
+   строки через одну #FFEBCD (бланшированный миндаль) и #FFCC99, сетка золотая #D4AF37,
+   шапка чёрная с белым. Текст по левому краю: первая колонка — диапазоны, вторая — описание. */
 .origins-article .orig-table tbody td,
 .origins-article .orig-table tbody th {
-    background-color: #F8F1DA;
+    background-color: #FFEBCD;
+    border-color: #D4AF37;
+    text-align: left;
 }
 .origins-article .orig-table tbody tr:nth-child(even) td,
 .origins-article .orig-table tbody tr:nth-child(even) th {
-    background-color: rgb(255, 235, 205);
+    background-color: #FFCC99;
+}
+.origins-article .orig-table thead th {
+    border-color: #000;
 }
