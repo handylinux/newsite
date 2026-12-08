@@ -90,9 +90,13 @@
     .origins-article .orig-table td:first-child { width: 42%; }
 }
 
-/* Зебра в таблицах статей: чётные строки чуть плотнее (база — кремовый каталога
-   rgb(255,235,205)), чтобы длинные таблицы читались построчно. */
+/* Зебра в таблицах статей: светлая строка — как у плашки черт (#F8F1DA),
+   чётная — плотный кремовый каталога rgb(255,235,205). */
+.origins-article .orig-table tbody td,
+.origins-article .orig-table tbody th {
+    background-color: #F8F1DA;
+}
 .origins-article .orig-table tbody tr:nth-child(even) td,
 .origins-article .orig-table tbody tr:nth-child(even) th {
-    background-color: rgb(242, 222, 192);
+    background-color: rgb(255, 235, 205);
 }
