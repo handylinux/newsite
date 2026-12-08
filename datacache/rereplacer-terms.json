@@ -47,7 +47,8 @@
    "status": "ok",
    "note": "",
    "used_in": [
-    "dikar"
+    "dikar",
+    "nkr"
    ]
   },
   {
@@ -346,7 +347,8 @@
    "status": "ok",
    "note": "",
    "used_in": [
-    "bos"
+    "bos",
+    "nkr"
    ]
   },
   {
@@ -359,7 +361,8 @@
    "status": "ok",
    "note": "",
    "used_in": [
-    "bos"
+    "bos",
+    "nkr"
    ]
   },
   {
@@ -412,6 +415,279 @@
    "note": "набора брони писца нет ни в out/, ни в данных",
    "used_in": [
     "bos"
+   ]
+  },
+  {
+   "token": "{боевой дробовик}",
+   "kind": "weapon",
+   "target_title": "Боевой дробовик",
+   "url": "/oruzhie/strelkovoe-oruzhie/boevoj-drobovik",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Двуствольный дробовик}",
+   "kind": "weapon",
+   "target_title": "Двуствольный дробовик",
+   "url": "/oruzhie/strelkovoe-oruzhie/dvustvolnyj-drobovik",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{револьвер .44 калибра}",
+   "kind": "weapon",
+   "target_title": "Револьвер Калибра .44",
+   "url": "/oruzhie/strelkovoe-oruzhie/revolver-kalibra-44",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{пара кастетов}",
+   "kind": "weapon",
+   "target_title": "Кастет",
+   "url": "/oruzhie/oruzhie-blizhnego-boya/kastet",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Военная форма}",
+   "kind": "clothes",
+   "target_title": "Военная форма",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Армейский шлем}",
+   "kind": "clothes",
+   "target_title": "Армейский шлем",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Жесткая одежда}",
+   "kind": "clothes",
+   "target_title": "Прочная одежда?",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "unresolved",
+   "note": "в данных «Прочная одежда» — сверить название",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Кожаный нагрудник, или кожаный наруч и кожаный доспех понож}",
+   "kind": "armor",
+   "target_title": "Кожаная броня",
+   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
+   "source": "out/kozhanaya-bronya.html",
+   "http": null,
+   "status": "planned",
+   "note": "ссылка на тип, детали внутри статьи",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{таблице \"Случайная еда\"}",
+   "kind": "table",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{таблице \"Пропитание\"}",
+   "kind": "table",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{таблице \"Случайные напитки\"}",
+   "kind": "table",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{очищенная вода}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{долларов НКР}",
+   "kind": "currency",
+   "target_title": "Доллары НКР",
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "одна цель для всех валютных форм",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Долларов НКР}",
+   "kind": "currency",
+   "target_title": "Доллары НКР",
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Вьючный брамин}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{личная безделушка}",
+   "kind": "item",
+   "target_title": "Личная безделушка",
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Колода карт}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Успокоин}",
+   "kind": "item",
+   "target_title": "Успокоин",
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "расходник — статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Руководства по тайным операциям США}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "журнал — статья появится",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Боевой карбин}",
+   "kind": "weapon",
+   "target_title": null,
+   "url": null,
+   "source": "out/weapons/weapons-push.json",
+   "http": null,
+   "status": "missing",
+   "note": "в каталоге нет; проверить «Боевой карабин»",
+   "used_in": [
+    "nkr"
+   ]
+  },
+  {
+   "token": "{Усиленная охотничья винтовка}",
+   "kind": "weapon",
+   "target_title": "Охотничья винтовка?",
+   "url": null,
+   "source": "out/weapons/weapons-push.json",
+   "http": null,
+   "status": "unresolved",
+   "note": "модифицированной версии нет — решить, вести ли на базовую «Охотничью винтовку»",
+   "used_in": [
+    "nkr"
    ]
   }
  ]

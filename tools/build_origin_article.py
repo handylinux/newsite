@@ -76,12 +76,46 @@ ARTICLES = {
             (2, 4): ['таблице случайных напитков'],
         },
     },
+    'nkr': {
+        'id': None,
+        'alias': 'zhitel-nkr',
+        'sef': '/origins/zhitel-nkr',
+        'title': 'Житель НКР',
+        'origin': 'Житель НКР',
+        'portrait': 'images/2025/03/29/1c9661c6-bac9-4089-be4a-bf5a4fc09ccc_removalai_preview.png',
+        'about_title': 'О происхождении',
+        'traits_lead': True,        # «Вы можете выбрать две черты…» уходит в плашку черт
+        'wrap': {
+            (0, 0): ['Военная форма'],
+            (0, 1): ['Армейский шлем'],
+            (0, 2): ['Боевой карбин', 'боевой дробовик'],
+            (0, 3): ['10-мм пистолет', 'боевой нож'],
+            (0, 4): ['таблице "Случайная еда"'],
+            (0, 5): ['очищенная вода'],
+            (0, 6): ['долларов НКР'],
+            (1, 0): ['Жесткая одежда'],
+            (1, 1): ['Кожаный нагрудник, или кожаный наруч и кожаный доспех понож'],
+            (1, 2): ['Двуствольный дробовик', 'револьвер .44 калибра'],
+            (1, 3): ['Боевой нож', 'пара кастетов'],
+            (1, 4): ['Вьючный брамин'],
+            (1, 5): ['личная безделушка'],
+            (1, 6): ['таблице "Пропитание"'],
+            (1, 7): ['таблице "Случайные напитки"'],
+            (1, 8): ['Колода карт'],
+            (1, 9): ['Долларов НКР'],
+            (2, 0): ['Военная форма'],
+            (2, 1): ['Армейский шлем'],
+            (2, 2): ['Усиленная охотничья винтовка'],
+            (2, 3): ['Успокоин'],
+            (2, 4): ['Руководства по тайным операциям США'],
+        },
+    },
 }
 
 
 # ---------------------------------------------------------------- утилиты
-def fetch_body(art_id, alias, catid=27):
-    url = '%s/index.php?option=com_content&view=article&id=%d:%s&catid=%d' % (SITE, art_id, alias, catid)
+def fetch_body(art_id, alias, catid=27, sef=None):
+    url = (SITE + sef) if sef else ('%s/index.php?option=com_content&view=article&id=%d:%s&catid=%d' % (SITE, art_id, alias, catid))
     out = subprocess.run(['curl', '-sS', '-L', '--max-time', '30', url], capture_output=True, text=True)
     s = out.stdout
     i = s.find('<div class="com-content-article__body">')
@@ -157,7 +191,9 @@ def wrap_item(text, terms):
 
 
 def esc(x):
-    return html.escape(x)
+    # quote=False: кавычки внутри токенов {} должны остаться как есть,
+    # иначе ReReplacer будет искать &quot; вместо "
+    return html.escape(x, quote=False)
 
 
 def data_uri_file(url_path, max_w, quality=72):
@@ -188,6 +224,10 @@ def render_fragment(spec, D):
         out.append('  <div class="col-md-6"><p class="descr orig-lead">%s</p></div>' % esc(intro[0]))
     out.append('</div>')
 
+    traits_lead = ''
+    if spec.get('traits_lead') and len(intro) > 1 and re.search(r'(?i)черт', intro[-1]):
+        traits_lead = intro.pop()
+
     if len(intro) > 1:
         out.append('')
         out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>' % esc(spec['about_title']))
@@ -212,6 +252,9 @@ def render_fragment(spec, D):
             out.append('  <h3 class="note-title">%s</h3>' % esc(sec['title']))
             for p in sec['paras']:
                 out.append('  <p class="descr">%s</p>' % esc(p))
+            if traits_lead:
+                out.append('  <p class="descr">%s</p>' % esc(traits_lead))
+                traits_lead = ''
             if sec['list']:
                 out.append('  <ul class="orig-list">')
                 for li in sec['list']:
@@ -381,7 +424,7 @@ def main():
         raise SystemExit('нет спецификации: %s (есть: %s)' % (args.article, ', '.join(ARTICLES)))
     spec = ARTICLES[args.article]
 
-    raw = Path(args.body).read_text(encoding='utf-8') if args.body else fetch_body(spec['id'], spec['alias'])
+    raw = Path(args.body).read_text(encoding='utf-8') if args.body else fetch_body(spec.get('id'), spec['alias'], sef=spec.get('sef'))
     D = parse_body(raw)
 
     fragment = render_fragment(spec, D)
