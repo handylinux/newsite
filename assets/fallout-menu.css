@@ -121,11 +121,3 @@
 .fallout-menu ul.menu > li > ul > li > a:hover {
     text-decoration: underline;
 }
-
-/* Мобильный: пункты в 2 колонки */
-@media (max-width: 767px) {
-    .fallout-menu ul.menu > li {
-        flex: 1 1 40%;
-        max-width: none;
-    }
-}
