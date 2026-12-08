@@ -48,19 +48,23 @@
     line-height: 1.4;
     text-shadow: 1px 3px 5px #484848;
     text-decoration: none;
+    transition: font-size 0.12s ease;
 }
 
 .fallout-menu ul.menu > li > a:hover,
 .fallout-menu ul.menu > li > a:focus {
     color: #fff;
+    font-size: 17px;                      /* текст чуть увеличивается */
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 4px;
 }
 
-/* Текущий пункт — подчёркивание, как hover */
+/* Текущий/активный пункт — андерлайн */
 .fallout-menu ul.menu > li.current > a,
-.fallout-menu ul.menu > li.active > a {
+.fallout-menu ul.menu > li.active > a,
+.fallout-menu ul.menu a.current,
+.fallout-menu ul.menu a.active {
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 4px;
