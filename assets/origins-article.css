@@ -89,3 +89,10 @@
     .origins-article .orig-table th:first-child,
     .origins-article .orig-table td:first-child { width: 42%; }
 }
+
+/* Зебра в таблицах статей: чётные строки чуть плотнее (база — кремовый каталога
+   rgb(255,235,205)), чтобы длинные таблицы читались построчно. */
+.origins-article .orig-table tbody tr:nth-child(even) td,
+.origins-article .orig-table tbody tr:nth-child(even) th {
+    background-color: rgb(242, 222, 192);
+}
