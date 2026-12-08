@@ -1,0 +1,36 @@
+/* кнопка «Назад в категорию: <категория>» на страницах карточек каталога.
+   Стиль — как у каталожных кнопок: чёрная плашка, жёлтый на hover,
+   тап-зона не меньше 44px (мобильные). */
+.back-to-category { margin: 0 0 26px; }
+.back-to-category .pagination { margin: 0; display: block; }
+
+.back-to-category a.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid #000;
+    border-radius: 6px;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 #c3c3c3;
+}
+.back-to-category a.btn:hover,
+.back-to-category a.btn:focus {
+    background: #F2C74B;
+    border-color: #F2C74B;
+    color: #000;
+    box-shadow: 5px 5px 0 #c3c3c3;
+}
+.back-to-category a.btn:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.back-to-category .icon-chevron-left { font-size: 12px; line-height: 1; }
+
+@media (max-width: 767px) {
+    .back-to-category { margin-bottom: 18px; }
+    .back-to-category a.btn { font-size: 13px; padding: 10px 14px; gap: 8px; }
+}

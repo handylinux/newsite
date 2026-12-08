@@ -62,14 +62,19 @@ $isExpired         = !is_null($this->item->publish_down) && $this->item->publish
 // {категория}» — теми же классами, что штатные «Вперед/Назад». =====
 $textRaw      = (string) ($this->item->text ?? '');
 $isCatalog    = strpos($textRaw, 'id="own-title"') !== false;
-$showOwnTitle = (int) $this->item->params->get('show_own_title', 0);
+$showOwnTitle = (int) $this->item->params->get('show_own_title', 1);
 $catalogText  = $textRaw;
 if ($isCatalog && $showOwnTitle) {
     // пара строк полного скрытия: наш заголовок не попадает в HTML
     $catalogText = preg_replace('#<h2 id="own-title"[^>]*>.*?</h2>\s*#s', '', $catalogText, 1);
 }
+// Кнопка «Назад в категорию» нужна не только страницам каталога, которые мы генерируем,
+// а ЛЮБОЙ карточке: снаряжение, происхождения, перки, бестиарий, фракции, новости.
+// Не показываем только в служебных категориях.
+$backSkipCats = [2, 8, 22];   // Uncategorised, api-test, Мусорка
+$showBack = !empty($this->item->catid) && !in_array((int) $this->item->catid, $backSkipCats, true);
 $backCatHtml = '';
-if ($isCatalog && !empty($this->item->catid)) {
+if ($showBack) {
     try {
         $lang    = ($this->item->language === '*') ? '' : $this->item->language;
         $catName = htmlspecialchars((string) ($this->item->category_title ?? ''), ENT_QUOTES, 'UTF-8');
