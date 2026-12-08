@@ -370,30 +370,9 @@ def render_preview(spec, D, fragment):
                             '<div class="row orig-hero">\n  <div class="col-md-6 hero-img"><img src="%s" alt="%s"></div>'
                             % (portrait, esc(spec['origin'])), 1)
 
-    extra = '''
-body{margin:0;background-image:url("__BG__");background-size:cover;background-attachment:fixed;background-position:center;
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#000;font-size:16px;line-height:1.4}
-.catalog{max-width:none}
-.catalog .container{padding:44px 15px 70px}
-.page-title{text-transform:uppercase;letter-spacing:-1.12px;font-size:48px;line-height:1.1;margin:0 0 22px;text-align:left}
-.catalog .descr{font-size:16.5px;line-height:1.62}
-.catalog .descr + .descr{margin-top:14px}
-.orig-hero{align-items:center}
-.orig-hero .hero-img img{max-width:100%;max-height:430px;width:auto}
-.orig-lead{font-size:17px;line-height:1.65}
-.orig-list{margin:0;padding-left:22px}
-.orig-list li{margin:0 0 12px;font-size:16px;line-height:1.6}
-.orig-list li::marker{color:#c8a41a}
-.load-list{margin:12px 0 4px;padding-left:22px}
-.load-list li{margin:0 0 9px;font-size:15.5px;line-height:1.55}
-.load-list li::marker{color:#c8a41a}
-.catalog .note-block .asp .asp-bi p.descr{margin:0}
-@media(max-width:767px){
-  .catalog .container{padding:24px 15px 46px}
-  .page-title{font-size:34px;letter-spacing:-.6px}
-  .orig-hero .hero-img img{max-height:320px}
-}
-'''.replace('__BG__', bg)
+    extra = (ROOT / 'assets' / 'origins-article.css').read_text(encoding='utf-8')
+    extra = 'body{background-image:url("%s");background-size:cover;background-attachment:fixed;background-position:center}' % bg + extra
+
 
     return '''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
