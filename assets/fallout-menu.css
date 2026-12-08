@@ -37,8 +37,7 @@
     box-sizing: border-box;
     text-align: center;
     padding: 14px 8px;
-    background-color: #3b3b3b;            /* запас, если картинка не грузится */
-    background-size: contain;
+    background-size: contain;             /* PNG с прозрачностью — без подложки */
     background-position: 50% 50%;
     background-repeat: no-repeat;
     color: #fff;
