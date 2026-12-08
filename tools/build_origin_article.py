@@ -297,6 +297,51 @@ ARTICLES = {
         },
         'wrap': {},
     },
+    'handy': {
+        'id': 338,
+        'alias': 'mister-pomoshchnik',
+        'title': 'Мистер Помощник',
+        'origin': 'Мистер Помощник',
+        # портрет из репозитория rpg-companions (канон)
+        'portrait': 'images/origins/portraits/mister-pomoshchnik.png',
+        'about_title': 'О происхождении',
+        'wrap': {
+            (0, 0): ['манипулятора', 'огнемёта', 'циркулярной пилы'],
+            (0, 1): ['Стандартная обшивка'],
+            (0, 2): ['Комплект для ремонта роботов'],
+            (0, 3): ['Встроенный бойлер'],
+            (0, 4): [],                                # 10 крышек
+            (1, 0): ['10-мм автоматического пистолета', 'циркулярной пилы', 'лазерного резака'],
+            (1, 1): ['Обшивка для Мистера Храбреца'],
+            (1, 2): ['Модуль разведывательных сенсоров'],
+            (1, 3): [],                                # 10 крышек
+            (2, 0): ['манипулятора', 'огнемета'],
+            (2, 1): ['Стандартная обшивка'],
+            (2, 2): ['Модуль поведенческого анализа'],
+            (2, 3): ['Модуль обнаружения опасности'],
+            (2, 4): [],                                # 10 крышек
+            (3, 0): ['манипулятора', 'циркулярной пилы'],
+            (3, 1): ['Стандартная обшивка'],
+            (3, 2): ['Стимпак'],
+            (3, 3): ['Модуль диагностики'],
+            (3, 4): [],                                # 10 крышек
+            (4, 0): ['манипуляторов', 'циркулярной пилы', 'лазерного излучателя'],
+            (4, 1): ['Стандартная обшивка'],
+            (4, 2): ['мешок удобрений'],
+            (4, 3): ['мутафрукта'],
+            (4, 4): [],                                # 25 крышек
+        },
+        # таблица «Оснащение для манипуляторов»: название в первой колонке — токен
+        'table_wrap': {
+            'Оснащение для манипуляторов': {
+                (0, 0, 0): ['10-мм Автоматический Пистолет'],
+                (0, 1, 0): ['Циркулярная пила'],
+                (0, 2, 0): ['Огнемёт'],
+                (0, 3, 0): ['Лазерный резак'],
+                (0, 4, 0): ['Манипулятор'],
+            },
+        },
+    },
 }
 
 
@@ -318,9 +363,29 @@ def parse_body(raw):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(raw, 'lxml')
     intro, sections, cur = [], [], None
+    intro_sec = {}                       # сюда падают таблицы, встреченные до первого h2/h3
     in_panel = lambda el: el.find_parent('div', class_='sppb-panel-group') is not None
 
-    for el in soup.find_all(['h2', 'h3', 'p', 'ul', 'ol', 'div']):
+    for el in soup.find_all(['h2', 'h3', 'p', 'ul', 'ol', 'div', 'table']):
+        if el.name == 'table':
+            # таблицы (места поражения, оснащение манипуляторов, добыча и т.п.)
+            # раньше молча терялись: parse_body их не знал
+            rows = []
+            for tr in el.find_all('tr'):
+                cells = []
+                for c in tr.find_all(['td', 'th']):
+                    cells.append({
+                        'text': re.sub(r'\s+', ' ', c.get_text(' ', strip=True)),
+                        'th': c.name == 'th',
+                    })
+                if cells:
+                    rows.append(cells)
+            if rows:
+                target = intro_sec if cur is None else cur
+                target.setdefault('tables', []).append(rows)
+                # маркер: таблица должна стоять в тексте там же, где в источнике
+                target.setdefault('paras', []).append({'table': len(target['tables']) - 1})
+            continue
         if el.name == 'div' and 'sppb-panel-group' not in (el.get('class') or []):
             continue          # прочие div — только обёртки SPPB, их текст берём из p/ul/h
         if el.name == 'div' and 'sppb-panel-group' in (el.get('class') or []):
@@ -366,7 +431,7 @@ def parse_body(raw):
         t = re.sub(r'\s+', ' ', el.get_text(' ', strip=True))
         if t:
             (intro if cur is None else cur['paras']).append(t)
-    return {'intro': intro, 'sections': sections}
+    return {'intro': intro, 'sections': sections, 'intro_tables': intro_sec.get('tables', [])}
 
 
 def wrap_item(text, terms):
@@ -403,6 +468,41 @@ def data_uri_file(url_path, max_w, quality=72):
     buf = io.BytesIO()
     im.save(buf, 'WEBP', quality=quality, method=5)
     return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+
+def render_tables(tables, spec, sec_title=''):
+    """Таблицы каталога: тот же класс, что в каталоге (.acard-table) + .bt-able
+    (на узком экране JS транспонирует таблицу в карточки)."""
+    out = []
+    terms = spec.get('table_wrap', {}).get(sec_title, {})
+    for t_idx, rows in enumerate(tables):
+        head, body = None, rows
+        if rows and all(c['th'] for c in rows[0]):
+            head, body = rows[0], rows[1:]
+        out.append('<div class="table-wrap">')
+        out.append('<table class="acard-table bt-able orig-table">')
+        if head:
+            out.append('  <thead><tr>%s</tr></thead>'
+                       % ''.join('<th>%s</th>' % esc(c['text']) for c in head))
+        out.append('  <tbody>')
+        for r_idx, row in enumerate(body):
+            cells = []
+            for c_idx, c in enumerate(row):
+                text = c['text']
+                wrapped = terms.get((t_idx, r_idx, c_idx), [])
+                if wrapped:
+                    text = wrap_item(text, wrapped)
+                tag = 'th' if c['th'] else 'td'
+                # data-th — подпись колонки: на мобильном CSS транспонирует строку
+                # в пары «поле | значение» через td::before{content:attr(data-th)}
+                label = esc(head[c_idx]['text']) if head and c_idx < len(head) else ''
+                cells.append('<%s data-th="%s">%s</%s>' % (tag, label, esc(text), tag))
+            out.append('    <tr>%s</tr>' % ''.join(cells))
+        out.append('  </tbody>')
+        out.append('</table>')
+        out.append('</div>')
+    return out
 
 
 # ---------------------------------------------------------------- рендер фрагмента
@@ -544,6 +644,9 @@ def render_fragment(spec, D):
         if sec['kind'] == 'text':
             out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>' % esc(sec['title']))
             for p in sec['paras']:
+                if isinstance(p, dict) and 'table' in p:
+                    out.extend(render_tables([sec['tables'][p['table']]], spec, sec['title']))
+                    continue
                 out.append('<p class="descr">%s</p>' % esc(patched(spec, p)))
             if sec['list']:
                 out.append('<ul class="orig-list">')

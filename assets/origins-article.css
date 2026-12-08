@@ -65,3 +65,25 @@
     .origins-article .sec-block:has(+ .load-row) { margin: 48px auto 32px; }
     .origins-article .note-block + .note-block { margin-top: 48px; }
 }
+
+/* --- Таблицы в статьях происхождений (места поражения, оснащение манипуляторов) ---
+   Длинные текстовые колонки раньше распирали страницу вправо: таблица шире контейнера. */
+.origins-article .table-wrap { margin: 18px 0 22px; max-width: 100%; overflow-x: auto; }
+.origins-article .orig-table { width: 100%; table-layout: fixed; margin: 0; }
+.origins-article .orig-table th,
+.origins-article .orig-table td {
+    white-space: normal;          /* .acard-table тянет nowrap — иначе текст вылезает за ячейку */
+    text-align: left;
+    vertical-align: top;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.origins-article .orig-table th:first-child { width: 30%; }
+.origins-article .orig-table thead th { white-space: nowrap; }
+
+@media (max-width: 767px) {
+    /* на узком экране JS транспонирует таблицу в карточки — фиксированные ширины мешают */
+    .origins-article .orig-table { table-layout: auto; }
+    .origins-article .orig-table th:first-child { width: auto; }
+}

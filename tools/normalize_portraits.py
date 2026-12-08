@@ -42,6 +42,7 @@ SOURCES = {
     'gul':                               'images/origins/ghoul.png',
     'supermutant':                       'images/origins/super-mutant.png',
     'ten':                               'images/origins/shadow.png',
+    'mister-pomoshchnik':                'images/origins/mister-handy.png',
 }
 
 
