@@ -34,9 +34,10 @@ def main():
         '|---|---|---|---|---|---|---|',
     ]
     for n, r in enumerate(rules, 1):
-        tgt = r.get('target_title') or '—'
+        tgt = r.get('target_title') or ''
         if r.get('url'):
-            tgt += ' — `%s`' % r['url']
+            tgt = (tgt + ' — ' if tgt else '') + '`%s`' % r['url']
+        tgt = tgt or '—'
         where = ', '.join(LANG.get(a, a) for a in r.get('used_in', [])) or '—'
         lines.append('| %d | `%s` | %s | %s | %s | %s | %s |' % (
             n, r['token'], r['kind'], tgt, GLYPH.get(r['status'], r['status']),
