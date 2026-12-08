@@ -1,42 +1,63 @@
 /* ============================================================
-   ПЕРКИ — нативные статьи категории perki (25), вывод = «Блог категории»
-   с Page Class «perks-page». Каждая статья содержит
-   <div class="perk-card" data-req-attr…><div class="perk-card-body">…
-   Стилевой блок перенесён с SPPB-страницы /perki (его inline-стили видны
-   только там) + адаптация селекторов под Joomla 5 (.blog-item вместо
-   старого .article) + сетка в 2 колонки.
+   ПЕРКИ — вывод статей категории perki через альтернативный layout
+   html/com_content/category/perks.php (пункт меню «Категория → Perks»).
+   Разметка layout:  .perks-blog (Page Class пункта меню добавляется сюда:
+   cols-3 … cols-6 меняют число колонок) > .perks-grid > .perk-card-item
+     > .perk-card-title + .perk-card-content
+   Внутри карточки — текст статьи с его собственной разметкой
+   .perk-card > .perk-card-body (иконка 30% / текст 70%).
+   Стили .perk-card из текста статей НЕ стилизуем (иначе рамка в рамке).
    Добавляется в templates/shaper_helixultimate/css/custom.css.
    ============================================================ */
 
-/* Заголовок статьи в blog-вью — чёрным (как на старом сайте) */
-.perks-page .blog-item .article-header h2 a,
-.perks-page .blog-item .article-header h2 { color: #000; }
-
-/* Рамка-карточка: в старом CSS вешалась на .perks-page .article,
-   в Joomla 5 статья blog-вью — .blog-item */
-.perks-page .blog-item {
-    box-sizing: border-box;
-    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)), url('/images/food-truck-pattern.jpg');
-    background-repeat: repeat;
-    background-position: center;
-    box-shadow: 7px 5px 0px 0px #C3C3C3;
-    padding: 10px;
-}
-
-/* Сетка вывода: 2 колонки, на мобильных 1
-   (либо задайте «Колонки вводных текстов = 2» в пункте меню — тогда
-   этот блок можно убрать) */
-.perks-page .blog-items {
+/* === Сетка карточек: по умолчанию 2 колонки === */
+.perks-blog .perks-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     align-items: start;
 }
-@media (max-width: 768px) {
-    .perks-page .blog-items { grid-template-columns: 1fr; }
+
+/* Колонки управляются Page Class пункта меню: «cols-3», «cols-4» … */
+.perks-blog.cols-1 .perks-grid { grid-template-columns: 1fr; }
+.perks-blog.cols-3 .perks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.perks-blog.cols-4 .perks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.perks-blog.cols-5 .perks-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.perks-blog.cols-6 .perks-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+/* Планшет: 3+ колонки сжимаются до 2 */
+@media (max-width: 991px) {
+    .perks-blog.cols-3 .perks-grid,
+    .perks-blog.cols-4 .perks-grid,
+    .perks-blog.cols-5 .perks-grid,
+    .perks-blog.cols-6 .perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* === Раскладка карточки: иконка 30% / текст 70% (как было) === */
+/* Мобильный: одна колонка */
+@media (max-width: 600px) {
+    .perks-blog .perks-grid { grid-template-columns: 1fr; }
+}
+
+/* === Карточка-статья: рамка с паттерном (как на старом сайте) === */
+.perks-blog .perk-card-item {
+    box-sizing: border-box;
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)), url('/images/food-truck-pattern.jpg');
+    background-repeat: repeat;
+    background-position: center;
+    box-shadow: 7px 5px 0px 0px #C3C3C3;
+    padding: 12px;
+}
+
+/* Заголовок карточки — чёрным (как было: .article-header h2 a) */
+.perks-blog .perk-card-title,
+.perks-blog .perk-card-title a {
+    color: #000 !important;
+    margin: 0 0 8px 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+/* === Раскладка карточки внутри статьи: иконка 30% / текст 70% === */
 .perk-card-body {
     display: flex;
     flex-direction: row;
@@ -81,7 +102,7 @@
     .perk-card-text-col { width: 100%; padding: 5px 15px 15px 15px; }
 }
 
-/* === Панель фильтров (стили со старой страницы, без изменений) === */
+/* === Панель фильтров (заготовка со старого сайта, пока не используется) === */
 #filter-attributes {
     display: flex;
     flex-wrap: wrap;
@@ -175,4 +196,26 @@
         font-size: 14px;
         line-height: 1.2;
     }
+}
+
+/* === Адаптивные таблицы: свёртка в пары «поле | значение» на мобильных === */
+table.xposed {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+table.xposed th, table.xposed td {
+    border: 1px solid #000;
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+table.xposed th {
+    width: 40%;
+    background-color: #000;
+    color: #fff;
+}
+table.xposed td {
+    width: 60%;
+    background-color: #f0dea8;
 }
