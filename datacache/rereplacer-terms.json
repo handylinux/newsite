@@ -19,7 +19,10 @@
    "source": "datacache/rereplacer-70.sql (правило «Кубик»)",
    "http": 200,
    "status": "ok",
-   "note": "правило уже на сайте"
+   "note": "правило уже на сайте",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{9-мм пистолет}",
@@ -29,7 +32,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{боевой нож}",
@@ -39,7 +45,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{помповый дробовик}",
@@ -49,7 +58,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{охотничья винтовка}",
@@ -59,7 +71,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{гладкоствольный револьвер}",
@@ -69,7 +84,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Лук}",
@@ -79,7 +97,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{мачете}",
@@ -89,7 +110,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": 200,
    "status": "ok",
-   "note": ""
+   "note": "",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Пороховой Бландербасс}",
@@ -99,7 +123,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": null,
    "status": "missing",
-   "note": "в каталоге нет; похожие: Пороховой мушкетон / Пороховой мушкет / Пороховой пистолет"
+   "note": "в каталоге нет; похожие: Пороховой мушкетон / Пороховой мушкет / Пороховой пистолет",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{гладкоствольный пистолет}",
@@ -109,7 +136,10 @@
    "source": "out/weapons/weapons-push.json",
    "http": null,
    "status": "missing",
-   "note": "в каталоге нет; похожие: Гладкоствольный револьвер"
+   "note": "в каталоге нет; похожие: Гладкоствольный револьвер",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{боевой брони}",
@@ -119,7 +149,10 @@
    "source": "out/boevaya-bronya.html",
    "http": 404,
    "status": "planned",
-   "note": "статья сгенерирована, на сайте 404"
+   "note": "статья сгенерирована, на сайте 404",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Боевой брони}",
@@ -129,7 +162,10 @@
    "source": "out/boevaya-bronya.html",
    "http": 404,
    "status": "planned",
-   "note": "та же статья, другая падежная форма"
+   "note": "та же статья, другая падежная форма",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Кожаный нагрудник}",
@@ -139,7 +175,10 @@
    "source": "out/kozhanaya-bronya.html",
    "http": 404,
    "status": "planned",
-   "note": "статья сгенерирована, на сайте 404"
+   "note": "статья сгенерирована, на сайте 404",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Деревянный нагрудник и деревянный наруч или деревянный понож}",
@@ -149,7 +188,10 @@
    "source": "—",
    "http": null,
    "status": "missing",
-   "note": "набора брони нет ни в out/, ни в данных — нужна статья «Деревянная броня»"
+   "note": "набора брони нет ни в out/, ни в данных — нужна статья «Деревянная броня»",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Крепкая одежда}",
@@ -159,7 +201,10 @@
    "source": "datacache/clothes-ru.json (clothing_sturdy_clothes)",
    "http": null,
    "status": "unresolved",
-   "note": "в данных «Прочная одежда» — сверить название перед генерацией"
+   "note": "в данных «Прочная одежда» — сверить название перед генерацией",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Охотничье одеяние из шкуры}",
@@ -169,7 +214,10 @@
    "source": "datacache/clothes-ru.json (Шкура)",
    "http": null,
    "status": "unresolved",
-   "note": "точного предмета нет; ближайшее — «Шкура»"
+   "note": "точного предмета нет; ближайшее — «Шкура»",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{охотничий капюшон}",
@@ -179,7 +227,10 @@
    "source": "datacache/clothes-ru.json (Капюшон)",
    "http": null,
    "status": "planned",
-   "note": "предмет в данных есть («Капюшон»), статья появится"
+   "note": "предмет в данных есть («Капюшон»), статья появится",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Бронежилет}",
@@ -189,7 +240,10 @@
    "source": "—",
    "http": null,
    "status": "planned",
-   "note": "токен оставляем — статья появится"
+   "note": "токен оставляем — статья появится",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Мультитул}",
@@ -199,7 +253,10 @@
    "source": "—",
    "http": null,
    "status": "planned",
-   "note": "токен оставляем — статья появится"
+   "note": "токен оставляем — статья появится",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Хлама}",
@@ -209,7 +266,10 @@
    "source": "—",
    "http": null,
    "status": "planned",
-   "note": "токен оставляем — статья появится"
+   "note": "токен оставляем — статья появится",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{Личная безделушка}",
@@ -219,7 +279,10 @@
    "source": "—",
    "http": null,
    "status": "planned",
-   "note": "токен оставляем — статья появится"
+   "note": "токен оставляем — статья появится",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{таблице случайной еды}",
@@ -229,7 +292,10 @@
    "source": "раздел «Еда» / таблицы",
    "http": 200,
    "status": "planned",
-   "note": "таблица ещё не опубликована"
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{таблице случайных напитков}",
@@ -239,7 +305,10 @@
    "source": "раздел «Еда» / таблицы",
    "http": 200,
    "status": "planned",
-   "note": "таблица ещё не опубликована"
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "dikar"
+   ]
   },
   {
    "token": "{таблице Диковинок и ценностей}",
@@ -249,7 +318,101 @@
    "source": "раздел «Еда» / таблицы",
    "http": 200,
    "status": "planned",
-   "note": "таблица ещё не опубликована"
+   "note": "таблица ещё не опубликована",
+   "used_in": [
+    "dikar"
+   ]
+  },
+  {
+   "token": "{Лазерный пистолет}",
+   "kind": "weapon",
+   "target_title": "Лазерный пистолет",
+   "url": "/oruzhie/energooruzhie/lazernyj-pistolet",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "bos"
+   ]
+  },
+  {
+   "token": "{10-мм пистолет}",
+   "kind": "weapon",
+   "target_title": "10-мм пистолет",
+   "url": "/oruzhie/strelkovoe-oruzhie/10-mm-pistolet",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "bos"
+   ]
+  },
+  {
+   "token": "{Боевой нож}",
+   "kind": "weapon",
+   "target_title": "Боевой нож",
+   "url": "/oruzhie/oruzhie-blizhnego-boya/boevoj-nozh",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "bos"
+   ]
+  },
+  {
+   "token": "{Форма}",
+   "kind": "clothes",
+   "target_title": "Униформа Братства Стали",
+   "url": null,
+   "source": "datacache/clothes-ru.json (clothing_bos_uniform)",
+   "http": null,
+   "status": "planned",
+   "note": "набор одежды Братства; статья появится",
+   "used_in": [
+    "bos"
+   ]
+  },
+  {
+   "token": "{капюшон Братства}",
+   "kind": "clothes",
+   "target_title": "Капюшон Братства Стали",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "головной убор — отдельно от формы",
+   "used_in": [
+    "bos"
+   ]
+  },
+  {
+   "token": "{Голографические жетоны Братства}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "токен оставляем — статья появится",
+   "used_in": [
+    "bos"
+   ]
+  },
+  {
+   "token": "{Броня и шляпа полевого писца Братства}",
+   "kind": "armor",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "missing",
+   "note": "набора брони писца нет ни в out/, ни в данных",
+   "used_in": [
+    "bos"
+   ]
   }
  ]
 }
