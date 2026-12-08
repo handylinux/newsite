@@ -312,3 +312,35 @@ var pane = el.closest('.atab-pane, .note-block, .load-row');
 третий элемент заменяет список источника; описания остаются авторские.
 Черты: `'traits_prepend'` (описание черты происхождения), `'trait_titles'` (заголовок плашки),
 `'trait_renames'` (канонические имена, например «Быстрая стрельба» → «Быстрый выстрел»).
+
+## 14. Старый сайт снова рендерит: патч SPPB 5 → 7
+
+Старый сайт (`fallout-2d20.ru`) стоит на том же хостинге, что и новый, база
+`c54016_fallout_2d20_ru`, префикс `jos_`. На нём **SPPB 7.0.0-beta2**, но 320 страниц
+лежали в формате 5.0.10 — семёрка их не читает, поэтому страницы были пустыми,
+а контент прятался в колонке `content` (в `jos_content` от статьи только заголовок).
+
+Патч (сделан, 319 страниц, 0 ошибок):
+
+```bash
+./tools/server.sh put tools/sppb_export.php '~/tmp/sppb_export.php'
+./tools/server.sh ssh 'php ~/tmp/sppb_export.php ~/tmp/sppb_old.jsonl.gz /home/c54016/fallout-2d20.ru/www'
+./tools/server.sh get '~/tmp/sppb_old.jsonl.gz' /tmp/sppb_old.jsonl.gz
+python3 tools/convert_old_site.py /tmp/sppb_old.jsonl.gz -o /tmp/old_site_convert.sql   # convert5to7.py
+./tools/server.sh put tools/sql_apply.php '~/tmp/sql_apply.php'
+./tools/server.sh ssh 'php ~/tmp/sql_apply.php ~/tmp/old_site_convert.sql /home/c54016/fallout-2d20.ru/www'
+```
+
+Бэкап: `jos_sppagebuilder_bak5` (откат — UPDATE JOIN по id). Кэш сайта чистить после.
+
+Теперь тело статьи берётся прямо со старого сайта — **там есть названия панелей**
+(имена черт и комплектов), чего в дампе не было:
+
+```bash
+python3 tools/fetch_old_body.py 177 -o /tmp/body-177.html     # Выживший
+python3 tools/build_origin_article.py vyzhivshij --body /tmp/body-177.html
+```
+
+Парсер при этом: `<br>` → отдельные пункты, картинка `/images/CD.png` → `{/CD}`,
+ссылки на предметы внутри списков и таблиц → токены `{название}`, чистка пробелов
+перед знаками («мачете , бита» → «мачете, бита»), склейка абзацев, разорванных вёрсткой.

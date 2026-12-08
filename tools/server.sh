@@ -21,6 +21,11 @@ case "${1:-}" in
     shift
     scp -q -i "$SSH_KEY" -o StrictHostKeyChecking=no "$HERE/tools/_q.php" "$SSH_USER@$SSH_HOST:/tmp/_q.php"
     "${SSH[@]}" "php /tmp/_q.php $(printf '%q' "$1") $(printf '%q' "$SITE_ROOT")" ;;
+  sqlold)
+    # тот же помощник, но по базе СТАРОГО сайта (fallout-2d20.ru, он выключен, но данные на месте)
+    shift
+    scp -q -i "$SSH_KEY" -o StrictHostKeyChecking=no "$HERE/tools/_q.php" "$SSH_USER@$SSH_HOST:/tmp/_q.php"
+    "${SSH[@]}" "php /tmp/_q.php $(printf '%q' "$1") /home/c54016/fallout-2d20.ru/www" ;;
   put)  shift; scp -q -i "$SSH_KEY" -o StrictHostKeyChecking=no "$1" "$SSH_USER@$SSH_HOST:$2"; echo "залито: $2" ;;
   get)  shift; scp -q -i "$SSH_KEY" -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST:$1" "$2"; echo "скачано: $2" ;;
   css)

@@ -17,7 +17,7 @@ build_origin_article.py — сборка страницы происхожден
 Спецификации статей — в ARTICLES ниже. Токены снаряжения задаются вручную
 («wrap»): какие фрагменты текста обернуть в {}, в каком падеже написаны.
 """
-import argparse, base64, io, json, os, re, subprocess, sys, html
+import argparse, base64, copy, io, json, os, re, subprocess, sys, html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -350,63 +350,16 @@ ARTICLES = {
         'portrait': 'images/origins/portraits/vyzhivshij.png',
         'about_title': 'О происхождении',
         'lead_sentences': 1,
-        # Состав комплектов — из PWA (equipmentKits/wastelander.json), там же
-        # черты (traits.json) и их канонические имена. Старый сайт отдаёт только
-        # описания комплектов и текст «О происхождении».
-        'trait_titles': {'Черты': 'Черта: Выживший'},
-        'traits_prepend': ['Вы закалены жизнью на пустоши.'],
-        'trait_renames': {'Быстрая стрельба': 'Быстрый выстрел'},
-        'kit_sections': [
-            ('НАЕМНИК', 'Наёмник', [
-                '{Прочная одежда}',
-                '{кожаный} нагрудник, или {кожаный} наруч и {кожаный} поног (на ваш выбор, какая рука и нога)',
-                'Одно оружие ближнего боя на выбор: {бейсбольная бита}, {балонный ключ}',
-                'Одно оружие дальнего боя на выбор: {10-мм пистолет}, {револьвер калибра .44}, '
-                '{охотничья винтовка}, {гладкоствол} — 5 + 5 {/CD} патронов для выбранного оружия',
-                'Заметка с рекламой работы в соседнем населенном пункте, предлагающая заплатить 50 крышек.',
-                '15 крышек',
-            ]),
-            ('РЕЙДЕР', 'Рейдер', [
-                '{Портупея}',
-                'Нагрудник {рейдерской брони} и один наруч {рейдерской брони}',
-                'Одно оружие ближнего боя на выбор: {свинцовая труба}, {бильярдный кий}, {балонный ключ}',
-                '{Гладкоствол} с 5 + 5 {/CD} патронов .38 калибра',
-                '1 доза {Винта} или {Антирадина}',
-                '1 {Коктейль Молотова} или 1 {стимпак}',
-                '15 крышек',
-            ]),
-            ('ПОСЕЛЕНЕЦ', 'Поселенец', [
-                '{Прочная одежда}',
-                'Одно оружие ближнего боя на выбор: {выкидной нож}, {разводной ключ}, {скалка}, {кастет}',
-                '{Гладкоствол} с 3 + 3 {/CD} патронов .38 калибра',
-                '2 броска по {таблице случайной еды}',
-                '1 бросок по {таблице Диковинок и ценностей}',
-                '45 крышек',
-            ]),
-            ('ТОРГОВЕЦ', 'Торговец', [
-                '{Прочная одежда}',
-                '{кожаный} нагрудник, или {кожаный} наруч и {кожаный} поног (на ваш выбор, какая рука и нога)',
-                '{Гладкоствол} с 4 + 4 {/CD} патронов .38 калибра',
-                '1 бросок по {таблице Диковинок и ценностей}',
-                'Товары: по 3 броска на столах с боеприпасами, помощью и ненужной добычей.',
-                '{Вьючный брамин} (см. Брамин)',
-                '50 крышек',
-            ]),
-            ('СТРАННИК', 'Путешественник', [
-                '{Костюм бродяги}',
-                'Одно оружие ближнего боя на выбор: {выкидной нож}, {разводной ключ}, {скалка}, {кастет}',
-                '{Гладкоствол} с 4 + 4 {/CD} патронов .38 калибра',
-                '1 доза {Винта} или {Антирадина}',
-                '1 бросок по {таблице Диковинок и ценностей}',
-                '30 крышек',
-            ]),
-        ],
-        # опечатки старого текста (правятся в абзацах и списках)
-        'text_patches': [
-            ('нашли собщество', 'нашли сообщество'),
-            ('Убеежища 15', 'Убежища 15'),
-            ('перк . Каждая', 'перк. Каждая'),
-        ],
+        # Источник — страница конструктора старого сайта (SPPB-страница 77 / статья 177):
+        # вступление, ДВА набора черт (Выживший и житель НКР — можно брать из обоих),
+        # пять комплектов. Названия панелей там есть, ссылки на предметы превращаются в токены.
+        'trait_titles': {
+            'ЧЕРТЫ ВЫЖИВШЕГО': 'Черты Выжившего',
+            'ЧЕРТЫ ЖИТЕЛЯ НКР': 'Черты жителя НКР',
+        },
+        # «Вы можете выбрать две черты из происхождения Выжившего, две черты жителя НКР
+        # или одну черту и один перк» — эта подводка идёт в плашку, а не в «О происхождении»
+        'traits_lead': True,
     },
 }
 
@@ -425,6 +378,49 @@ def fetch_body(art_id, alias, catid=27, sef=None):
     return s[i:j if j > i else len(s)]
 
 
+CD_PLACEHOLDER = '{/CD}'
+BR = '\u0001'          # метка переноса строки: переживает get_text(strip=True)
+
+
+def _clean_text(t):
+    """Убрать лишние пробелы: «мачете , бита» → «мачете, бита», «патронов .38» не трогаем."""
+    t = re.sub(r'\s+([,.;:!?])(?=\s|$)', r'\1', t)   # точка в «.38 калибра» — не пунктуация
+    t = re.sub(r',(?=[А-Яа-яЁёA-Za-z{«“])', ', ', t)    # «нож},{ключ» — вернуть пробел после запятой
+    t = re.sub(r'\s+([»”])', r'\1', t)
+    t = re.sub(r'([«“])\s+', r'\1', t)
+    t = re.sub(r'\s+\}', '}', t)
+    t = re.sub(r'\{ ', '{', t)
+    return re.sub(r'[ \t]{2,}', ' ', t).strip()
+
+
+def _text_of(el, mark_links=False):
+    """Текст элемента с человеческими правилами:
+       <br> → перевод строки; картинка Боевого Кубика → {/CD};
+       при mark_links=True названия-ссылки на каталог оборачиваются в {} (это токены)."""
+    el = copy.copy(el)
+    for img in el.find_all('img'):
+        alt = (img.get('alt') or '').lower()
+        src = (img.get('src') or '').lower()
+        if 'cd.png' in src or 'кубик' in alt or 'боевой кубик' in alt:
+            img.replace_with(CD_PLACEHOLDER)
+        else:
+            img.decompose()
+    for a in el.find_all('a'):
+        href = a.get('href') or ''
+        if mark_links and href.startswith('/'):
+            a.replace_with('{%s}' % a.get_text(' ', strip=True))
+        else:
+            a.unwrap()
+    for br in el.find_all('br'):
+        br.replace_with(BR)                  # get_text(strip=True) съел бы обычный \n
+    return _clean_text(el.get_text('', strip=False)).replace(BR, '\n')
+
+
+def _split_para(t):
+    """Строки, разлепленные <br>, — снова отдельные абзацы/пункты."""
+    return [x.strip() for x in t.split('\n') if x.strip()]
+
+
 def parse_body(raw):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(raw, 'lxml')
@@ -441,7 +437,7 @@ def parse_body(raw):
                 cells = []
                 for c in tr.find_all(['td', 'th']):
                     cells.append({
-                        'text': re.sub(r'\s+', ' ', c.get_text(' ', strip=True)),
+                        'text': ' '.join(_split_para(_text_of(c, mark_links=True))),
                         'th': c.name == 'th',
                     })
                 if cells:
@@ -474,7 +470,7 @@ def parse_body(raw):
                 adv = draw = ''
                 paras = []
                 for p in body.find_all('p'):
-                    t = re.sub(r'\s+', ' ', p.get_text(' ', strip=True))
+                    t = _text_of(p)
                     if not t:
                         continue
                     if re.match(r'(?i)^ПРИЕМУЩЕСТВО', t):
@@ -484,9 +480,9 @@ def parse_body(raw):
                     else:
                         paras.append(t)
                 items.append({
-                    'title': re.sub(r'\s+', ' ', ttl.get_text(' ', strip=True)),
+                    'title': _clean_text(ttl.get_text(' ', strip=True)),
                     'adv': adv, 'draw': draw, 'paras': paras,
-                    'list': [re.sub(r'\s+', ' ', li.get_text(' ', strip=True)) for li in body.find_all('li')],
+                    'list': [x for li in body.find_all('li') for x in _split_para(_text_of(li, mark_links=True))],
                 })
             if sections and sections[-1]['kind'] == 'group':
                 sections[-1]['items'].extend(items)
@@ -496,7 +492,7 @@ def parse_body(raw):
         if in_panel(el):
             continue
         if el.name in ('h2', 'h3'):
-            cur = {'kind': 'text', 'title': re.sub(r'\s+', ' ', el.get_text(' ', strip=True)).strip(), 'paras': [], 'list': []}
+            cur = {'kind': 'text', 'title': _clean_text(el.get_text(' ', strip=True)), 'paras': [], 'list': []}
             sections.append(cur)
             continue
         if el.name == 'p':
@@ -524,12 +520,26 @@ def parse_body(raw):
                 continue
         if el.name in ('ul', 'ol'):
             if cur is not None:
-                cur['list'].extend(re.sub(r'\s+', ' ', li.get_text(' ', strip=True))
-                                   for li in el.find_all('li', recursive=False))
+                for li in el.find_all('li', recursive=False):
+                    cur['list'].extend(_split_para(_text_of(li, mark_links=True)))
             continue
-        t = re.sub(r'\s+', ' ', el.get_text(' ', strip=True))
-        if t:
+        for t in _split_para(_text_of(el)):
             (intro if cur is None else cur['paras']).append(t)
+    def _glue(paras):
+        out = []
+        for p in paras:
+            if isinstance(p, dict):          # маркер таблицы
+                out.append(p); continue
+            if out and isinstance(out[-1], str) and not re.search(r'[.!?:»”)]$', out[-1]):
+                out[-1] = out[-1] + ' ' + p
+            else:
+                out.append(p)
+        return out
+
+    intro = _glue(intro)
+    for sec in sections:
+        if sec.get('kind') == 'text':
+            sec['paras'] = _glue(sec['paras'])
     return {'intro': intro, 'sections': sections, 'intro_tables': intro_sec.get('tables', [])}
 
 
