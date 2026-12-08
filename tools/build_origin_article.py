@@ -271,6 +271,31 @@ ARTICLES = {
             (1, 4): [],                      # 5 крышек
         },
     },
+    'ten': {
+        'id': 343,
+        'alias': 'ten',
+        'title': 'Тень',
+        'origin': 'ТЕНЬ',
+        # портрет из репозитория rpg-companions (канон)
+        'portrait': 'images/origins/shadow.png',
+        'about_title': 'О происхождении',
+        'text_patches': [
+            ('Стелс-боя ,', 'Стелс-боя,'),
+            ('Стелс-бой ,', 'Стелс-бой,'),
+        ],
+        # у этого происхождения один комплект — обычным списком, не спойлером
+        'list_wrap': {
+            'Комплект снаряжения': {
+                0: ['Лазерная винтовка'],
+                1: ['Бампер-меч'],
+                2: ['рейдерской брони'],
+                3: ['Стелс-бой'],
+                4: ['таблице случайной еды'],
+                5: ['таблице случайных напитков'],
+            },
+        },
+        'wrap': {},
+    },
 }
 
 
@@ -329,7 +354,7 @@ def parse_body(raw):
         if in_panel(el):
             continue
         if el.name in ('h2', 'h3'):
-            cur = {'kind': 'text', 'title': re.sub(r'\s+', ' ', el.get_text(' ', strip=True)), 'paras': [], 'list': []}
+            cur = {'kind': 'text', 'title': re.sub(r'\s+', ' ', el.get_text(' ', strip=True)).strip(), 'paras': [], 'list': []}
             sections.append(cur)
             continue
         if el.name in ('ul', 'ol'):
@@ -489,8 +514,12 @@ def render_fragment(spec, D):
                 out.append('<p class="descr">%s</p>' % esc(patched(spec, p)))
             if sec['list']:
                 out.append('<ul class="orig-list">')
-                for li in sec['list']:
+                lw = spec.get('list_wrap', {}).get(sec['title'], {})
+                for li_idx, li in enumerate(sec['list']):
                     line = patched(spec, li)
+                    terms = lw.get(li_idx, [])
+                    if terms:
+                        line = wrap_item(line, terms)
                     if spec.get('bold_list_lead'):
                         m = re.match(r'^([^:]{2,40}):\s*(.+)$', li, re.S)
                         if m:
