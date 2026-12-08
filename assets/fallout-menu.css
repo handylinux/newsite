@@ -59,11 +59,11 @@
     text-underline-offset: 4px;
 }
 
-/* Текущий/активный пункт — андерлайн */
+/* Текущий пункт — андерлайн.
+   Только .current (точное совпадение страницы): .active в Joomla — это
+   «след», и при заходе по URL без пункта меню он помечает главную. */
 .fallout-menu ul.menu > li.current > a,
-.fallout-menu ul.menu > li.active > a,
-.fallout-menu ul.menu a.current,
-.fallout-menu ul.menu a.active {
+.fallout-menu ul.menu a.current {
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 4px;
