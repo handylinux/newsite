@@ -23,7 +23,9 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 /** @var \Joomla\Component\Content\Site\View\Category\HtmlView $this */
 
 // perk.js (фильтр по атрибутам) — только на категориях с маркером.
-HTMLHelper::_('script', 'templates/shaper_helixultimate/js/perk.js', ['defer' => true]);
+// Прямой тег: assets, добавленные во время рендера компонента, могут не
+// попасть в уже отрендеренный head — <script> в теле срабатывает всегда.
+echo '<script src="/templates/shaper_helixultimate/js/perk.js" defer></script>';
 
 $sfx   = trim((string) $this->params->get('pageclass_sfx', ''));
 $htag  = $this->params->get('show_page_heading') ? 'h2' : 'h1';
