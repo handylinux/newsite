@@ -52,6 +52,7 @@
 /* Левая половина: жёлтая панель — natural size, по центру ячейки,
    вертикальное выравнивание персонажа; никакого другого оформления */
 .origins-blog .oimg {
+    min-width: 0;                  /* иначе широкий портрет распирает половину и карточка ломается */
     padding: 20px 0;
     background-image: url('/images/2025/03/30/bg-fon-3.png');
     background-repeat: no-repeat;
@@ -64,12 +65,16 @@
 
 .origins-blog .oimg img {
     max-width: 92%;
+    max-height: 340px;             /* портреты 2048px — ограничиваем по высоте */
+    width: auto;
     height: auto;
 }
 
 /* Правая половина: паттерн (как у перков) + падающая тень
    — тень ТОЛЬКО у блока описания */
 .origins-blog .otext {
+    display: flex;                 /* кнопка всегда прижата к низу карточки */
+    flex-direction: column;
     padding: 30px 20px 30px 30px;
     background-image: url('/images/food-truck-pattern.jpg');
     background-repeat: repeat;
@@ -99,7 +104,8 @@
 /* CTA в карточке: компактная посадка (как в витрине каталога),
    гарантированно влезает в половину колонки */
 .origins-blog .otext .wrapper {
-    margin-top: 14px;
+    margin-top: auto;              /* прижимаем CTA к низу */
+    padding-top: 14px;
 }
 
 .origins-blog .cta {
