@@ -184,12 +184,13 @@ body{background-image:url("data:image/webp;base64,UklGRlw5AABXRUJQVlA4IFA5AACw+g
     padding-top: 40px;      /* 25px из catalog.css + 15px воздуха внутри плашки */
     padding-bottom: 40px;
 }
-/* воздух МЕЖДУ двумя плашками черт — только margin, иначе они слипаются */
-.origins-article .note-block + .note-block { margin-top: 26px; }
+/* воздух МЕЖДУ двумя плашками черт — 30 снизу + 30 сверху = 60px
+   (margin’ы соседей схлопнулись бы, поэтому задаём одним значением) */
+.origins-article .note-block + .note-block { margin-top: 60px; }
 .origins-article .note-block .asp .asp-bi p.descr { margin: 0; }
 
 /* --- КОМПЛЕКТЫ СНАРЯЖЕНИЯ: плотнее, как отступы между спойлерами черт --- */
-.origins-article .sec-block:has(+ .load-row) { margin: 30px auto 12px; }
+.origins-article .sec-block:has(+ .load-row) { margin: 60px auto 12px; }
 /* ряд комплектов: каталожный .row даёт по 15px padding каждой колонке (на мобильном
    это 30px дыры между карточками) — вертикаль убираем, между карточками 10px */
 .origins-article .load-row { margin-top: 0; margin-bottom: 0; }
@@ -205,8 +206,8 @@ body{background-image:url("data:image/webp;base64,UklGRlw5AABXRUJQVlA4IFA5AACw+g
     .origins-article .page-title { font-size: 34px; letter-spacing: -.02em; }
     .origins-article .orig-hero .hero-img img { max-height: 320px; }
     .origins-article .note-block { padding-top: 32px; padding-bottom: 32px; }
-    .origins-article .sec-block:has(+ .load-row) { margin: 26px auto 10px; }
-    .origins-article .note-block + .note-block { margin-top: 22px; }
+    .origins-article .sec-block:has(+ .load-row) { margin: 48px auto 10px; }
+    .origins-article .note-block + .note-block { margin-top: 48px; }
 }
 
 </style></head>
