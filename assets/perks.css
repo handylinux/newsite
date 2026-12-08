@@ -219,3 +219,8 @@ table.xposed td {
     width: 60%;
     background-color: #f0dea8;
 }
+
+/* === Якоря: карточка по прямой ссылке /perki#<alias> не уезжает под шапку === */
+.perks-blog .perk-card-item {
+    scroll-margin-top: 100px;
+}
