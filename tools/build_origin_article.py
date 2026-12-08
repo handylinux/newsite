@@ -151,6 +151,29 @@ ARTICLES = {
             (1, 6): [],
         },
     },
+    'atom': {
+        'id': 342,
+        'alias': 'ditya-atoma',
+        'title': 'Дитя Атома',
+        'origin': 'Дитя Атома',
+        'portrait': 'images/2025/05/07/img_4113.png',
+        'about_title': 'О происхождении',
+        # в источнике «радиации 2 кд» — это боевые кубики, приводим к токену сайта
+        'text_patches': [('радиации 2 кд', 'радиации 2 {/CD}')],
+        'wrap': {
+            (0, 0): ['Жесткая одежда'],
+            (0, 1): ['Прогулочная трость'],
+            (0, 2): ['Гамма-пушка'],
+            (0, 3): ['Стимпак'],
+            (0, 4): [],                      # 10 крышек — валюта
+            (0, 5): ['таблице случайной еды'],
+            (1, 0): ['Прочная одежда', 'костюм бродяги'],
+            (1, 1): ['Мачете'],
+            (1, 2): ['Гамма-пушка'],
+            (1, 3): ['Противогаз'],
+            (1, 4): ['таблице случайной еды'],
+        },
+    },
 }
 
 
@@ -301,7 +324,7 @@ def render_fragment(spec, D):
             out.append('  <h3 class="note-title">%s</h3>'
                        % esc(spec.get('trait_titles', {}).get(sec['title'], sec['title'])))
             for p in sec['paras']:
-                out.append('  <p class="descr">%s</p>' % esc(p))
+                out.append('  <p class="descr">%s</p>' % esc(patched(spec, p)))
             if traits_lead:
                 out.append('  <p class="descr">%s</p>' % esc(traits_lead))
                 traits_lead = ''
@@ -322,7 +345,7 @@ def render_fragment(spec, D):
                         out.append('        <p class="descr"%s><b>НЕДОСТАТОК:</b> %s</p>'
                                    % (' style="margin-top:10px"' if it['adv'] else '', esc(it['draw'])))
                     for p in it['paras']:
-                        out.append('        <p class="descr">%s</p>' % esc(p))
+                        out.append('        <p class="descr">%s</p>' % esc(patched(spec, p)))
                     out.append('      </div></div>')
                     out.append('    </div>')
                 out.append('  </div>')
@@ -347,7 +370,7 @@ def render_fragment(spec, D):
                     out.append('        <p class="descr"%s><b>НЕДОСТАТОК:</b> %s</p>'
                                % (' style="margin-top:10px"' if it['adv'] else '', esc(it['draw'])))
                 for p in it['paras']:
-                    out.append('        <p class="descr">%s</p>' % esc(p))
+                    out.append('        <p class="descr">%s</p>' % esc(patched(spec, p)))
                 out.append('      </div></div>')
                 out.append('    </div>')
             out.append('  </div>')
@@ -392,7 +415,7 @@ def render_fragment(spec, D):
             out.append('      <button class="asp-h" type="button">%s<span class="asp-caret">&#9656;</span></button>' % esc(it['title']))
             out.append('      <div class="asp-b"><div class="asp-bi">')
             for p in it['paras']:
-                out.append('        <p class="descr">%s</p>' % esc(p))
+                out.append('        <p class="descr">%s</p>' % esc(patched(spec, p)))
             if it['list']:
                 out.append('        <ul class="load-list">')
                 for i_idx, li in enumerate(it['list']):

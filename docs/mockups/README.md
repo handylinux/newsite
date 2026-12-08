@@ -8,5 +8,6 @@
 - `dikar.html` — Дикарь
 - `zhitel-nkr.html` — Житель НКР
 - `minitmen.html` — Минитмен
+- `ditya-atoma.html` — Дитя Атома
 
 Фрагменты для вставки в Joomla — в `out/origins/<alias>.html`.

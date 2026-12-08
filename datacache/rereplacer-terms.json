@@ -115,7 +115,8 @@
    "status": "ok",
    "note": "",
    "used_in": [
-    "dikar"
+    "dikar",
+    "atom"
    ]
   },
   {
@@ -271,7 +272,8 @@
    "status": "planned",
    "note": "таблица ещё не опубликована",
    "used_in": [
-    "dikar"
+    "dikar",
+    "atom"
    ]
   },
   {
@@ -483,7 +485,8 @@
    "status": "unresolved",
    "note": "в данных «Прочная одежда» — сверить название",
    "used_in": [
-    "nkr"
+    "nkr",
+    "atom"
    ]
   },
   {
@@ -761,6 +764,84 @@
    "note": "тип брони; деталь — вне токена",
    "used_in": [
     "minitmen"
+   ]
+  },
+  {
+   "token": "{Гамма-пушка}",
+   "kind": "weapon",
+   "target_title": "Гамма-пушка",
+   "url": "/oruzhie/energooruzhie/gamma-pushka",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "",
+   "used_in": [
+    "atom"
+   ]
+  },
+  {
+   "token": "{Прогулочная трость}",
+   "kind": "weapon",
+   "target_title": "Трость",
+   "url": "/oruzhie/oruzhie-blizhnego-boya/trost",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": "в каталоге называется «Трость»",
+   "used_in": [
+    "atom"
+   ]
+  },
+  {
+   "token": "{Стимпак}",
+   "kind": "item",
+   "target_title": "Стимпак",
+   "url": null,
+   "source": "статья Дитя Атома",
+   "http": null,
+   "status": "planned",
+   "note": "расходник; страницы химии ещё нет",
+   "used_in": [
+    "atom"
+   ]
+  },
+  {
+   "token": "{Прочная одежда}",
+   "kind": "clothes",
+   "target_title": "Прочная одежда",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "предмет есть в данных, страница одежды не собрана",
+   "used_in": [
+    "atom"
+   ]
+  },
+  {
+   "token": "{костюм бродяги}",
+   "kind": "clothes",
+   "target_title": "Костюм бродяги",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "предмет есть в данных, страница одежды не собрана",
+   "used_in": [
+    "atom"
+   ]
+  },
+  {
+   "token": "{Противогаз}",
+   "kind": "clothes",
+   "target_title": "Противогаз",
+   "url": null,
+   "source": "datacache/clothes-ru.json",
+   "http": null,
+   "status": "planned",
+   "note": "предмет есть в данных, страница одежды не собрана",
+   "used_in": [
+    "atom"
    ]
   }
  ]

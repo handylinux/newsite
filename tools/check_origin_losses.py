@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OLD = Path('/home/user/migration/restore/oldsite/articles.json')
 OUT = ROOT / 'out' / 'origins'
 
-OLD_IDS = {'bos': 2, 'dikar': None, 'nkr': None, 'minitmen': 126}
+OLD_IDS = {'bos': 2, 'dikar': None, 'nkr': None, 'minitmen': 126, 'atom': None}
 ALIASES = {'bos': 'posvyashchjonnyj-v-bratstvo-stali', 'dikar': 'dikar',
-           'nkr': 'zhitel-nkr', 'minitmen': 'minitmen'}
+           'nkr': 'zhitel-nkr', 'minitmen': 'minitmen', 'atom': 'ditya-atoma'}
 RATIO = 0.70
 
 
