@@ -64,8 +64,9 @@
 }
 
 .origins-blog .oimg img {
-    max-width: 92%;
-    max-height: 340px;             /* портреты 2048px — ограничиваем по высоте */
+    /* в карточке живёт миниатюра 250px (images/origins/thumbs/*.webp),
+       поэтому ограничение по ширине дублируем — на случай старых путей */
+    max-width: 250px;
     width: auto;
     height: auto;
 }
