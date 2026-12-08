@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "updated": "2026-12-08",
+ "purpose": "Единый справочник токенов ReReplacer: что во что разворачивается. По нему потом одним скриптом генерится SQL правил (search = token, replace = <a href>текст</a>).",
+ "conventions": {
+  "token": "ровно то, что стоит в тексте статьи, включая падеж и {}",
+  "kind": "weapon | armor | clothes | item | table | symbol",
+  "status": "ok — ссылка жива (200) | planned — статья есть/будет, на сайте пока 404 | missing — цели нет вообще | unresolved — расхождение названий, нужен разбор",
+  "armor_rule": "ссылка ведёт на ТИП брони (Боевая/Кожаная/…); детали (нагрудник, понож, наруч) внутри статьи",
+  "ammo_rule": "патроны и стрелы НЕ оборачиваются",
+  "same_target_variants": "падежные формы — отдельные правила с тем же href; поле target_title связывает их в скрипте"
+ },
+ "rules": [
+  {
+   "token": "{/CD}",
+   "kind": "symbol",
+   "target_title": "Боевой Кубик",
+   "url": "/images/CD.png",
+   "source": "datacache/rereplacer-70.sql (правило «Кубик»)",
+   "http": 200,
+   "status": "ok",
+   "note": "правило уже на сайте"
+  },
+  {
+   "token": "{9-мм пистолет}",
+   "kind": "weapon",
+   "target_title": "9-мм пистолет",
+   "url": "/oruzhie/strelkovoe-oruzhie/9-mm-pistolet",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{боевой нож}",
+   "kind": "weapon",
+   "target_title": "Боевой нож",
+   "url": "/oruzhie/oruzhie-blizhnego-boya/boevoj-nozh",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{помповый дробовик}",
+   "kind": "weapon",
+   "target_title": "Помповый дробовик",
+   "url": "/oruzhie/strelkovoe-oruzhie/pompovyj-drobovik",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{охотничья винтовка}",
+   "kind": "weapon",
+   "target_title": "Охотничья винтовка",
+   "url": "/oruzhie/strelkovoe-oruzhie/okhotnichya-vintovka",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{гладкоствольный револьвер}",
+   "kind": "weapon",
+   "target_title": "Гладкоствольный револьвер",
+   "url": "/oruzhie/strelkovoe-oruzhie/gladkostvolnyj-revolver",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{Лук}",
+   "kind": "weapon",
+   "target_title": "Лук",
+   "url": "/oruzhie/atleticheskoe-oruzhie/luk",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{мачете}",
+   "kind": "weapon",
+   "target_title": "Мачете",
+   "url": "/oruzhie/oruzhie-blizhnego-boya/machete",
+   "source": "out/weapons/weapons-push.json",
+   "http": 200,
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "token": "{Пороховой Бландербасс}",
+   "kind": "weapon",
+   "target_title": null,
+   "url": null,
+   "source": "out/weapons/weapons-push.json",
+   "http": null,
+   "status": "missing",
+   "note": "в каталоге нет; похожие: Пороховой мушкетон / Пороховой мушкет / Пороховой пистолет"
+  },
+  {
+   "token": "{гладкоствольный пистолет}",
+   "kind": "weapon",
+   "target_title": null,
+   "url": null,
+   "source": "out/weapons/weapons-push.json",
+   "http": null,
+   "status": "missing",
+   "note": "в каталоге нет; похожие: Гладкоствольный револьвер"
+  },
+  {
+   "token": "{боевой брони}",
+   "kind": "armor",
+   "target_title": "Боевая броня",
+   "url": "/snaryazhenie/bronya/boevaya-bronya",
+   "source": "out/boevaya-bronya.html",
+   "http": 404,
+   "status": "planned",
+   "note": "статья сгенерирована, на сайте 404"
+  },
+  {
+   "token": "{Боевой брони}",
+   "kind": "armor",
+   "target_title": "Боевая броня",
+   "url": "/snaryazhenie/bronya/boevaya-bronya",
+   "source": "out/boevaya-bronya.html",
+   "http": 404,
+   "status": "planned",
+   "note": "та же статья, другая падежная форма"
+  },
+  {
+   "token": "{Кожаный нагрудник}",
+   "kind": "armor",
+   "target_title": "Кожаная броня",
+   "url": "/snaryazhenie/bronya/kozhanaya-bronya",
+   "source": "out/kozhanaya-bronya.html",
+   "http": 404,
+   "status": "planned",
+   "note": "статья сгенерирована, на сайте 404"
+  },
+  {
+   "token": "{Деревянный нагрудник и деревянный наруч или деревянный понож}",
+   "kind": "armor",
+   "target_title": "Деревянная броня",
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "missing",
+   "note": "набора брони нет ни в out/, ни в данных — нужна статья «Деревянная броня»"
+  },
+  {
+   "token": "{Крепкая одежда}",
+   "kind": "clothes",
+   "target_title": "Прочная одежда",
+   "url": null,
+   "source": "datacache/clothes-ru.json (clothing_sturdy_clothes)",
+   "http": null,
+   "status": "unresolved",
+   "note": "в данных «Прочная одежда» — сверить название перед генерацией"
+  },
+  {
+   "token": "{Охотничье одеяние из шкуры}",
+   "kind": "clothes",
+   "target_title": "Шкура?",
+   "url": null,
+   "source": "datacache/clothes-ru.json (Шкура)",
+   "http": null,
+   "status": "unresolved",
+   "note": "точного предмета нет; ближайшее — «Шкура»"
+  },
+  {
+   "token": "{охотничий капюшон}",
+   "kind": "clothes",
+   "target_title": "Капюшон",
+   "url": null,
+   "source": "datacache/clothes-ru.json (Капюшон)",
+   "http": null,
+   "status": "planned",
+   "note": "предмет в данных есть («Капюшон»), статья появится"
+  },
+  {
+   "token": "{Бронежилет}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "токен оставляем — статья появится"
+  },
+  {
+   "token": "{Мультитул}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "токен оставляем — статья появится"
+  },
+  {
+   "token": "{Хлама}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "токен оставляем — статья появится"
+  },
+  {
+   "token": "{Личная безделушка}",
+   "kind": "item",
+   "target_title": null,
+   "url": null,
+   "source": "—",
+   "http": null,
+   "status": "planned",
+   "note": "токен оставляем — статья появится"
+  },
+  {
+   "token": "{таблице случайной еды}",
+   "kind": "table",
+   "target_title": null,
+   "url": "/snaryazhenie/eda",
+   "source": "раздел «Еда» / таблицы",
+   "http": 200,
+   "status": "planned",
+   "note": "таблица ещё не опубликована"
+  },
+  {
+   "token": "{таблице случайных напитков}",
+   "kind": "table",
+   "target_title": null,
+   "url": "/snaryazhenie/eda",
+   "source": "раздел «Еда» / таблицы",
+   "http": 200,
+   "status": "planned",
+   "note": "таблица ещё не опубликована"
+  },
+  {
+   "token": "{таблице Диковинок и ценностей}",
+   "kind": "table",
+   "target_title": null,
+   "url": "/snaryazhenie/eda",
+   "source": "раздел «Еда» / таблицы",
+   "http": 200,
+   "status": "planned",
+   "note": "таблица ещё не опубликована"
+  }
+ ]
+}
