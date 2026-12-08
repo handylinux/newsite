@@ -283,7 +283,8 @@ ARTICLES = {
             ('Стелс-боя ,', 'Стелс-боя,'),
             ('Стелс-бой ,', 'Стелс-бой,'),
         ],
-        # у этого происхождения один комплект — обычным списком, не спойлером
+        # один комплект — но оформление каноническое: спойлер .asp на всю ширину
+        'single_kit': {'section': 'Комплект снаряжения', 'title': 'Тень'},
         'list_wrap': {
             'Комплект снаряжения': {
                 0: ['Лазерная винтовка'],
@@ -504,6 +505,38 @@ def render_fragment(spec, D):
         # ---- пустой заголовок перед группой — пропускаем (он у самой группы)
         nxt = sections[i + 1] if i + 1 < len(sections) else None
         if sec['kind'] == 'text' and not sec['paras'] and not sec['list'] and nxt is not None and nxt['kind'] == 'group':
+            i += 1
+            continue
+
+        # ---- единственный комплект: каноническое оформление (спойлер .asp),
+        #      но на всю ширину — иначе половина ряда пустует
+        single = spec.get('single_kit')
+        if sec['kind'] == 'text' and single and sec['title'] == single['section']:
+            lw = spec.get('list_wrap', {}).get(sec['title'], {})
+            out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>'
+                       % esc(single.get('heading', sec['title'])))
+            out.append('<div class="row load-row">')
+            out.append('  <div class="col-12">')
+            out.append('    <div class="asp">')
+            out.append('      <button class="asp-h" type="button">%s<span class="asp-caret">&#9656;</span></button>'
+                       % esc(single['title']))
+            out.append('      <div class="asp-b"><div class="asp-bi">')
+            for p_ in sec['paras']:
+                out.append('        <p class="descr">%s</p>' % esc(patched(spec, p_)))
+            if sec['list']:
+                out.append('        <ul class="load-list">')
+                for li_idx, li in enumerate(sec['list']):
+                    line = patched(spec, li)
+                    terms = lw.get(li_idx, [])
+                    if terms:
+                        line = wrap_item(line, terms)
+                    out.append('          <li>%s</li>' % esc(line))
+                out.append('        </ul>')
+            out.append('      </div></div>')
+            out.append('    </div>')
+            out.append('  </div>')
+            out.append('</div>')
+            out.append('')
             i += 1
             continue
 
