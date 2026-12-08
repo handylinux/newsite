@@ -48,6 +48,34 @@ ARTICLES = {
             (1, 3): ['Голографические жетоны Братства'],
         },
     },
+    'dikar': {
+        'id': 341,
+        'alias': 'dikar',
+        'title': 'Дикарь',
+        'origin': 'ДИКАРЬ',
+        'portrait': 'images/2025/04/22/img_4024.png',
+        'about_title': 'О происхождении',
+        'bold_list_lead': True,      # «Бомбисты: …» — название племени жирным
+        'wrap': {
+            (0, 0): ['9-мм пистолет', 'боевой нож', 'помповый дробовик'],
+            (0, 1): ['Бронежилет', 'боевой брони', 'Боевой брони'],
+            (0, 2): ['Мультитул'],
+            (0, 3): ['таблице случайной еды'],
+            (0, 4): ['таблице случайных напитков'],
+            (0, 5): ['Хлама'],
+            (1, 0): ['охотничья винтовка', 'Пороховой Бландербасс',
+                     'гладкоствольный пистолет', 'гладкоствольный револьвер'],
+            (1, 1): ['Крепкая одежда'],
+            (1, 2): ['Кожаный нагрудник'],
+            (1, 3): ['Личная безделушка'],
+            (1, 4): ['таблице Диковинок и ценностей'],
+            (2, 0): ['Лук', 'мачете', 'боевой нож'],
+            (2, 1): ['Охотничье одеяние из шкуры', 'охотничий капюшон'],
+            (2, 2): ['Деревянный нагрудник и деревянный наруч или деревянный понож'],
+            (2, 3): ['таблице случайной еды'],
+            (2, 4): ['таблице случайных напитков'],
+        },
+    },
 }
 
 
@@ -151,17 +179,7 @@ def render_fragment(spec, D):
     """Фрагмент статьи в наших классах — то, что вставляется в Joomla."""
     out = []
     intro = D['intro']
-    sections = D['sections']
-
-    # пустой заголовок прямо перед группой спойлеров — это заголовок самой группы,
-    # свой не рисуем (иначе «ВЫБЕРИТЕ КОМПЛЕКТ» дублируется)
-    cleaned = []
-    for idx, s in enumerate(sections):
-        nxt_group = idx + 1 < len(sections) and sections[idx + 1]['kind'] == 'group'
-        if s['kind'] == 'text' and not s['paras'] and not s['list'] and nxt_group:
-            continue
-        cleaned.append(s)
-    sections = cleaned
+    sections = list(D['sections'])
 
     out.append('<h1 class="page-title">%s</h1>' % esc(spec['title']))
     out.append('')
@@ -177,26 +195,56 @@ def render_fragment(spec, D):
             out.append('<p class="descr">%s</p>' % esc(p))
         out.append('')
 
-    for s in sections:
-        if s['kind'] == 'text':
-            out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>' % esc(s['title']))
-            for p in s['paras']:
-                out.append('<p class="descr">%s</p>' % esc(p))
-            if s['list']:
-                out.append('<ul class="orig-list">')
-                for li in s['list']:
-                    out.append('  <li>%s</li>' % esc(li))
-                out.append('</ul>')
+    def is_trait_title(t):
+        return t.strip().lower().startswith('черт')
+
+    def is_trait_group(g):
+        return g['kind'] == 'group' and any(i['adv'] or i['draw'] for i in g['items'])
+
+    i = 0
+    while i < len(sections):
+        sec = sections[i]
+
+        # ---- ЧЕРТЫ: кремовая плашка с оранжевой тенью (.note-block) — всегда для черт
+        if sec['kind'] == 'text' and is_trait_title(sec['title']):
+            nxt = sections[i + 1] if i + 1 < len(sections) else None
+            out.append('<div class="note-block">')
+            out.append('  <h3 class="note-title">%s</h3>' % esc(sec['title']))
+            for p in sec['paras']:
+                out.append('  <p class="descr">%s</p>' % esc(p))
+            if sec['list']:
+                out.append('  <ul class="orig-list">')
+                for li in sec['list']:
+                    out.append('    <li>%s</li>' % esc(li))
+                out.append('  </ul>')
+            if nxt is not None and is_trait_group(nxt):
+                out.append('  <div class="atabs-block"%s>' % (' style="margin-top:16px"' if (sec['paras'] or sec['list']) else ''))
+                for it in nxt['items']:
+                    out.append('    <div class="asp">')
+                    out.append('      <button class="asp-h" type="button">%s<span class="asp-caret">&#9656;</span></button>' % esc(it['title']))
+                    out.append('      <div class="asp-b"><div class="asp-bi">')
+                    if it['adv']:
+                        out.append('        <p class="descr"><b>ПРИЕМУЩЕСТВО:</b> %s</p>' % esc(it['adv']))
+                    if it['draw']:
+                        out.append('        <p class="descr"%s><b>НЕДОСТАТОК:</b> %s</p>'
+                                   % (' style="margin-top:10px"' if it['adv'] else '', esc(it['draw'])))
+                    for p in it['paras']:
+                        out.append('        <p class="descr">%s</p>' % esc(p))
+                    out.append('      </div></div>')
+                    out.append('    </div>')
+                out.append('  </div>')
+                i += 1
+            out.append('</div>')
             out.append('')
+            i += 1
             continue
 
-        # группа спойлеров: либо черты (adv/draw), либо комплекты (список снаряжения)
-        is_traits = any(i['adv'] or i['draw'] for i in s['items'])
-        if is_traits:
+        # ---- группа черт без своего заголовка — тоже в плашку
+        if is_trait_group(sec):
             out.append('<div class="note-block">')
             out.append('  <h3 class="note-title">Черты</h3>')
             out.append('  <div class="atabs-block">')
-            for it in s['items']:
+            for it in sec['items']:
                 out.append('    <div class="asp">')
                 out.append('      <button class="asp-h" type="button">%s<span class="asp-caret">&#9656;</span></button>' % esc(it['title']))
                 out.append('      <div class="asp-b"><div class="asp-bi">')
@@ -212,12 +260,40 @@ def render_fragment(spec, D):
             out.append('  </div>')
             out.append('</div>')
             out.append('')
+            i += 1
             continue
 
-        # комплекты снаряжения — 2 колонки
+        # ---- пустой заголовок перед группой — пропускаем (он у самой группы)
+        nxt = sections[i + 1] if i + 1 < len(sections) else None
+        if sec['kind'] == 'text' and not sec['paras'] and not sec['list'] and nxt is not None and nxt['kind'] == 'group':
+            i += 1
+            continue
+
+        # ---- обычный текст
+        if sec['kind'] == 'text':
+            out.append('<div class="sec-block"><h3 class="sec">%s</h3><div class="sec-line"></div></div>' % esc(sec['title']))
+            for p in sec['paras']:
+                out.append('<p class="descr">%s</p>' % esc(p))
+            if sec['list']:
+                out.append('<ul class="orig-list">')
+                for li in sec['list']:
+                    line = li
+                    if spec.get('bold_list_lead'):
+                        m = re.match(r'^([^:]{2,40}):\s*(.+)$', li, re.S)
+                        if m:
+                            line = '<b>%s:</b> %s' % (esc(m.group(1)), esc(m.group(2)))
+                            out.append('  <li>%s</li>' % line)
+                            continue
+                    out.append('  <li>%s</li>' % esc(line))
+                out.append('</ul>')
+            out.append('')
+            i += 1
+            continue
+
+        # ---- комплекты снаряжения: спойлеры в 2 колонки
         out.append('<div class="sec-block"><h3 class="sec">Выберите комплект снаряжения</h3><div class="sec-line"></div></div>')
         out.append('<div class="row">')
-        for li_idx, it in enumerate(s['items']):
+        for li_idx, it in enumerate(sec['items']):
             out.append('  <div class="col-md-6">')
             out.append('    <div class="asp">')
             out.append('      <button class="asp-h" type="button">%s<span class="asp-caret">&#9656;</span></button>' % esc(it['title']))
@@ -236,6 +312,7 @@ def render_fragment(spec, D):
             out.append('  </div>')
         out.append('</div>')
         out.append('')
+        i += 1
     return '\n'.join(out)
 
 
