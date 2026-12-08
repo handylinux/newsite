@@ -1,37 +1,18 @@
 /* ============================================================
-   FALLOUT MENU — нативный mod_menu в позиции topmenu.
-   Восстановлено по настройкам SPPB-модуля «Fallout menu»
-   (дамп: page 101, модуль 174): плашки = свои фоновые картинки
-   images/2025/04/24/menu-item-bg-*.png (background-size: contain),
-   текст белый 16px uppercase 600, тень текста #484848,
-   hover — подчёркивание. Рамок и теней у плашек НЕ было.
-
-   Установка:
-   • Меню «Fallout» → пункты. У КАЖДОГО пункта, у которого есть
-     фоновая картинка, в настройках → «Общие» → поле
-     «CSS-класс ссылки» указать класс из таблицы ниже (без точки):
-       fi-home     → menu-item-bg-lblue2.png  (голубая)   Главная
-       fi-origin   → menu-item-bg-orange2.png (оранжевая) Происхождения
-       fi-gear     → menu-item-bg-green2.png  (зелёная)   Снаряжение
-       fi-perks    → menu-item-bg-pink.png    (розовая)   Перки
-       fi-best     → menu-item-bg-lblue.png   (голубая)   Бестиарий
-       fi-forum    → menu-item-bg-green.png   (зелёная)   Форум
-     Новый пункт = новая строка в меню + один класс (готовый из
-     палитры или свой — добавьте правило по образцу ниже).
-   • Модуль «Меню»: позиция topmenu, заголовок скрыт,
-     Суффикс CSS-класса модуля: « fallout-menu» (с ведущим пробелом).
-   • Блок — в конец css/custom.css шаблона.
+   FALLOUT MENU — нативный mod_menu, стиль привязан ТОЛЬКО к
+   суффиксу модуля « fallout-menu». Никаких классов у ссылок:
+   фоновая картинка плашки выбирается ПО ПОЗИЦИИ пункта —
+   1…6 как в оригинале SPPB-модуля (дамп page 101), 7+ циклится:
+     1 Главная        голубая  menu-item-bg-lblue2.png
+     2 Происхождения  оранжевая menu-item-bg-orange2.png
+     3 Снаряжение     зелёная  menu-item-bg-green2.png
+     4 Перки          розовая  menu-item-bg-pink.png
+     5 Бестиарий      голубая  menu-item-bg-lblue.png
+     6 Форум          зелёная  menu-item-bg-green.png
+   Фон самой области меню НЕ задаётся — оформляется шаблоном.
+   Установка: модуль «Меню» → позиция topmenu, суффикс класса
+   « fallout-menu» (с ведущим пробелом); блок — в конец custom.css.
    ============================================================ */
-
-/* Лента: фон как у старой секции */
-.fallout-menu {
-    background-image: url('/images/main-background.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: 50% 50%;
-    background-attachment: fixed;
-    padding: 10px 0;
-}
 
 .fallout-menu ul.menu {
     display: flex;
@@ -40,7 +21,7 @@
     justify-content: center;
     list-style: none;
     margin: 0;
-    padding: 0 10px;
+    padding: 0;
 }
 
 .fallout-menu ul.menu > li {
@@ -49,36 +30,37 @@
     max-width: 220px;
 }
 
-/* Плашка-ссылка: оригинальная типографика SPPB-аддона */
+/* Плашка: типографика оригинала */
 .fallout-menu ul.menu > li > a,
 .fallout-menu ul.menu > li > span.nav-header {
     display: block;
     box-sizing: border-box;
     text-align: center;
-    padding: 10px 8px;                    /* как в оригинале: 10px 0 */
-    background-color: #3b3b3b;            /* запас, пока нет класса с картинкой */
+    padding: 14px 8px;
+    background-color: #3b3b3b;            /* запас, если картинка не грузится */
     background-size: contain;
     background-position: 50% 50%;
     background-repeat: no-repeat;
-    color: #fff;                          /* global_link_color */
+    color: #fff;
     font-size: 16px;
     font-weight: 600;
     text-transform: uppercase;
     line-height: 1.4;
-    text-shadow: 1px 3px 5px #484848;     /* title_text_shadow из дампа */
+    text-shadow: 1px 3px 5px #484848;
     text-decoration: none;
 }
 
 .fallout-menu ul.menu > li > a:hover,
 .fallout-menu ul.menu > li > a:focus {
     color: #fff;
-    text-decoration: underline;           /* global_custom_css оригинала */
+    text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 4px;
 }
 
-/* Текущий пункт — как hover, чтобы не выдумывать цвет */
-.fallout-menu ul.menu > li.current > a {
+/* Текущий пункт — подчёркивание, как hover */
+.fallout-menu ul.menu > li.current > a,
+.fallout-menu ul.menu > li.active > a {
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 4px;
@@ -89,19 +71,33 @@
     cursor: default;
 }
 
-/* === Фоновые картинки пунктов (оригиналы из дампа, все на сайте) === */
-.fallout-menu a.fi-home   { background-image: url('/images/2025/04/24/menu-item-bg-lblue2.png'); }
-.fallout-menu a.fi-origin { background-image: url('/images/2025/04/24/menu-item-bg-orange2.png'); }
-.fallout-menu a.fi-gear   { background-image: url('/images/2025/04/24/menu-item-bg-green2.png'); }
-.fallout-menu a.fi-perks  { background-image: url('/images/2025/04/24/menu-item-bg-pink.png'); }
-.fallout-menu a.fi-best   { background-image: url('/images/2025/04/24/menu-item-bg-lblue.png'); }
-.fallout-menu a.fi-forum  { background-image: url('/images/2025/04/24/menu-item-bg-green.png'); }
+/* === Фоны ПО ПОЗИЦИИ: 1–6 как в оригинале, 7+ цикл === */
+.fallout-menu ul.menu > li:nth-child(6n+1) > a,
+.fallout-menu ul.menu > li:nth-child(6n+1) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-lblue2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+2) > a,
+.fallout-menu ul.menu > li:nth-child(6n+2) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-orange2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+3) > a,
+.fallout-menu ul.menu > li:nth-child(6n+3) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-green2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+4) > a,
+.fallout-menu ul.menu > li:nth-child(6n+4) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-pink.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+5) > a,
+.fallout-menu ul.menu > li:nth-child(6n+5) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-lblue.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+6) > a,
+.fallout-menu ul.menu > li:nth-child(6n+6) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-green.png');
+}
 
-/* Новый пункт → скопировать строку, подставить свою картинку:
-.fallout-menu a.fi-ИМЯ    { background-image: url('/images/2025/04/24/menu-item-bg-....png'); }
-*/
-
-/* Подпункты (если заведёте): простая колонка под плашкой */
+/* Подпункты (если заведёте): колонка под плашкой, без фоновых картинок */
 .fallout-menu ul.menu > li > ul {
     list-style: none;
     margin: 4px 0 0;
