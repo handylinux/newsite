@@ -1,0 +1,287 @@
+/* ============================================================================
+   sppb-blocks.css — оформление блоков, которые собирает sppb-convert.js.
+   Никакого SPPB и никакой зависимости от шаблона: только .fb-* классы.
+
+   КУДА: целиком в custom.css сайта (или отдельным файлом к статье).
+   Шрифт не задаём — наследуем от шаблона (правило проекта).
+   ============================================================================ */
+
+.fb-wrap,
+.fb {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #000;
+}
+
+.fb-wrap *,
+.fb-wrap *::before,
+.fb-wrap *::after { box-sizing: border-box; }
+
+/* --- строка и колонки: 12-колоночная сетка без bootstrap --------------- */
+
+.fb-row { width: 100%; }
+.fb-row + .fb-row { margin-top: 10px; }
+
+.fb-row-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin: 0 -15px;
+}
+
+.fb-row--vcenter .fb-row-in { align-items: center; }
+.fb-row--nogutter .fb-row-in { margin: 0; }
+.fb-row--nogutter .fb-col { padding-left: 0; padding-right: 0; }
+
+.fb-col {
+    width: var(--fb-w, 100%);
+    max-width: var(--fb-w, 100%);
+    min-width: 0;
+    padding: 0 15px;
+}
+
+/* --- контейнер аддона (переносит padding/margin/фон из конструктора) --- */
+
+.fb-addon { display: block; min-width: 0; }
+.fb-addon > :last-child { margin-bottom: 0; }
+
+/* --- заголовки и текст ------------------------------------------------- */
+
+.fb-h { margin: 0 0 10px; font-weight: 700; line-height: 1.25; }
+h1.fb-h { font-size: 34px; }
+h2.fb-h { font-size: 28px; }
+h3.fb-h { font-size: 23px; }
+h4.fb-h { font-size: 20px; }
+h5.fb-h { font-size: 18px; }
+h6.fb-h { font-size: 16px; }
+
+.fb-text { margin: 0 0 12px; }
+.fb-text > :last-child { margin-bottom: 0; }
+.fb-text p { margin: 0 0 12px; }
+.fb-text ul,
+.fb-text ol { margin: 0 0 12px; padding-left: 26px; }
+.fb-text li { margin: 0 0 6px; }
+.fb-text a { color: #b15b23; text-decoration: none; }
+.fb-text a:hover { text-decoration: underline; }
+.fb-text img { max-width: 100%; height: auto; }
+.fb-text table { max-width: 100%; }
+
+/* --- выравнивание ------------------------------------------------------ */
+
+.fb-left { text-align: left; }
+.fb-center { text-align: center; }
+.fb-right { text-align: right; }
+.fb-center > img,
+.fb-center img { margin-left: auto; margin-right: auto; }
+
+/* --- картинка ---------------------------------------------------------- */
+
+.fb-img { margin: 0 0 12px; }
+.fb-img img { display: block; max-width: 100%; height: auto; }
+
+/* --- пустой контейнер (аддон «div») ------------------------------------ */
+
+.fb-box { min-height: 0; }
+.fb-box > :last-child { margin-bottom: 0; }
+
+/* --- аккордеон (спойлер): как .asp в каталоге -------------------------- */
+
+.fb-acc { margin: 0 0 14px; }
+
+.fb-acc-item {
+    border: 1px solid #d8cfba;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+}
+.fb-acc-item + .fb-acc-item { margin-top: 8px; }
+
+.fb-acc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 13px 16px;
+    border: 0;
+    background: #f8f1da;
+    color: #000;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+.fb-acc-head:hover { background: #f2e7c6; }
+.fb-acc-head[aria-expanded="true"] { background: #F2C74B; }
+.fb-acc-head:focus-visible { outline: 2px solid #b15b23; outline-offset: -2px; }
+
+.fb-acc-title { flex: 1 1 auto; }
+
+.fb-acc-carets {
+    flex: 0 0 auto;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 7px solid #000;
+    transform: rotate(-90deg);
+    transition: transform .3s ease;
+}
+.fb-acc-head[aria-expanded="true"] .fb-acc-carets { transform: rotate(0deg); }
+
+.fb-acc-body { padding: 14px 16px 16px; }
+.fb-acc-body[hidden] { display: none; }
+.fb-acc-body > .fb-row-in { margin: 0 -15px; }
+.fb-acc-body > .fb-row:last-child .fb-col > :last-child { margin-bottom: 0; }
+
+/* --- вкладки ----------------------------------------------------------- */
+
+.fb-tabs { margin: 0 0 16px; }
+
+.fb-tabnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+
+.fb-tab {
+    padding: 8px 16px;
+    border: 1px solid #d8cfba;
+    border-radius: 6px;
+    background: #f8f1da;
+    color: #000;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.fb-tab:hover { background: #f2e7c6; }
+.fb-tab[aria-selected="true"] { background: #F2C74B; color: #000; font-weight: 700; }
+
+.fb-tabpane { animation: fb-fade .15s ease both; }
+.fb-tabpane[hidden] { display: none; }
+@keyframes fb-fade { from { opacity: 0 } to { opacity: 1 } }
+
+/* --- таблица: палитра проекта (#FFEBCD / #FFCC99 / сетка #D4AF37) ------ */
+
+.fb-table-wrap { margin: 0 0 16px; max-width: 100%; overflow-x: auto; }
+
+.fb-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border: 1px solid #D4AF37;
+    font-size: 15.5px;
+}
+.fb-table th,
+.fb-table td {
+    padding: 9px 12px;
+    border: 1px solid #D4AF37;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.fb-table thead th,
+.fb-table thead td {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+    text-align: center;
+    white-space: nowrap;
+}
+.fb-table tbody tr:nth-child(odd) td { background: #FFEBCD; }
+.fb-table tbody tr:nth-child(even) td { background: #FFCC99; }
+.fb-table td.fb-center { text-align: center; }
+.fb-table td.fb-right { text-align: right; }
+.fb-table td > p { margin: 0; }
+
+/* --- разделитель, кнопка, произвольный HTML ---------------------------- */
+
+.fb-divider {
+    height: 0;
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid #d8cfba;
+}
+
+.fb-btn-row { margin: 0 0 14px; }
+.fb-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    background: #F2C74B;
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+}
+.fb-btn:hover { background: #e6b93c; color: #000; text-decoration: none; }
+
+.fb-raw > :last-child { margin-bottom: 0; }
+
+/* --- нераспознанное: видно сразу --------------------------------------- */
+
+.fb-unknown {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border: 1px dashed #c0392b;
+    background: #fdf1ef;
+}
+
+/* --- скрытие по брейкпоинтам (SPPB hidden_*) --------------------------- */
+
+@media (min-width: 1200px) { .fb-hide-xl { display: none !important } }
+@media (min-width: 992px) and (max-width: 1199px) { .fb-hide-lg { display: none !important } }
+@media (min-width: 768px) and (max-width: 991px) { .fb-hide-md { display: none !important } }
+@media (min-width: 576px) and (max-width: 767px) { .fb-hide-sm { display: none !important } }
+@media (max-width: 575px) { .fb-hide-xs { display: none !important } }
+
+/* --- мобильный --------------------------------------------------------- */
+
+@media (max-width: 767px) {
+    .fb-row-in { margin: 0 -10px; }
+    .fb-col { width: 100%; max-width: 100%; padding: 0 10px; }
+    .fb-tabnav { gap: 4px; }
+    .fb-tab { padding: 7px 12px; font-size: 15px; }
+    .fb-table { font-size: 14.5px; }
+    .fb-table th, .fb-table td { padding: 7px 8px; }
+    .fb-table thead th { white-space: normal; }
+}
+
+/* ============================================================================
+   РЕЖИМ РЕДАКТОРА — «видно вёрстку»: рамки строк и колонок, подписи.
+   Класс .fb-editor на обёртке включает служебные обводки. В статью не попадает.
+   ============================================================================ */
+
+.fb-editor .fb-row {
+    position: relative;
+    outline: 2px dashed rgba(30, 120, 200, .45);
+    outline-offset: -2px;
+}
+.fb-editor .fb-col {
+    position: relative;
+    outline: 1px dashed rgba(215, 120, 0, .55);
+    outline-offset: -1px;
+    min-height: 34px;
+}
+.fb-editor .fb-col::before {
+    content: attr(data-fb-label);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: 1px 6px;
+    border-radius: 0 0 4px 0;
+    background: rgba(215, 120, 0, .9);
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.fb-editor .fb-box,
+.fb-editor .fb-acc,
+.fb-editor .fb-tabs,
+.fb-editor .fb-table-block { outline: 1px dotted rgba(0, 0, 0, .25); outline-offset: 2px; }

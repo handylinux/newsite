@@ -1,0 +1,86 @@
+/* ============================================================================
+   editor-blocks.css — «видно вёрстку» внутри редактора JCE.
+   НЕ для сайта: этот файл подключается только в JCE → Профили → Default →
+   вкладка «Редактор» → Content CSS (Custom CSS).
+   Внутри редактора он рисует рамки строк и колонок и подписывает их — как
+   visualblocks в SPPB, только по нашим .fb-* классам.
+   ============================================================================ */
+
+/* --- строки и колонки -------------------------------------------------- */
+
+.fb-row {
+    position: relative;
+    outline: 2px dashed rgba(30, 120, 200, .5);
+    outline-offset: -2px;
+    min-height: 26px;
+}
+
+.fb-row::before {
+    content: 'СТРОКА';
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 4;
+    padding: 0 5px;
+    background: rgba(30, 120, 200, .85);
+    color: #fff;
+    font: 10px/15px system-ui, sans-serif;
+    letter-spacing: .04em;
+    pointer-events: none;
+}
+
+.fb-col {
+    position: relative;
+    outline: 1px dashed rgba(215, 120, 0, .6);
+    outline-offset: -1px;
+    min-height: 26px;
+}
+
+.fb-col::before {
+    content: attr(data-fb-label);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    padding: 0 5px;
+    border-radius: 0 0 3px 0;
+    background: rgba(215, 120, 0, .85);
+    color: #fff;
+    font: 10px/15px system-ui, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* если подписи нет (колонку набрали руками) — показываем просто «КОЛОНКА» */
+.fb-col:not([data-fb-label])::before { content: 'КОЛОНКА'; }
+
+/* --- блоки внутри колонки --------------------------------------------- */
+
+.fb-addon,
+.fb-box,
+.fb-acc,
+.fb-tabs,
+.fb-table-block {
+    outline: 1px dotted rgba(0, 0, 0, .3);
+    outline-offset: 3px;
+}
+
+.fb-addon { margin: 4px 0; }
+
+/* служебные подписи блоков при наведении */
+.fb-acc:hover::after,
+.fb-tabs:hover::after,
+.fb-table-block:hover::after,
+.fb-box:hover::after {
+    position: absolute;
+    z-index: 5;
+    padding: 0 5px;
+    background: rgba(0, 0, 0, .75);
+    color: #fff;
+    font: 10px/15px system-ui, sans-serif;
+    pointer-events: none;
+}
+.fb-acc:hover::after { content: 'АККОРДЕОН' }
+.fb-tabs:hover::after { content: 'ВКЛАДКИ' }
+.fb-table-block:hover::after { content: 'ТАБЛИЦА' }
+.fb-box:hover::after { content: 'КОНТЕЙНЕР' }
