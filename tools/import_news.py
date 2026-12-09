@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""
+import_news.py — перенос раздела «Новости» со старого сайта в новый.
+
+Старый сайт: категория 12 (Новости), 22 материала, обычный HTML в introtext
+(без SPPB). Новый сайт: категория 23 «Новости» — пустая, на неё ведёт пункт
+меню 126, поэтому раздел надо наполнить.
+
+Что делает:
+  • берёт datacache/news-old.json (php tools/dump_old_articles.php <old_root> 12);
+  • переписывает внутренние ссылки старого сайта на новые SEF-адреса
+    (datacache/sef-map.json), внешние ссылки оставляет как есть;
+  • создаёт/обновляет материалы в категории 23 через Joomla API:
+    title, alias, introtext, created (дата исходной новости), state=1;
+  • fulltext не переносит: у новостей он пуст, а «простыню» под статьёй
+    Joomla выводит именно из него.
+
+Запуск:
+  python3 tools/import_news.py --dry
+  python3 tools/import_news.py --push
+"""
+import argparse
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'datacache' / 'news-old.json'
+SEF = ROOT / 'datacache' / 'sef-map.json'
+OLDMENU = ROOT / 'datacache' / 'old-menu.json'
+OLDCATS = ROOT / 'datacache' / 'old-cats.json'
+OUT = ROOT / 'out' / 'news'
+SITE = 'https://fallout2d20.na4u.ru'
+TOKEN = 'c2hhMjU2OjE6MjdmNzJjZTc0MzE5M2JkNTJhZjk4ODIxYzlkNzU3NTdkZWNjMGZkZDhhYTViNzIwYTFhM2VkMDFlODEwOTM1Mg=='
+CATID = 23
+
+
+class Linker:
+    def __init__(self):
+        sef = json.loads(SEF.read_text(encoding='utf-8'))
+        self.by_alias = sef['by_alias']
+        self.by_id = {int(k): v for k, v in sef['by_id'].items()}
+        self.old_menu = {int(k): v for k, v in json.loads(OLDMENU.read_text(encoding='utf-8')).items()}
+        self.old_cats = json.loads(OLDCATS.read_text(encoding='utf-8'))
+        self.cat_paths = {'/' + '/'.join(p.strip('/').split('/')[:-1]) for p in self.by_alias.values()}
+        self.missed = []
+
+    def fix(self, href, depth=0):
+        h = html.unescape(href or '')
+        if not h or h.startswith(('http://', 'https://', 'mailto:', '#', '/')):
+            return href
+        if 'option=' not in h and 'Itemid=' in h and depth < 3:
+            m = re.search(r'Itemid=(\d+)', h)
+            node = self.old_menu.get(int(m.group(1))) if m else None
+            if node and node.get('link'):
+                return self.fix(node['link'], depth + 1)
+            self.missed.append(h)
+            return None
+        m = re.search(r'view=article.*?[?&]id=(\d+)(?::([a-z0-9\-_]+))?', h)
+        if m:
+            alias = m.group(2)
+            if alias and alias in self.by_alias:
+                return self.by_alias[alias]
+            nid = int(m.group(1))
+            if not alias and nid in self.by_id:
+                return self.by_id[nid]
+            self.missed.append(h)
+            return None
+        m = re.search(r'view=categor(?:y|ies).*?[?&]id=(\d+)', h)
+        if m:
+            info = self.old_cats.get(m.group(1))
+            if info:
+                path = '/' + info['path'].strip('/')
+                if path in self.cat_paths:
+                    return path
+            self.missed.append(h)
+            return None
+        if 'option=com_content' in h:
+            self.missed.append(h)
+            return None
+        return href
+
+
+def rewrite(text, linker):
+    """Внутренние ссылки старого сайта → новые адреса; цель не найдена — оставляем текст."""
+    def repl(m):
+        whole, href = m.group(0), m.group(1)
+        new = linker.fix(href)
+        if new is None:
+            return re.sub(r'^<a[^>]*>|</a>$', '', whole)
+        return whole.replace(href, new, 1)
+    return re.sub(r'<a\b[^>]*href="([^"]+)"[^>]*>.*?</a>', repl, text or '', flags=re.S | re.I)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--push', action='store_true')
+    args = ap.parse_args()
+
+    src = json.loads(SRC.read_text(encoding='utf-8'))
+    linker = Linker()
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    pages = []
+    for a in src:
+        body = rewrite(a['introtext'], linker)
+        pages.append({
+            'title': a['title'].strip(),
+            'alias': a['alias'],
+            'introtext': body,
+            'created': a['created'],
+            'old_id': a['id'],
+        })
+
+    print('новостей к переносу: %d' % len(pages))
+    if linker.missed:
+        print('  ссылок без новой цели: %d' % len(linker.missed))
+        for m in linker.missed[:8]:
+            print('    ', m[:110])
+    for p in pages:
+        (OUT / (p['alias'] + '.html')).write_text(p['introtext'], encoding='utf-8')
+    print('  пустых текстов: %d' % sum(1 for p in pages if len(re.sub(r'<[^>]+>', '', p['introtext']).strip()) < 40))
+
+    if args.dry or not args.push:
+        return
+
+    sys.path.insert(0, str(ROOT / 'make_pages'))
+    from joomla_api import JoomlaAPI
+    api = JoomlaAPI(SITE, TOKEN)
+    created, updated, fail = 0, 0, []
+    for p in pages:
+        attrs = {
+            'title': p['title'],
+            'alias': p['alias'],
+            'articletext': p['introtext'],
+            'catid': CATID,
+            'state': 1,
+            'language': '*',
+            'created': p['created'],
+            'publish_up': p['created'],
+        }
+        try:
+            existing = api.find_article(CATID, p['alias'])
+            if existing:
+                api.update_article(existing['id'], attrs)
+                updated += 1
+            else:
+                api.create_article(attrs)
+                created += 1
+        except Exception as e:                                   # noqa: BLE001
+            fail.append((p['alias'], str(e)[:160]))
+    print('создано: %d | обновлено: %d | ошибок: %d' % (created, updated, len(fail)))
+    for f in fail[:10]:
+        print('  !', f)
+
+
+if __name__ == '__main__':
+    main()

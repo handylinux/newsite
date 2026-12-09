@@ -1,0 +1,536 @@
+{
+ "items": [
+  {
+   "alias": "zapechennyj-duten",
+   "new_id": 378,
+   "new_title": "ЗАПЕЧЕННЫЙ ДУТЕНЬ",
+   "old_id": 299,
+   "old_title": "ЗАПЕЧЕННЫЙ ДУТЕНЬ"
+  },
+  {
+   "alias": "blamko-makarony-s-syrom",
+   "new_id": 380,
+   "new_title": "Макароны с  Сыром \"БламКо\"",
+   "old_id": 301,
+   "old_title": "Макароны с  Сыром \"БламКо\""
+  },
+  {
+   "alias": "myaso-dutnya",
+   "new_id": 381,
+   "new_title": "Мясо Дутня",
+   "old_id": 302,
+   "old_title": "Мясо Дутня"
+  },
+  {
+   "alias": "bloodbug-meat",
+   "new_id": 382,
+   "new_title": "Мясо Гнуса",
+   "old_id": 303,
+   "old_title": "Мясо Гнуса"
+  },
+  {
+   "alias": "bloodbug-steak",
+   "new_id": 383,
+   "new_title": "Стейк из Гнуса",
+   "old_id": 304,
+   "old_title": "Стейк из Гнуса"
+  },
+  {
+   "alias": "brahmin-meat",
+   "new_id": 384,
+   "new_title": "Мясо Брамина",
+   "old_id": 305,
+   "old_title": "Мясо Брамина"
+  },
+  {
+   "alias": "brain-fungus",
+   "new_id": 385,
+   "new_title": "Мозговой Гриб",
+   "old_id": 306,
+   "old_title": "Мозговой Гриб"
+  },
+  {
+   "alias": "canned-dogfood",
+   "new_id": 386,
+   "new_title": "Собачьи Консервы",
+   "old_id": 307,
+   "old_title": "Собачьи Консервы"
+  },
+  {
+   "alias": "carrot",
+   "new_id": 387,
+   "new_title": "Морковь",
+   "old_id": 308,
+   "old_title": "Морковь"
+  },
+  {
+   "alias": "cooked-softshell-meat",
+   "new_id": 388,
+   "new_title": "Приготовленное мясо болотника с мягким панцирем",
+   "old_id": 309,
+   "old_title": "Приготовленное мясо болотника с мягким панцирем"
+  },
+  {
+   "alias": "corn",
+   "new_id": 389,
+   "new_title": "Кукуруза",
+   "old_id": 310,
+   "old_title": "Кукуруза"
+  },
+  {
+   "alias": "cram",
+   "new_id": 390,
+   "new_title": "СРАМ",
+   "old_id": 311,
+   "old_title": "СРАМ"
+  },
+  {
+   "alias": "crispy-squirrel-bits",
+   "new_id": 391,
+   "new_title": "Хрустящие кусочки белки",
+   "old_id": 312,
+   "old_title": "Хрустящие кусочки белки"
+  },
+  {
+   "alias": "dandy-boy-apples",
+   "new_id": 392,
+   "new_title": "Наливные яблоки",
+   "old_id": 313,
+   "old_title": "Наливные яблоки"
+  },
+  {
+   "alias": "deathclaw-egg",
+   "new_id": 393,
+   "new_title": "Яйцо Когтя Смерти",
+   "old_id": 314,
+   "old_title": "Яйцо Когтя Смерти"
+  },
+  {
+   "alias": "deathclaw-meat",
+   "new_id": 394,
+   "new_title": "Мясо когтя смерти",
+   "old_id": 315,
+   "old_title": "Мясо когтя смерти"
+  },
+  {
+   "alias": "deathclaw-egg-omelette",
+   "new_id": 395,
+   "new_title": "Омлет из яиц Когтя смерти",
+   "old_id": 316,
+   "old_title": "Омлет из яиц Когтя смерти"
+  },
+  {
+   "alias": "deathclaw-steak",
+   "new_id": 396,
+   "new_title": "Стейк из Когтя смерти",
+   "old_id": 317,
+   "old_title": "Стейк из Когтя смерти"
+  },
+  {
+   "alias": "fancy-lads-snack-cakes",
+   "new_id": 397,
+   "new_title": "Кексы \"Веселые ребята\"",
+   "old_id": 318,
+   "old_title": "Кексы \"Веселые ребята\""
+  },
+  {
+   "alias": "food-paste",
+   "new_id": 398,
+   "new_title": "Пищевая паста",
+   "old_id": 319,
+   "old_title": "Пищевая паста"
+  },
+  {
+   "alias": "gourd",
+   "new_id": 399,
+   "new_title": "Тыква",
+   "old_id": 320,
+   "old_title": "Тыква"
+  },
+  {
+   "alias": "grilled-radroach",
+   "new_id": 400,
+   "new_title": "Радтаракан гриль",
+   "old_id": 321,
+   "old_title": "Радтаракан гриль"
+  },
+  {
+   "alias": "grilled-radstag",
+   "new_id": 401,
+   "new_title": "Радолень гриль",
+   "old_id": 322,
+   "old_title": "Радолень гриль"
+  },
+  {
+   "alias": "gum-drops",
+   "new_id": 402,
+   "new_title": "Жевательные пастилки",
+   "old_id": 323,
+   "old_title": "Жевательные пастилки"
+  },
+  {
+   "alias": "iguana-bits",
+   "new_id": 403,
+   "new_title": "Кусочки игуаны",
+   "old_id": 324,
+   "old_title": "Кусочки игуаны"
+  },
+  {
+   "alias": "iguana-on-a-stick",
+   "new_id": 404,
+   "new_title": "Игуана на палочке",
+   "old_id": 325,
+   "old_title": "Игуана на палочке"
+  },
+  {
+   "alias": "iguana-soup",
+   "new_id": 405,
+   "new_title": "Суп из игуаны",
+   "old_id": 326,
+   "old_title": "Суп из игуаны"
+  },
+  {
+   "alias": "instamash",
+   "new_id": 406,
+   "new_title": "Пюре быстрого приготовления",
+   "old_id": 327,
+   "old_title": "Пюре быстрого приготовления"
+  },
+  {
+   "alias": "institute-food-packet",
+   "new_id": 407,
+   "new_title": "Продуктовый набор Института",
+   "old_id": 328,
+   "old_title": "Продуктовый набор Института"
+  },
+  {
+   "alias": "melon",
+   "new_id": 408,
+   "new_title": "Дыня",
+   "old_id": 329,
+   "old_title": "Дыня"
+  },
+  {
+   "alias": "mirelurk-cake",
+   "new_id": 409,
+   "new_title": "Кекс из Болотника",
+   "old_id": 330,
+   "old_title": "Кекс из Болотника"
+  },
+  {
+   "alias": "mirelurk-egg",
+   "new_id": 410,
+   "new_title": "Яйцо болотника",
+   "old_id": 331,
+   "old_title": "Яйцо болотника"
+  },
+  {
+   "alias": "mirelurk-egg-omelette",
+   "new_id": 411,
+   "new_title": "Омлет из яйца Болотника",
+   "old_id": 332,
+   "old_title": "Омлет из яйца Болотника"
+  },
+  {
+   "alias": "mirelurk-meat",
+   "new_id": 412,
+   "new_title": "Мясо Болотника",
+   "old_id": 333,
+   "old_title": "Мясо Болотника"
+  },
+  {
+   "alias": "mirelurk-queen-steak",
+   "new_id": 413,
+   "new_title": "Стейк из Матки Болотника",
+   "old_id": 334,
+   "old_title": "Стейк из Матки Болотника"
+  },
+  {
+   "alias": "mole-rat-chunks",
+   "new_id": 414,
+   "new_title": "Кусочки кротокрыса",
+   "old_id": 349,
+   "old_title": "Кусочки кротокрыса"
+  },
+  {
+   "alias": "mole-rat-meat",
+   "new_id": 415,
+   "new_title": "Мясо кротокрыса",
+   "old_id": 350,
+   "old_title": "Мясо кротокрыса"
+  },
+  {
+   "alias": "mongrel-dog-meat",
+   "new_id": 416,
+   "new_title": "Собачатина",
+   "old_id": 351,
+   "old_title": "Собачатина"
+  },
+  {
+   "alias": "mutant-hound-chops",
+   "new_id": 417,
+   "new_title": "Отбивная из гончей мутанта",
+   "old_id": 352,
+   "old_title": "Отбивная из гончей мутанта"
+  },
+  {
+   "alias": "mutant-hound-meat",
+   "new_id": 418,
+   "new_title": "Мясо гончей мутанта",
+   "old_id": 353,
+   "old_title": "Мясо гончей мутанта"
+  },
+  {
+   "alias": "mutfruit",
+   "new_id": 419,
+   "new_title": "Мутафрукт",
+   "old_id": 354,
+   "old_title": "Мутафрукт"
+  },
+  {
+   "alias": "mutt-chops",
+   "new_id": 420,
+   "new_title": "Отбивные из дворняги",
+   "old_id": 355,
+   "old_title": "Отбивные из дворняги"
+  },
+  {
+   "alias": "noodle-cup",
+   "new_id": 421,
+   "new_title": "Чашка с лапшой",
+   "old_id": 356,
+   "old_title": "Чашка с лапшой"
+  },
+  {
+   "alias": "perfectly-preseverd-pie",
+   "new_id": 422,
+   "new_title": "Идеально сохранившийся пирог",
+   "old_id": 357,
+   "old_title": "Идеально сохранившийся пирог"
+  },
+  {
+   "alias": "pork-n-beans",
+   "new_id": 423,
+   "new_title": "Свинина с бобами",
+   "old_id": 358,
+   "old_title": "Свинина с бобами"
+  },
+  {
+   "alias": "potato-crisps",
+   "new_id": 424,
+   "new_title": "Картофельные чипсы",
+   "old_id": 359,
+   "old_title": "Картофельные чипсы"
+  },
+  {
+   "alias": "potted-meat",
+   "new_id": 425,
+   "new_title": "Консервированное мясо",
+   "old_id": 393,
+   "old_title": "Консервированное мясо"
+  },
+  {
+   "alias": "mirelurk-queen-meat",
+   "new_id": 426,
+   "new_title": "Мясо матки болотников",
+   "old_id": 394,
+   "old_title": "Мясо матки болотников"
+  },
+  {
+   "alias": "radroach-meat",
+   "new_id": 427,
+   "new_title": "Мясо радтаракана",
+   "old_id": 395,
+   "old_title": "Мясо радтаракана"
+  },
+  {
+   "alias": "radscorpion-egg",
+   "new_id": 428,
+   "new_title": "Яйцо радскорпиона",
+   "old_id": 396,
+   "old_title": "Яйцо радскорпиона"
+  },
+  {
+   "alias": "radscorpion-egg-omelette",
+   "new_id": 429,
+   "new_title": "Омлет из яйца радскорпиона",
+   "old_id": 397,
+   "old_title": "Омлет из яйца радскорпиона"
+  },
+  {
+   "alias": "radscorpion-meat",
+   "new_id": 430,
+   "new_title": "Мясо радскорпиона",
+   "old_id": 398,
+   "old_title": "Мясо радскорпиона"
+  },
+  {
+   "alias": "radscorpion-steak",
+   "new_id": 431,
+   "new_title": "Стейк из радскорпиона",
+   "old_id": 399,
+   "old_title": "Стейк из радскорпиона"
+  },
+  {
+   "alias": "radstag-meat",
+   "new_id": 432,
+   "new_title": "Мясо радоленя",
+   "old_id": 400,
+   "old_title": "Мясо радоленя"
+  },
+  {
+   "alias": "radstag-stew",
+   "new_id": 433,
+   "new_title": "Рагу из радоленя",
+   "old_id": 401,
+   "old_title": "Рагу из радоленя"
+  },
+  {
+   "alias": "razorgrain",
+   "new_id": 434,
+   "new_title": "Бритвозлак",
+   "old_id": 402,
+   "old_title": "Бритвозлак"
+  },
+  {
+   "alias": "ribeye-steak",
+   "new_id": 435,
+   "new_title": "Стейк рибай",
+   "old_id": 403,
+   "old_title": "Стейк рибай"
+  },
+  {
+   "alias": "roasted-mirelurk-meat",
+   "new_id": 436,
+   "new_title": "Жареное мяса болотника",
+   "old_id": 404,
+   "old_title": "Жареное мяса болотника"
+  },
+  {
+   "alias": "salisbury-steak",
+   "new_id": 437,
+   "new_title": "Стейк солсбери",
+   "old_id": 405,
+   "old_title": "Стейк солсбери"
+  },
+  {
+   "alias": "slitbean",
+   "new_id": 438,
+   "new_title": "Илофасоль",
+   "old_id": 406,
+   "old_title": "Илофасоль"
+  },
+  {
+   "alias": "softshell-mirelurk-meat",
+   "new_id": 439,
+   "new_title": "Мясо болотника с мягким панцирем",
+   "old_id": 407,
+   "old_title": "Мясо болотника с мягким панцирем"
+  },
+  {
+   "alias": "squirrel-bits",
+   "new_id": 440,
+   "new_title": "Кусочки белки",
+   "old_id": 408,
+   "old_title": "Кусочки белки"
+  },
+  {
+   "alias": "squirrel-on-a-stick",
+   "new_id": 441,
+   "new_title": "Шашлык из белки",
+   "old_id": 409,
+   "old_title": "Шашлык из белки"
+  },
+  {
+   "alias": "squirrel-stew",
+   "new_id": 442,
+   "new_title": "Рагу из белки",
+   "old_id": 410,
+   "old_title": "Рагу из белки"
+  },
+  {
+   "alias": "stingwing-filet",
+   "new_id": 443,
+   "new_title": "Филе жалокрыла",
+   "old_id": 411,
+   "old_title": "Филе жалокрыла"
+  },
+  {
+   "alias": "stingwing-meat",
+   "new_id": 444,
+   "new_title": "Мясо жалокрыла",
+   "old_id": 412,
+   "old_title": "Мясо жалокрыла"
+  },
+  {
+   "alias": "sugar-bombs",
+   "new_id": 445,
+   "new_title": "Сахарные бомбы",
+   "old_id": 413,
+   "old_title": "Сахарные бомбы"
+  },
+  {
+   "alias": "sweet-roll",
+   "new_id": 446,
+   "new_title": "Сладкий рулет",
+   "old_id": 414,
+   "old_title": "Сладкий рулет"
+  },
+  {
+   "alias": "tarberry",
+   "new_id": 447,
+   "new_title": "Смоляника",
+   "old_id": 415,
+   "old_title": "Смоляника"
+  },
+  {
+   "alias": "tato",
+   "new_id": 448,
+   "new_title": "Тошка",
+   "old_id": 416,
+   "old_title": "Тошка"
+  },
+  {
+   "alias": "vegetable-soup",
+   "new_id": 449,
+   "new_title": "Овощной суп",
+   "old_id": 417,
+   "old_title": "Овощной суп"
+  },
+  {
+   "alias": "yao-guai-meat",
+   "new_id": 450,
+   "new_title": "Мясо яо-гуая",
+   "old_id": 418,
+   "old_title": "Мясо яо-гуая"
+  },
+  {
+   "alias": "yao-guai-ribs",
+   "new_id": 451,
+   "new_title": "Рербра Яо-Гуая",
+   "old_id": 419,
+   "old_title": "Рербра Яо-Гуая"
+  },
+  {
+   "alias": "yao-guai-roast",
+   "new_id": 452,
+   "new_title": "Жаркое из Яо-Гуая",
+   "old_id": 420,
+   "old_title": "Жаркое из Яо-Гуая"
+  },
+  {
+   "alias": "yum-yum-deviled-eggs",
+   "new_id": 453,
+   "new_title": "Фаршированные яйца \"Ням-ням\"",
+   "old_id": 421,
+   "old_title": "Фаршированные яйца \"Ням-ням\""
+  },
+  {
+   "alias": "cherry-tomatoes",
+   "new_id": 454,
+   "new_title": "Помидоры черри",
+   "old_id": 422,
+   "old_title": "Помидоры черри"
+  }
+ ]
+}

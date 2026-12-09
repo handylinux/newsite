@@ -47,17 +47,19 @@ class JoomlaAPI:
 
     # ------------------------------------------------------------- статьи ---
     def iter_articles(self, catid=None, limit=100):
-        """Все материалы (постранично); фильтр по категории — на клиенте,
-        чтобы не зависеть от версии имени filter-параметра."""
+        """Все материалы (постранично).
+
+        В ответе API поле catid не отдаётся (None), поэтому фильтруем на сервере
+        через filter[catid] — иначе постраничный обход отдаёт пустой список.
+        """
         offset = 0
+        flt = ('&filter[catid]=%d' % catid) if catid is not None else ''
         while True:
-            q = '?page[limit]=%d&page[offset]=%d' % (limit, offset)
+            q = '?page[limit]=%d&page[offset]=%d%s' % (limit, offset, flt)
             resp = self._req('GET', '/content/articles' + q)
             data = resp.get('data') or []
             for item in data:
-                a = item.get('attributes', {})
-                if catid is None or a.get('catid') == catid:
-                    yield item
+                yield item
             links = resp.get('links') or {}
             nxt = links.get('next')
             if len(data) < limit or not nxt:
