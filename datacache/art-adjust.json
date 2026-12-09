@@ -82,7 +82,7 @@
   },
   "boarding-pistol.png": {
    "trim": true,
-   "rotate": -45.0
+   "rotate": -40.0
   },
   "bow.png": {
    "trim": true,
@@ -157,7 +157,7 @@
   },
   "ghoul-pistol.png": {
    "trim": true,
-   "rotate": -15.0
+   "rotate": -20.0
   },
   "ghoul-rifle-2.png": {
    "trim": true
@@ -199,7 +199,7 @@
   },
   "magnum-monicon.png": {
    "trim": true,
-   "rotate": -38.0
+   "rotate": -33.0
   },
   "mesmetron.png": {
    "trim": true,

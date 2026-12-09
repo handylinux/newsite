@@ -243,7 +243,8 @@
   `art-local/` → raw.githubusercontent. Пара добавлена в `OVERRIDES`: `pistolet-gulya` →
   `ghoul-pistol.png`, поворот −15° («+15 по часовой»). Карта: **76 пар**, не выверен
   только `ghoul-rifle.png` (первый вариант карабина гуля).
-- Правка `magnum-monicon.png`: −45° → **−38°** (владелец: «−7»).
+- `magnum-monicon.png`: −45° → −38° («−7») → **−33°** («−5»);
+  `boarding-pistol.png`: −45° → **−40°** («−5»); `ghoul-pistol.png`: −15° → **−20°** («+5»).
 - Контрольный лист до/после: `previews/art-final-sheet.png`, ручные правки: `previews/art-manual-fixes.png`.
 
 - Наклон ≥15° имеют **32 арта**; для «пушек» автоповорот по главной оси работает,
