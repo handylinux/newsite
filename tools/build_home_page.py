@@ -3,28 +3,34 @@
 build_home_page.py — главная страница по образцу старого сайта (fallout-2d20.ru).
 
 Что берём со старой главной:
-  · девять блоков-разделов, по три в строке (Bootstrap 4+4+4);
-  · оформление блока = цветная косая плашка-баннер с картинкой
+  · девять блоков-разделов, по три в строке;
+  · оформление блока = цветная косая плашка-баннер
     /images/2025/04/24/menu-item-bg-*.png, поверх — название категории
     (белый, 19px/600, капсом, тень 1px 3px 5px), под ней список с точками
     (маркеры disc, вложенные — circle, отступ 32px);
-  · ссылки — цвет #B15B23 без подчёркивания, обычный текст чёрный;
   · вложенность повторяет старую страницу (Оружие → подкатегории,
     Броня → Силовая броня, Расходники → Еда).
 
-Ссылки ведут на существующие материалы нового сайта. Если материала ещё нет,
-строка выводится обычным текстом (как в старом дизайне — чёрным, без ссылки).
+Разделение, как договорились: В РАЗМЕТКЕ ТОЛЬКО КЛАССЫ .home-map/.hm-*,
+никаких <style> внутри материала. Оформление живёт отдельно —
+assets/home-page.css, он же добавляется в custom.css шаблона.
+
+Ссылки по умолчанию НЕ проставляются: пока в меню и категориях не наведён
+порядок, пункты идут обычным текстом. Когда порядок будет — запуск с --links
+вернёт <a> по карте LINK_MAP (и --check проверит, что все адреса открываются).
 
 Выход:
-  out/home/home-fragment.html   — фрагмент для материала Joomla (картинки по /images/…)
-  docs/mockups/home-main.html   — самодостаточное превью (баннеры вложены в data-URI)
+  out/home/home-fragment.html   — фрагмент для материала (только классы)
+  docs/mockups/home-main.html   — самодостаточное превью (CSS внутри, баннеры в data-URI)
 
 Запуск:
-  python3 tools/build_home_page.py
-  python3 tools/build_home_page.py --check   # проверить ссылки (curl → 200/404)
+  python3 tools/build_home_page.py            # без ссылок (по умолчанию)
+  python3 tools/build_home_page.py --links    # со ссылками
+  python3 tools/build_home_page.py --check    # проверить ссылки и картинки (curl)
 """
 import base64
 import html
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://fallout2d20.na4u.ru'
 IMG_DIR = ROOT / 'assets' / 'home'
+CSS_FILE = ROOT / 'assets' / 'home-page.css'
 
 # старый адрес → материал нового сайта (None — такой страницы пока нет)
 LINK_MAP = {
@@ -137,40 +144,6 @@ BLOCKS = [
     ]),
 ]
 
-CSS = """
-.home-map .hm-banner {
-  padding: 15px 0;
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-  background-size: cover;
-}
-.home-map .hm-banner h2 {
-  margin: 0;
-  font-size: 19px;
-  line-height: 19px;
-  font-weight: 600;
-  color: #fff;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 1px 3px 5px rgb(72, 72, 72);
-}
-.home-map .hm-list { margin: 16px 0; padding: 0 0 0 32px; font-size: 16px; line-height: 24px; color: #000; }
-.home-map .hm-list ul { margin: 0; padding: 0 0 0 32px; list-style-type: circle; }
-.home-map .hm-list a { color: #b15b23; text-decoration: none; }
-.home-map .hm-list a:hover { text-decoration: underline; }
-/* плашки цветные — как на старом сайте; картинки подставляются ниже */
-.home-map .hm-blue   { background-image: url("__BLUE__"); }
-.home-map .hm-blue2  { background-image: url("__BLUE2__"); }
-.home-map .hm-green  { background-image: url("__GREEN__"); }
-.home-map .hm-orange { background-image: url("__ORANGE__"); }
-/* сетка: на сайте работает Bootstrap (.row / .col-md-4), в превью — этот фолбэк */
-.home-map .hm-row { display: flex; flex-wrap: wrap; margin: 0 -15px 30px; }
-.home-map .hm-col { flex: 1 1 33.333%; max-width: 33.333%; padding: 0 15px; box-sizing: border-box; }
-@media (max-width: 767px) {
-  .home-map .hm-col { flex: 1 1 100%; max-width: 100%; }
-}
-"""
-
 BANNER_CLASS = {
     'menu-item-bg-lblue.png': 'hm-blue',
     'menu-item-bg-lblue-2.png': 'hm-blue2',
@@ -186,30 +159,35 @@ BANNER_FILE = {
 
 
 def css(with_data_uri=False):
-    def ref(fname):
-        if with_data_uri:
-            data = base64.b64encode((IMG_DIR / fname).read_bytes()).decode()
-            return 'data:image/png;base64,' + data
-        return '/images/2025/04/24/' + fname
-    return (CSS.replace('__BLUE__', ref('menu-item-bg-lblue.png'))
-               .replace('__BLUE2__', ref('menu-item-bg-lblue-2.png'))
-               .replace('__GREEN__', ref('menu-item-bg-green.png'))
-               .replace('__ORANGE__', ref('menu-item-bg-orange2.png')))
+    """CSS берём из отдельного файла; для превью подменяем баннеры на data-URI."""
+    text = CSS_FILE.read_text(encoding='utf-8')
+    if not with_data_uri:
+        return text
+
+    def ref(m):
+        fname = m.group(1)
+        path = IMG_DIR / fname
+        if not path.exists():
+            return m.group(0)
+        data = base64.b64encode(path.read_bytes()).decode()
+        return 'url("data:image/png;base64,%s")' % data
+
+    return re.sub(r'url\("/images/2025/04/24/([^"]+)"\)', ref, text)
 
 
-def li(items):
+def li(items, with_links=False):
     out = []
     for text, href, children in items:
         t = html.escape(text)
         new = LINK_MAP.get(href, href) if href else None
-        body = '<a href="%s">%s</a>' % (html.escape(new, quote=True), t) if new else t
+        body = '<a href="%s">%s</a>' % (html.escape(new, quote=True), t) if (with_links and new) else t
         if children:
-            body += '\n<ul>\n%s\n</ul>\n' % li(children)
+            body += '\n<ul>\n%s\n</ul>\n' % li(children, with_links)
         out.append('<li>%s</li>' % body)
     return '\n'.join(out)
 
 
-def rows():
+def rows(with_links=False):
     out = []
     for i, (title, banner, items) in enumerate(BLOCKS):
         if i % 3 == 0:
@@ -218,7 +196,7 @@ def rows():
         out.append('    <div class="hm-banner %s"><h2>%s</h2></div>'
                    % (BANNER_CLASS[banner], html.escape(title)))
         out.append('    <ul class="hm-list">')
-        out.append(li(items))
+        out.append(li(items, with_links))
         out.append('    </ul>')
         out.append('  </div>')
         if i % 3 == 2 or i == len(BLOCKS) - 1:
@@ -226,8 +204,9 @@ def rows():
     return '\n'.join(out)
 
 
-def fragment():
-    return '<div class="catalog home-map">\n<style>%s</style>\n%s\n</div>\n' % (css(False), rows())
+def fragment(with_links=False):
+    """Материал: только разметка с классами, без <style> и без ссылок (если не --links)."""
+    return '<div class="home-map">\n%s\n</div>\n' % rows(with_links)
 
 
 def preview():
@@ -246,64 +225,72 @@ def preview():
 </head>
 <body>
 <div class="page">
-<div class="catalog home-map">
 %s
-</div>
 </div>
 </body>
 </html>
-""" % (css(True), rows())
+""" % (css(True), fragment())
 
 
 def check():
-    urls = set()
-
-    def collect(items):
-        for t, h, kids in items:
-            u = LINK_MAP.get(h, h)
-            if u:
-                urls.add(u)
-            collect(kids)
-    for _, _, items in BLOCKS:
-        collect(items)
+    """Проверяем то, что страница реально использует: баннеры и (с --links) ссылки."""
     bad = []
-    for u in sorted(set(urls)):
-        full = SITE + (u if u.startswith('/') else '/' + u)
-        full = full.replace('Листы_персонажей_2025.pdf',
-                            '%D0%9B%D0%B8%D1%81%D1%82%D1%8B_%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6%D0%B5%D0%B9_2025.pdf')
-        code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', '-m', '25', '-L', full],
+
+    def head(url):
+        code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', '-m', '25', '-L', url],
                               capture_output=True, text=True).stdout
-        print('%s  %s' % (code, u))
+        print('%s  %s' % (code, url))
         if code != '200':
-            bad.append((code, u))
-    print('\nссылок: %d, не открылось: %d' % (len(urls), len(bad)))
+            bad.append((code, url))
+
+    for fname in sorted(set(BANNER_CLASS)):
+        head(SITE + '/images/2025/04/24/' + fname)
+
+    if '--links' in sys.argv:
+        urls = set()
+
+        def collect(items):
+            for t, h, kids in items:
+                u = LINK_MAP.get(h, h)
+                if u:
+                    urls.add(u)
+                collect(kids)
+        for _, _, items in BLOCKS:
+            collect(items)
+        for u in sorted(urls):
+            head(SITE + (u if u.startswith('/') else '/' + u))
+
+    print('\nне открылось: %d' % len(bad))
     return 1 if bad else 0
 
 
 def main():
     if '--check' in sys.argv:
         raise SystemExit(check())
+
+    with_links = '--links' in sys.argv
     (ROOT / 'out' / 'home').mkdir(parents=True, exist_ok=True)
     (ROOT / 'docs' / 'mockups').mkdir(parents=True, exist_ok=True)
     f1 = ROOT / 'out' / 'home' / 'home-fragment.html'
     f2 = ROOT / 'docs' / 'mockups' / 'home-main.html'
-    f1.write_text(fragment(), encoding='utf-8')
+    f1.write_text(fragment(with_links), encoding='utf-8')
     f2.write_text(preview(), encoding='utf-8')
-    links = 0
+
     total = 0
+
     def count(items):
-        nonlocal links, total
+        nonlocal total
         for t, h, kids in items:
             total += 1
-            if LINK_MAP.get(h, h):
-                links += 1
             count(kids)
     for _, _, items in BLOCKS:
         count(items)
-    print('фрагмент : %s (%d КБ)' % (f1.relative_to(ROOT), len(f1.read_bytes()) // 1024))
-    print('превью   : %s (%d КБ)' % (f2.relative_to(ROOT), len(f2.read_bytes()) // 1024))
-    print('блоков: %d | строк: %d | со ссылкой: %d | без страницы: %d'
-          % (len(BLOCKS), total, links, total - links))
+
+    frag = f1.read_text(encoding='utf-8')
+    print('фрагмент : %s (%.1f КБ) — ссылок: %d, <style>: %d'
+          % (f1.relative_to(ROOT), len(f1.read_bytes()) / 1024, frag.count('<a '), frag.count('<style')))
+    print('превью   : %s (%.0f КБ)' % (f2.relative_to(ROOT), len(f2.read_bytes()) / 1024))
+    print('BANNER-картинок: %d | блоков: %d | строк: %d' % (len(set(BANNER_CLASS)), len(BLOCKS), total))
 
 
 if __name__ == '__main__':

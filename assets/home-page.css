@@ -1,0 +1,97 @@
+/* ============================================================================
+   home-page.css — оформление главной страницы (fallout2d20.ru, разметка .home-map).
+   В статью/материал не вставлять: файл кладётся в custom.css шаблона целиком.
+   Разметка главной — out/home/home-fragment.html (только классы).
+
+   Геометрия и типографика сняты со старой главной: цветная косая плашка-баннер
+   (/images/2025/04/24/menu-item-bg-*.png), поверх — название раздела
+   (белый, 19px/19px, 600, капсом, тень 1px 3px 5px), под ней список с точками
+   (16px/24px, disc → circle, отступ 32px), ссылки #b15b23 без подчёркивания.
+   ============================================================================ */
+
+.home-map {
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+}
+
+.home-map *,
+.home-map *::before,
+.home-map *::after { box-sizing: border-box; }
+
+/* --- сетка: три блока в ряд -------------------------------------------- */
+/* На сайте уже есть Bootstrap (.row/.col-md-4); .hm-row/.hm-col дают ту же
+   сетку без Bootstrap — на случай, если её отключат. */
+
+.home-map .hm-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px 30px;
+}
+
+.home-map .hm-col {
+    flex: 1 1 33.333%;
+    max-width: 33.333%;
+    padding: 0 15px;
+}
+
+/* --- плашка-баннер с названием раздела --------------------------------- */
+
+.home-map .hm-banner {
+    padding: 15px 0;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: cover;
+}
+
+.home-map .hm-banner h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 19px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 1px 3px 5px rgb(72, 72, 72);
+}
+
+/* цвета плашек: один файл на раздел, как на старом сайте */
+.home-map .hm-blue   { background-image: url("/images/2025/04/24/menu-item-bg-lblue.png"); }
+.home-map .hm-blue2  { background-image: url("/images/2025/04/24/menu-item-bg-lblue-2.png"); }
+.home-map .hm-green  { background-image: url("/images/2025/04/24/menu-item-bg-green.png"); }
+.home-map .hm-orange { background-image: url("/images/2025/04/24/menu-item-bg-orange2.png"); }
+
+/* --- список пунктов ----------------------------------------------------- */
+
+.home-map .hm-list {
+    margin: 16px 0;
+    padding: 0 0 0 32px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    list-style: disc;
+}
+
+.home-map .hm-list ul {
+    margin: 0;
+    padding: 0 0 0 32px;
+    list-style-type: circle;
+}
+
+.home-map .hm-list li { margin: 0; }
+
+/* ссылки появятся, когда в меню и категориях будет порядок */
+.home-map .hm-list a { color: #b15b23; text-decoration: none; }
+.home-map .hm-list a:hover { text-decoration: underline; }
+
+/* --- мобильный ---------------------------------------------------------- */
+
+@media (max-width: 991px) {
+    .home-map .hm-col { flex: 1 1 50%; max-width: 50%; }
+}
+
+@media (max-width: 767px) {
+    .home-map .hm-row { margin: 0 -10px 24px; }
+    .home-map .hm-col { flex: 1 1 100%; max-width: 100%; padding: 0 10px; }
+    .home-map .hm-banner h2 { font-size: 17px; line-height: 17px; }
+}
