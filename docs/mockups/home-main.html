@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Главная — карта разделов</title>
+<style>
+  html, body { margin: 0; background: #e9e2d4; }
+  body { font-family: 'PT Sans', 'Segoe UI', Roboto, Arial, sans-serif; color: #3b2a16; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 40px 20px 64px; }
+  .page h1 { margin: 0 0 6px; font-size: 2rem; }
+  .page .note { margin: 0 0 28px; color: #6d6357; font-size: .92rem; }
+
+.catalog .home-map { --hm-paper:#FFEBCD; --hm-ink:#3b2a16; --hm-gold:#D4AF37; --hm-accent:#b8781f; }
+.home-map { font-family: inherit; color: var(--hm-ink, #3b2a16); }
+.home-map .hm-row { display: flex; flex-wrap: wrap; gap: 28px; margin: 0; }
+.home-map .hm-col { flex: 1 1 calc(33.333% - 19px); min-width: 270px; }
+.home-map .hm-panel {
+  position: relative; height: 100%; box-sizing: border-box;
+  padding: 20px 22px 22px;
+  background-color: var(--hm-paper, #FFEBCD);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.55) 0 38%, transparent 60%),
+    radial-gradient(circle at 82% 88%, rgba(212,175,55,.10) 0 42%, transparent 65%),
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  border: 2px solid var(--hm-gold, #D4AF37);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 rgba(200, 120, 40, .28);
+}
+.home-map .hm-title {
+  margin: 0 0 14px; padding: 0 0 9px;
+  font-size: 1.02rem; line-height: 1.25; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: #7a4a12;
+  border-bottom: 1px solid rgba(212, 175, 55, .75);
+}
+.home-map .hm-list { list-style: none; margin: 0; padding: 0; }
+.home-map .hm-list li { position: relative; margin: 0 0 7px; padding-left: 18px; line-height: 1.35; }
+.home-map .hm-list li:last-child { margin-bottom: 0; }
+.home-map .hm-list li::before {
+  content: ''; position: absolute; left: 2px; top: .5em;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--hm-accent, #b8781f);
+}
+.home-map .hm-list a { color: var(--hm-ink, #3b2a16); text-decoration: none; border-bottom: 1px solid rgba(184,120,31,.35); }
+.home-map .hm-list a:hover { color: var(--hm-accent, #b8781f); border-bottom-color: currentColor; }
+.home-map .hm-list li.hm-empty { color: #8b8175; }
+.home-map .hm-list li.hm-empty::before { background: #c9c0b3; }
+@media (max-width: 991px) { .home-map .hm-col { flex: 1 1 calc(50% - 14px); } }
+@media (max-width: 640px)  { .home-map .hm-col { flex: 1 1 100%; } .home-map .hm-row { gap: 20px; } }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Главная</h1>
+  <p class="note">Карта разделов: ссылки ведут на существующие материалы нового сайта, серые строки — материалы, которых ещё нет.</p>
+  <div class="catalog home-map">
+  <div class="row g-4 hm-row">
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Что нужно для игры</h3>
+      <ul class="hm-list">
+        <li><a href="/component/content/article/203">Что может потребоваться на игре: кубики, фишки, листы персонажей</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Основы игры</h3>
+      <ul class="hm-list">
+        <li><a href="/component/content/article/204">Атрибуты S.P.E.C.I.A.L</a></li>
+        <li class="hm-empty">Как работает Удача</li>
+        <li class="hm-empty">Производные характеристики</li>
+        <li class="hm-empty">Навыки</li>
+        <li class="hm-empty">Тесты навыков</li>
+        <li class="hm-empty">Очки действий</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Основы сражений</h3>
+      <ul class="hm-list">
+        <li class="hm-empty">Боевые столкновения</li>
+        <li class="hm-empty">Урон и увечья</li>
+        <li class="hm-empty">Лечение</li>
+        <li class="hm-empty">Окружение</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="row g-4 hm-row">
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Создание персонажа</h3>
+      <ul class="hm-list">
+        <li class="hm-empty">Как создать персонажа</li>
+        <li><a href="/images/Листы_персонажей_2025.pdf">Листы персонажей (русская версия)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Снаряжение</h3>
+      <ul class="hm-list">
+        <li><a href="/oruzhie">Оружие</a></li>
+        <li><a href="/oruzhie/strelkovoe-oruzhie">Стрелковое оружие</a></li>
+        <li><a href="/oruzhie/energooruzhie">Энергетическое оружие</a></li>
+        <li><a href="/oruzhie/tyazhjoloe-oruzhie">Тяжёлое оружие</a></li>
+        <li><a href="/oruzhie/oruzhie-blizhnego-boya">Оружие ближнего боя</a></li>
+        <li><a href="/oruzhie/metatelnoe-oruzhie">Метательное оружие</a></li>
+        <li><a href="/oruzhie/vzryvchatka">Взрывчатка</a></li>
+        <li><a href="/oruzhie/atleticheskoe-oruzhie">Атлетическое оружие</a></li>
+        <li class="hm-empty">Броня</li>
+        <li class="hm-empty">Силовая броня</li>
+        <li class="hm-empty">Расходники</li>
+        <li class="hm-empty">Еда</li>
+        <li class="hm-empty">Книги и журналы</li>
+        <li class="hm-empty">Разное</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Выживание</h3>
+      <ul class="hm-list">
+        <li class="hm-empty">Остаться в живых</li>
+        <li class="hm-empty">Обыск локаций</li>
+        <li class="hm-empty">Получение снаряжения</li>
+        <li class="hm-empty">Модификация снаряжения</li>
+        <li class="hm-empty">Крафт</li>
+        <li class="hm-empty">Выжить под водой</li>
+        <li class="hm-empty">Управление транспортом</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="row g-4 hm-row">
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Бестиарий</h3>
+      <ul class="hm-list">
+        <li class="hm-empty">Типы NPC</li>
+        <li class="hm-empty">Существа</li>
+        <li class="hm-empty">Персонажи</li>
+        <li><a href="/vragi/zhivotnye-i-nasekomye">Животные и насекомые</a></li>
+        <li class="hm-empty">Мутировавшие гуманоиды</li>
+        <li class="hm-empty">Роботы</li>
+        <li><a href="/vragi/supermutanty">Супермутанты</a></li>
+        <li class="hm-empty">Синты</li>
+        <li class="hm-empty">Турели</li>
+        <li class="hm-empty">Братство стали</li>
+        <li><a href="/vragi/rejdery">Рейдеры</a></li>
+        <li class="hm-empty">Жители пустоши</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Сценарии и кампании</h3>
+      <ul class="hm-list">
+        <li><a href="/component/content/article/456">Обзор официальных материалов</a></li>
+        <li class="hm-empty">Фанатские сценарии</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-md-4 hm-col">
+    <div class="hm-panel">
+      <h3 class="hm-title">Дополнительно</h3>
+      <ul class="hm-list">
+        <li class="hm-empty">Генератор лута</li>
+        <li class="hm-empty">Карточки оружия (английская версия)</li>
+        <li class="hm-empty">Карточки монстров</li>
+        <li class="hm-empty">Полезные дополнения</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+</body>
+</html>
