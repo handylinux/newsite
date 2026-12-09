@@ -34,8 +34,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / 'art-cache'
 MAP = ROOT / 'datacache' / 'art-map.json'
 SITE_ROOT = '/home/c54016/fallout2d20.na4u.ru/www'
+# ветка с ПРОЗРАЧНЫМ фоном артов (в arena/a5f04ade он чёрный непрозрачный)
 RAW = ('https://raw.githubusercontent.com/handylinux/fallout-2d20-site/'
-       'arena%2Fa5f04ade-fallout-2d20-site/art/')
+       'arena%2F266231a4-fallout-2d20-site/art/')
 
 SIZES = [  # (папка, макс. сторона, качество)
     ('images/weapons', 1200, 86),

@@ -40,11 +40,18 @@ OVERRIDES = {
     'pistolet-pulemyot-tompsona-tommi-gan': 'submachine-gun.png',
     'karabin-gulya': 'ghoul-rifle-2.png',          # «карабин гуля» (второй арт, выбран владельцем)
     'podvodnoe-ruzhje': 'underwater-gun.png',      # статьи не было на старом сайте — собрана из книги
+    # сверено глазами по артам (названия в репозитории и на сайте расходятся)
+    'protivopekhotnyj-25-mm-granatomyot-gra': '25mm-grenade-apw.png',
+    'samozaryadnaya-vintovka-gra': 'battle-rifle.png',
+    'porokhovoj-karabin': 'black-powder-rifle.png',   # blunderbuss.png — это «мушкетон», rifle — «карабин»
+    'pistolet-inektor': 'pistol-injector.png',        # на сайте «инъектор», в арте «injector»
+    'sten-inektor': 'sten-injector.png',
 }
 
 # пояснения к строкам выверки: файл арта → комментарий
 NOTES = {
     'ghoul-rifle.png': 'первый вариант арта карабина гуля; выбран ghoul-rifle-2.png',
+    'ghoul-rifle-2.png': 'второй вариант арта карабина гуля — выбран владельцем',
 }
 
 
