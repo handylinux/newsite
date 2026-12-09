@@ -13,11 +13,18 @@ $m->set_charset('utf8mb4');
 $p = $c->dbprefix;
 $rows = [];
 foreach ($m->query("SELECT id,parent_id,level,lft,rgt,alias,title FROM {$p}categories ORDER BY lft") as $r) $rows[$r['id']] = $r;
-$bad = 0; $prevR = -1;
+$bad = 0;
+// lft должны быть уникальны и идти подряд 0..2N-1 (ни дыр, ни наложений)
+$seen = [];
 foreach ($rows as $id => $r) {
-    if ($r['lft'] <= $prevR) { echo "наложение lft у $id ({$r['alias']})\n"; $bad++; }
-    $prevR = $r['rgt'];
-    if ($r['lft'] >= $r['rgt']) { echo "пустой диапазон у $id ({$r['alias']})\n"; $bad++; }
+    $l = (int)$r['lft']; $rr = (int)$r['rgt'];
+    if (isset($seen[$l])) { echo "одинаковый lft=$l у $id и {$seen[$l]}\n"; $bad++; }
+    if (isset($seen[$rr])) { echo "одинаковый rgt=$rr у $id и {$seen[$rr]}\n"; $bad++; }
+    $seen[$l] = $seen[$rr] = $id;
+    if ($l >= $rr) { echo "пустой диапазон у $id ({$r['alias']})\n"; $bad++; }
+}
+for ($i = 0, $n = count($rows) * 2; $i < $n; $i++) if (!isset($seen[$i])) { echo "дыра в нумерации: нет позиции $i\n"; $bad++; break; }
+foreach ($rows as $id => $r) {
     if ($r['parent_id']) {
         $par = $rows[$r['parent_id']] ?? null;
         if (!$par) { echo "нет родителя {$r['parent_id']} у $id\n"; $bad++; continue; }
