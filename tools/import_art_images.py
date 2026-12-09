@@ -47,9 +47,11 @@ SIZES = [  # (папка, макс. сторона, качество)
 
 
 def art_bytes(name: str) -> bytes:
-    local = CACHE / name
-    if local.is_file():
-        return local.read_bytes()
+    """PNG арта: art-cache → art-local (свои арты, лежат в git) → raw.githubusercontent."""
+    for folder in (CACHE, ROOT / 'art-local'):
+        local = folder / name
+        if local.is_file():
+            return local.read_bytes()
     with urllib.request.urlopen(RAW + name, timeout=60) as r:
         data = r.read()
     CACHE.mkdir(parents=True, exist_ok=True)

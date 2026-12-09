@@ -237,6 +237,13 @@
   `9mm-pistol` −15, `357-magnum-revolver` −15, `pipe-bolt-action` −25, `hunting-rifle` −15,
   `flare-gun` +4, `44-pistol` 0, `10mm-pistol` −15. Знак проверен по трём вариантам
   поворота (`previews/art-sign-check.png`), залито 48 файлов / 1,3 МБ.
+- **`ghoul-pistol.png` — арт владельца.** «Пистолет Гуля» оставался без арта: файла нет ни в
+  одной ветке репозитория. PNG прислан владельцем (1116×637, прозрачный) и лежит в
+  **`art-local/`** (в git, 449 КБ); `art_bytes()` теперь ищет файл в `art-cache/` →
+  `art-local/` → raw.githubusercontent. Пара добавлена в `OVERRIDES`: `pistolet-gulya` →
+  `ghoul-pistol.png`, поворот −15° («+15 по часовой»). Карта: **76 пар**, не выверен
+  только `ghoul-rifle.png` (первый вариант карабина гуля).
+- Правка `magnum-monicon.png`: −45° → **−38°** (владелец: «−7»).
 - Контрольный лист до/после: `previews/art-final-sheet.png`, ручные правки: `previews/art-manual-fixes.png`.
 
 - Наклон ≥15° имеют **32 арта**; для «пушек» автоповорот по главной оси работает,

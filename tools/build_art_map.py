@@ -39,6 +39,7 @@ OVERRIDES = {
     'magnumnomikon': 'magnum-monicon.png',
     'pistolet-pulemyot-tompsona-tommi-gan': 'submachine-gun.png',
     'karabin-gulya': 'ghoul-rifle-2.png',          # «карабин гуля» (второй арт, выбран владельцем)
+    'pistolet-gulya': 'ghoul-pistol.png',         # арта не было в ветке — PNG прислан владельцем
     'podvodnoe-ruzhje': 'underwater-gun.png',      # статьи не было на старом сайте — собрана из книги
     # сверено глазами по артам (названия в репозитории и на сайте расходятся)
     'protivopekhotnyj-25-mm-granatomyot-gra': '25mm-grenade-apw.png',
