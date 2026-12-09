@@ -97,11 +97,17 @@ $vReadMore = 'Подробнее';
             <?php foreach ($cards as $item) : ?>
                 <?php
                 $link = Route::_(RouteHelper::getArticleRoute($item->slug, $item->catid, $item->language));
+                // Порядок поиска картинки карточки:
+                //   1) готовое превью images/cards/<алиас>.webp (240 px — его и грузим);
+                //   2) PNG по алиасу в папке витрины (старые разделы);
+                //   3) первое <img> из introtext статьи (каталоги держат фото в тексте).
+                $thumb = 'images/cards/' . $item->alias . '.webp';
                 $src  = $folder . '/' . $item->alias . '.png';
                 $path = JPATH_ROOT . '/' . $src;
-                // Нет картинки по алиасу (каталоги «Еда», «Броня»… держат фото
-                // внутри статьи) — берём первое <img> из introtext статьи.
-                if (!is_file($path)
+                if (is_file(JPATH_ROOT . '/' . $thumb)) {
+                    $src  = '/' . $thumb;
+                    $path = JPATH_ROOT . '/' . $thumb;
+                } elseif (!is_file($path)
                     && preg_match('#<img[^>]+src="([^"]+)"#i', (string) $item->introtext, $mImg)) {
                     $src  = $mImg[1];
                     $path = JPATH_ROOT . '/' . ltrim($src, '/');
@@ -118,7 +124,8 @@ $vReadMore = 'Подробнее';
                             <img class="v-card__img"
                                  src="<?php echo $this->escape($src); ?>"
                                  alt="<?php echo $this->escape($item->title); ?>"
-                                 loading="lazy">
+                                 width="240" height="240"
+                                 loading="lazy" decoding="async">
                         </a>
                     </div>
                     <?php endif; ?>

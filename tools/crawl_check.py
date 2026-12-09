@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -49,6 +50,7 @@ def body_text(h):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', default='out/crawl.json')
+    ap.add_argument('--pool', type=int, default=4, help='параллельных запросов (сервер рвёт при >5)')
     args = ap.parse_args()
 
     sef = json.loads((ROOT / 'datacache' / 'sef-map.json').read_text(encoding='utf-8'))
@@ -73,14 +75,16 @@ def main():
     def check(t):
         kind, title, url = t
         st, h = fetch(SITE + url)
-        if st != 200:                       # сервер иногда рвёт пачку запросов — один повтор
-            import time
-            time.sleep(1)
+        # сервер рвёт часть запросов, если их много подряд (status 0) — до трёх подходов
+        for attempt in range(2):
+            if st == 200 or st not in (0, 429, 502, 503, 504):
+                break
+            time.sleep(1.5 * (attempt + 1))
             st, h = fetch(SITE + url)
         return (kind, title, url, st, len(body_text(h)), h.count('v-card__title'))
 
     bad, empty = [], []
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(args.pool) as ex:
         for kind, title, url, st, textlen, cards in ex.map(check, targets):
             if st != 200:
                 bad.append((kind, title, url, st))
