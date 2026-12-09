@@ -115,7 +115,34 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    /* как карточки каталога (.v-card): видимая рамка без скруглений, равные отступы */
+    border: 1px solid #6e6e6e;
+    border-radius: 0;
+    padding: 1.25rem .9rem 1.1rem;
 }
+/* больше воздуха между карточками: по горизонтали как было (1.25rem), по вертикали — больше */
+.ccard .ccard__grid { gap: 2.75rem 1.25rem; }
+/* бокс картинки забирает свободное место — кнопки во всех карточках на одной линии */
+.ccard .ccard__media {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 220px;
+    margin: .25rem 0 1rem;
+}
+.ccard .ccard__col > .wrapper { margin-top: auto; }
+/* ссылка внутри бокса картинки тянется на всю ширину: иначе «пустая» заглушка
+   схлопывается в узкую полоску (процент ширины считался от shrink-to-fit) */
+.ccard .ccard__media > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+}
+.ccard .ccard__img--empty { width: min(100%, 240px); }
 
 /* Заголовок категории — вверху, по центру, ссылка */
 .ccard__title {
