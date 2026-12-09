@@ -223,6 +223,14 @@
 - `python3 tools/art_adjust.py --apply <файл> --rotate -28 --trim` — записать настройку.
 - `python3 tools/import_art_images.py --only <алиас|файл.png>[,ещё] --push` — быстро
   перезалить только поправленные арты (полный прогон — 75 пар, ~10 минут).
+#### Применено 09.12.2026
+
+- `datacache/art-adjust.json`: записей 76, с поворотом 32 (наклон ≥15° по главной оси),
+  остальные 44 — только обрезка полей. Залито 225 файлов / 6,2 МБ,
+  карточка в среднем 12,9 КБ.
+- Ручные углы (правки владельца по контрольному листу): `44-pistol.png` +5°, `alien-atomizer.png` -11°, `assaultron-head-laser.png` -10°, `flare-gun.png` +9°, `gamma-gun.png` +8°, `mesmetron.png` +7°, `pipe-revolver.png` +4°
+- Контрольный лист до/после: `previews/art-final-sheet.png`, ручные правки: `previews/art-manual-fixes.png`.
+
 - Наклон ≥15° имеют **32 арта**; для «пушек» автоповорот по главной оси работает,
   для приборов (mesmetron, assaultron-head-laser, alien-atomizer, gamma-gun,
   drone-cannon) ось не совпадает со стволом — их правим руками.
