@@ -47,6 +47,7 @@ SOURCES = {
     'robomozg':                          'images/2025/03/30/7acecdee-4e5e-474a-8a6b-c67a044c92cb_removalai_preview.png',
     'oskolok-anklava':                   'images/2025/10/01/231c0e2f-fc52-42ea-a721-6ee46cf1c5bb_removalai_preview.png',
     'protektron':                        'images/origins/protectron.png',
+    'tri-semi':                          'images/origins/tri-semi.png',
 }
 
 
