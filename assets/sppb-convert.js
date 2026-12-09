@@ -279,7 +279,7 @@
     var lc = colorOf(pick(st, 'global_link_color'));
     if (lc) css.push('--fb-link:' + lc);
 
-    var rad = pick(st, 'global_border_radius');
+    var rad = xl(pick(st, 'global_border_radius'));
     if (rad && String(rad) !== '0') css.push('border-radius:' + (/[a-z%]/.test(String(rad)) ? rad : rad + 'px'));
     if (on(pick(st, 'global_user_border'))) {
       var bw = xl(pick(st, 'global_border_width')) || '1px';
