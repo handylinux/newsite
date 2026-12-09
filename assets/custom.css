@@ -190,7 +190,7 @@
 }
 
 /* Сетка: 1 колонка на телефоне, 2 с ≥576px, 3 с ≥992px */
-.vitrina .v-grid { display: grid; grid-template-columns: 1fr; gap: 2.75rem 2rem; }
+.vitrina .v-grid { display: grid; grid-template-columns: 1fr; gap: 2.75rem 1.25rem; }  /* по горизонтали — как было, по вертикали воздух больше */
 @media (min-width: 576px) { .vitrina .v-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 992px) { .vitrina .v-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -199,7 +199,14 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    /* рамка как на старом сайте (там — .sppb-column: 1px solid #6e6e6e) */
+    border: 1px solid #6e6e6e;
+    padding: 1.25rem .9rem 1.1rem;
 }
+/* Карточки в ряду тянутся на одну высоту: бокс картинки забирает свободное место,
+   кнопка «Подробнее» прижимается к низу — кнопки во всех карточках на одной линии. */
+.vitrina .v-card__media { flex: 1 1 auto; min-height: var(--v-img-box, 230px); }
+.vitrina .v-card > .wrapper { margin-top: auto; }
 
 .v-card__title {
     margin: 0 0 .75rem;
