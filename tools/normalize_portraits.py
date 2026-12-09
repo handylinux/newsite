@@ -49,6 +49,7 @@ SOURCES = {
     'protektron':                        'images/origins/protectron.png',
     'tri-semi':                          'images/origins/tri-semi.png',
     'shturmotron':                       'images/origins/assaultron.png',
+    'izgoj-bratstva':                    'images/origins/brotherhood-outcast.png',
 }
 
 
