@@ -157,7 +157,7 @@
   },
   "ghoul-pistol.png": {
    "trim": true,
-   "rotate": -20.0
+   "rotate": -25.0
   },
   "ghoul-rifle-2.png": {
    "trim": true
@@ -199,7 +199,7 @@
   },
   "magnum-monicon.png": {
    "trim": true,
-   "rotate": -33.0
+   "rotate": -28.0
   },
   "mesmetron.png": {
    "trim": true,
