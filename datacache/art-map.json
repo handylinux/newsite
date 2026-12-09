@@ -1,6 +1,6 @@
 {
  "schema": "f2d20.art-map/v1",
- "comment": "алиас статьи → файл арта в art/ репозитория fallout-2d20-site; не хватает пары — дописать вручную, скрипт читает только эту карту",
+ "comment": "алиас статьи → файл арта в art/ репозитория fallout-2d20-site",
  "map": {
   "10-mm-pistolet": "10mm-pistol.png",
   "127-mm-pistolet": "12-7mm-pistol.png",
@@ -25,7 +25,7 @@
   "granatomyot-m79": "m79-grenade-launcher.png",
   "inektsionnyj-karabin": "syringer.png",
   "karabin-gaussa": "gauss-rifle.png",
-  "karabin-gulya": "ghoul-rifle.png",
+  "karabin-gulya": "ghoul-rifle-2.png",
   "karabin-tesly": "tesla-rifle.png",
   "khlamotron": "junk-jet.png",
   "kisloplyuj": "acid-soaker.png",
@@ -45,6 +45,7 @@
   "pistolet-pulemyot-tompsona-tommi-gan": "submachine-gun.png",
   "plazmakaster": "plasma-caster.png",
   "plazmennyj-pistolet": "plasma-gun.png",
+  "podvodnoe-ruzhje": "underwater-gun.png",
   "pompovyj-drobovik": "pump-action-shotgun.png",
   "porokhovoj-mushketon": "black-powder-blunderbuss.png",
   "porokhovoj-pistolet": "black-powder-pistol.png",
