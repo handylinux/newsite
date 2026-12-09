@@ -58,7 +58,11 @@ def art_bytes(name: str) -> bytes:
 
 
 def make_versions(data: bytes, alias: str) -> dict[str, bytes]:
-    """PNG арта → webp нужных размеров (прозрачность сохраняется)."""
+    """PNG арта → webp нужных размеров (прозрачность сохраняется).
+
+    Если для арта заданы поворот/обрезка в datacache/art-adjust.json —
+    они применяются здесь, до уменьшения (см. tools/art_adjust.py).
+    """
     im = Image.open(io.BytesIO(data)).convert('RGBA')
     out = {}
     for folder, size, q in SIZES:
@@ -76,11 +80,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry', action='store_true', help='только отчёт')
     ap.add_argument('--push', action='store_true', help='разложить на сервер')
-    ap.add_argument('--only', help='алиас статьи')
+    ap.add_argument('--only', help='алиас статьи или файл арта, можно через запятую')
     args = ap.parse_args()
 
     mapping: dict[str, str] = json.loads(MAP.read_text(encoding='utf-8'))['map']
-    items = [(a, f) for a, f in sorted(mapping.items()) if not args.only or a == args.only]
+    only = {x.strip() for x in (args.only or '').split(',') if x.strip()}
+    items = [(a, f) for a, f in sorted(mapping.items()) if not only or a in only or f in only]
     if not items:
         print('в datacache/art-map.json нет подходящих пар')
         return 1
@@ -89,7 +94,13 @@ def main() -> int:
     ok = 0
     for alias, art in items:
         try:
-            files.update(make_versions(art_bytes(art), alias))
+            raw = art_bytes(art)
+            try:
+                from art_adjust import adjusted          # поворот/обрезка по art-adjust.json
+                raw = adjusted(art, raw)
+            except Exception:
+                pass
+            files.update(make_versions(raw, alias))
             ok += 1
         except Exception as e:                     # noqa: BLE001
             print(f'  ! {alias}: {e}')
