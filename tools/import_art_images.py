@@ -24,6 +24,7 @@ import os
 import subprocess
 import sys
 import tarfile
+import time
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -108,6 +109,7 @@ def main() -> int:
             for rel, data in files.items():
                 info = tarfile.TarInfo(rel)
                 info.size = len(data)
+                info.mtime = int(time.time())      # иначе файлы на сервере с датой 1970
                 tar.addfile(info, io.BytesIO(data))
         archive = tmp.name
     subprocess.run(['bash', str(ROOT / 'tools' / 'server.sh'), 'put', archive, '/tmp/art.tar.gz'],
