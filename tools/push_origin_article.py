@@ -33,7 +33,7 @@ SITE = 'https://fallout2d20.na4u.ru'
 TOKEN = 'c2hhMjU2OjE6MjdmNzJjZTc0MzE5M2JkNTJhZjk4ODIxYzlkNzU3NTdkZWNjMGZkZDhhYTViNzIwYTFhM2VkMDFlODEwOTM1Mg=='
 CATID = 27
 # id статей на сайте (по ним и правим; текст статьи — наш фрагмент)
-IDS = {'bos': 334, 'dikar': 341, 'nkr': 206, 'minitmen': 344, 'atom': 342, 'vault': 337, 'gul': 335, 'sm': 336, 'ten': 343, 'handy': 338, 'vyzhivshij': 333, 'robomozg': 345, 'oskolok': 346, 'protektron': 209, 'treefamilies': 520}
+IDS = {'bos': 334, 'dikar': 341, 'nkr': 206, 'minitmen': 344, 'atom': 342, 'vault': 337, 'gul': 335, 'sm': 336, 'ten': 343, 'handy': 338, 'vyzhivshij': 333, 'robomozg': 345, 'oskolok': 346, 'protektron': 209, 'treefamilies': 520, 'shturmotron': 339}
 
 
 def publish_html(spec, with_style=True):
