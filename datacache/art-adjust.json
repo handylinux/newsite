@@ -3,30 +3,35 @@
  "comment": "rotate — градусы против часовой, trim — обрезать прозрачные поля",
  "arts": {
   "10mm-pistol.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "12-7mm-pistol.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "12-7mm-smg.png": {
    "trim": true,
-   "rotate": -32.2
+   "rotate": -27.2
   },
   "25mm-grenade-apw.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "357-magnum-revolver.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "44-pistol.png": {
    "trim": true,
-   "rotate": 5.0
+   "rotate": 0.0
   },
   "50-cal-machine-gun.png": {
    "trim": true
   },
   "9mm-pistol.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "acid-soaker.png": {
    "trim": true,
@@ -76,7 +81,8 @@
    "trim": true
   },
   "boarding-pistol.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -45.0
   },
   "bow.png": {
    "trim": true,
@@ -122,7 +128,7 @@
   },
   "flare-gun.png": {
    "trim": true,
-   "rotate": 9.0
+   "rotate": 4.0
   },
   "gamma-gun.png": {
    "trim": true,
@@ -146,7 +152,8 @@
    "trim": true
   },
   "gauss-shotgun.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -5.0
   },
   "ghoul-rifle-2.png": {
    "trim": true
@@ -163,7 +170,8 @@
    "rotate": -15.0
   },
   "hunting-rifle.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "junk-jet.png": {
    "trim": true
@@ -186,7 +194,8 @@
    "rotate": -20.9
   },
   "magnum-monicon.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -45.0
   },
   "mesmetron.png": {
    "trim": true,
@@ -200,7 +209,8 @@
    "rotate": -17.1
   },
   "pipe-bolt-action.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -25.0
   },
   "pipe-gun.png": {
    "trim": true,
@@ -225,7 +235,8 @@
    "trim": true
   },
   "radium-rifle.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -15.0
   },
   "railway-rifle.png": {
    "trim": true
@@ -240,10 +251,12 @@
    "trim": true
   },
   "submachine-gun.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -8.0
   },
   "syringer.png": {
-   "trim": true
+   "trim": true,
+   "rotate": -5.0
   },
   "tear-gas-launcher.png": {
    "trim": true

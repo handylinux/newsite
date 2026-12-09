@@ -229,6 +229,14 @@
   остальные 44 — только обрезка полей. Залито 225 файлов / 6,2 МБ,
   карточка в среднем 12,9 КБ.
 - Ручные углы (правки владельца по контрольному листу): `44-pistol.png` +5°, `alien-atomizer.png` -11°, `assaultron-head-laser.png` -10°, `flare-gun.png` +9°, `gamma-gun.png` +8°, `mesmetron.png` +7°, `pipe-revolver.png` +4°
+- **Соглашение по углам** (`datacache/art-adjust.json`): `rotate` в PIL-смысле —
+  против часовой. Владелец на выверке диктует «+N°» = **по часовой**, поэтому
+  `rotate_new = rotate_old − N`. Правка 09.12.2026 (16 артов): `12-7mm-pistol` −15,
+  `syringer` −5, `25mm-grenade-apw` −15, `12-7mm-smg` −27 (просили −5), `submachine-gun` −8,
+  `magnum-monicon` −45, `boarding-pistol` −45, `radium-rifle` −15, `gauss-shotgun` −5,
+  `9mm-pistol` −15, `357-magnum-revolver` −15, `pipe-bolt-action` −25, `hunting-rifle` −15,
+  `flare-gun` +4, `44-pistol` 0, `10mm-pistol` −15. Знак проверен по трём вариантам
+  поворота (`previews/art-sign-check.png`), залито 48 файлов / 1,3 МБ.
 - Контрольный лист до/после: `previews/art-final-sheet.png`, ручные правки: `previews/art-manual-fixes.png`.
 
 - Наклон ≥15° имеют **32 арта**; для «пушек» автоповорот по главной оси работает,
