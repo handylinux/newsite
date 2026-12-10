@@ -588,7 +588,7 @@
   исходник `assets/back-to-category.css`).
 - **Проверено curl:** `/snaryazhenie` — кнопки нет; `/snaryazhenie/oruzhie` →
   «Назад в категорию: Снаряжение»; `/snaryazhenie/oruzhie/strelkovoe-oruzhie` → «Оружие»;
-  `/bestiarij/rejdery` → «Беетиарий» → «Бестиарий»; `/snaryazhenie/eda` → «Снаряжение».
+  `/bestiarij/rejdery` → «Бестиарий»; `/snaryazhenie/eda` → «Снаряжение».
   Превью: `previews/cat-oruzhie.png`, `previews/cat-strelkovoe.png`.
 - **Найдено расхождение дерева:** категория **41 «Силовая броня»** висит под
   «Снаряжением» (28), хотя пункт меню вложен в «Броню» (39) — кнопка у неё ведёт в
