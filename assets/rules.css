@@ -1,0 +1,12 @@
+/* ================= ПРАВИЛА (rules.css) ================= */
+/* Таблицы на страницах «Правила игры» (Навыки, Тесты навыков, Очки действий).
+   Палитра та же, что у карточек оружия: чёрная шапка, кремовые ячейки, рамка 1px #000. */
+.rules-table{border-collapse:collapse;width:100%;margin:18px 0 10px}
+.rules-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:6px 12px;font-weight:600;font-size:14px}
+.rules-table td{background:rgb(255,235,205);border:1px solid #000;padding:6px 12px;
+  font-size:14px;line-height:1.45;vertical-align:top}
+.rules-table td:first-child{white-space:nowrap}
+@media(max-width:767px){
+  .rules-table th,.rules-table td{padding:4px 6px;font-size:12.5px}
+  .rules-table td:first-child{white-space:normal}}
