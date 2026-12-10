@@ -135,6 +135,16 @@ python3 tools/build_drinks.py --push --publish
 справа вертикальная таблица из 7 строк, ниже — строка под текст.
 Тест: `python3 tools/test_drinks.py`. Подробно — `docs/standard.md` §1.1.
 
+Смотреть локально (без Joomla):
+
+```bash
+python3 tools/preview_server.py       # http://localhost:8123/ — список превью
+```
+
+Сетку статьи даёт `assets/catalog.css`; bootstrap для превью ставится один раз
+(`npm pack bootstrap@5.3.3`, файл → `out/vendor/bootstrap.min.css`) и без него
+страницы всё равно открываются.
+
 ## Токены `{…}` → ссылки на каталог
 
 Автор пишет `{Боевой нож}`, `{10-мм пистолета}` — плагин подставляет ссылку,

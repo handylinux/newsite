@@ -139,14 +139,19 @@ def load():
 
 
 # ------------------------------------------------------------------ превью ---
+# Bootstrap в превью нужен только для обвязки: сетка статьи (.row/.col-lg-*)
+# описана в assets/catalog.css. Поэтому ссылка на bootstrap — если файл есть,
+# иначе страница всё равно читается (после пересоздания песочницы out/ пустой).
+BOOTSTRAP = ROOT / 'out' / 'vendor' / 'bootstrap.min.css'
+
 HEAD = """<!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(title)s — превью</title>
-<link rel="stylesheet" href="../vendor/bootstrap.min.css">
-<link rel="stylesheet" href="../../assets/catalog.css">
+%(bootstrap)s<link rel="stylesheet" href="../../assets/catalog.css">
 <link rel="stylesheet" href="../../assets/custom.css">
-<style>body{background:#f7f3ec;padding:18px 0} .pv-bar{margin:0 auto 14px;max-width:1140px}
+<style>body{background:#f7f3ec;padding:18px 0;font-family:system-ui,sans-serif;margin:0}
+.pv-bar{margin:0 auto 14px;max-width:1140px;padding:0 15px}
 .pv-bar a{color:#8a3b12}</style>
 </head><body>
 <div class="pv-bar"><a href="../preview-drinks.html">← все напитки</a></div>
@@ -160,7 +165,9 @@ def write_views(items, pages):
     for item, frag in zip(items, pages):
         body = frag
         (VIEW / (item['alias'] + '.html')).write_text(
-            HEAD % {'title': item['name'], 'body': body}, encoding='utf-8')
+            HEAD % {'title': item['name'], 'body': body,
+                    'bootstrap': ('<link rel="stylesheet" href="../vendor/bootstrap.min.css">\n'
+                                  if BOOTSTRAP.exists() else '')}, encoding='utf-8')
 
     lis = ''.join(
         '<li><a href="drinks-view/%s.html" target="pv">%s</a>'
@@ -174,8 +181,7 @@ def write_views(items, pages):
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Напитки — превью раздела</title>
-<link rel="stylesheet" href="vendor/bootstrap.min.css">
-<style>
+%(bootstrap)s<style>
 body{margin:0;font:14px/1.45 system-ui,sans-serif;background:#1b1b1b;color:#eee}
 .wrap{display:flex;height:100vh}
 nav{width:290px;flex:0 0 290px;overflow:auto;background:#242424;padding:14px}
@@ -188,12 +194,15 @@ nav a{color:#f0c46a;text-decoration:none}
 .pv-meta{display:block;color:#8d8d8d;font-size:11px}
 iframe{flex:1;border:0;background:#f7f3ec}
 </style></head><body><div class="wrap">
-<nav><h1>Напитки · %d</h1>
+<nav><h1>Напитки · %(n)d</h1>
 <p>Превью вёрстки 7+4. Фрагменты статей — <code>out/drinks/</code>.</p>
-<ul>%s</ul></nav>
-<iframe name="pv" src="drinks-view/%s.html"></iframe>
+<ul>%(lis)s</ul></nav>
+<iframe name="pv" src="drinks-view/%(first)s.html"></iframe>
 </div></body></html>
-""" % (len(items), lis, items[0]['alias'] if items else ''), encoding='utf-8')
+""" % ({'bootstrap': ('<link rel="stylesheet" href="vendor/bootstrap.min.css">'
+                            if BOOTSTRAP.exists() else ''),
+        'n': len(items), 'lis': lis, 'first': items[0]['alias'] if items else ''}),
+        encoding='utf-8')
 
 
 # ---------------------------------------------------------------------- main ---
