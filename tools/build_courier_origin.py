@@ -127,11 +127,9 @@ def build() -> str:
     kits = '\n'.join(kit_html(*k) for k in KITS)
     return f'''<div class="catalog origins-article"><div class="container">
 <div class="row orig-hero">
-  <!-- арта пока нет. Когда появится файл images/hero/{ALIAS}.webp, вернуть двухколоночный
-       блок: col-md-6 hero-img с картинкой + col-md-6 с лидом (как у остальных происхождений).
-       ВАЖНО: не писать здесь тег img даже в комментарии — шаблон витрины ищет первую
-       картинку в introtext регуляркой и подставит её в карточку. -->
-  <div class="col-12"><p class="descr orig-lead">{LEAD}</p></div>
+  <div class="col-md-6 hero-img"><img src="/images/hero/{ALIAS}.webp" loading="lazy" decoding="async" alt="{TITLE}"></div>
+  <div class="col-md-6"><p class="descr orig-lead">{LEAD}</p></div>
+</div>
 </div>
 
 {sec('О происхождении')}
