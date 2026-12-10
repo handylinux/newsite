@@ -119,7 +119,8 @@ def build() -> str:
     kits = '\n'.join(kit_html(*k) for k in KITS)
     return f'''<div class="catalog origins-article"><div class="container">
 <div class="row orig-hero">
-  <div class="col-12"><p class="descr orig-lead">{LEAD}</p></div>
+  <div class="col-md-6 hero-img"><img src="/images/hero/novobranets-gadyuk.webp" loading="lazy" decoding="async" alt="{TITLE}"></div>
+  <div class="col-md-6"><p class="descr orig-lead">{LEAD}</p></div>
 </div>
 
 {sec('О происхождении')}

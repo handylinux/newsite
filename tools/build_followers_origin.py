@@ -128,7 +128,8 @@ def build() -> str:
     kits = '\n'.join(kit_html(*k) for k in KITS)
     return f'''<div class="catalog origins-article"><div class="container">
 <div class="row orig-hero">
-  <div class="col-12"><p class="descr orig-lead">{LEAD}</p></div>
+  <div class="col-md-6 hero-img"><img src="/images/hero/posledovatel-apokalipsisa.webp" loading="lazy" decoding="async" alt="{TITLE}"></div>
+  <div class="col-md-6"><p class="descr orig-lead">{LEAD}</p></div>
 </div>
 
 {sec('О происхождении')}
@@ -175,7 +176,7 @@ def main() -> None:
                            capture_output=True, text=True, check=True)
         print(r.stdout.strip())
         r = subprocess.run([str(ROOT / 'tools' / 'server.sh'), 'ssh',
-                            'php /home/c54016/fallout2d20.na4u.ru/www/tools/_new_article.php /tmp/new_article.json'],
+                            'php /tmp/_new_article.php /tmp/new_article.json'],
                            capture_output=True, text=True, check=True)
         print(r.stdout.strip())
 

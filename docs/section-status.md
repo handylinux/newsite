@@ -331,6 +331,21 @@
 - Арта по-прежнему нет: `orig-hero` без `<img>`, в витрине карточка с заглушкой `/images/CD.png`.
 - Скрипт: `tools/build_viper_origin.py` (`--push`).
 
+## Портреты происхождений со старого сайта (09.12.2026)
+
+- Найдены в SPPB: `#__sppagebuilder` **id 72 «Происхождения»** — сетка из 20 карточек
+  с портретами (стиль «картонная фигурка», альфа-канал есть), плюс отдельные страницы
+  id 13 «Синт 3-го поколения» и id 19 «СЕКЬЮРИТРОН».
+- Карта «алиас → путь на старом сайте»: `datacache/origin-portraits.json` (20 записей).
+- **Поставлены двум новым статьям**: `images/hero/posledovatel-apokalipsisa.webp` (222×497),
+  `images/origins/thumbs/posledovatel-apokalipsisa.webp`, и то же для `novobranets-gadyuk`
+  (250×515). Оригиналы (до трима, PNG с альфой) — в `art-local/origins/`.
+- Исходники для будущих статей уже скачаны: `art-local/origins/sint-src.png`,
+  `sekyuritron-src.png`, `oskolok-anklava-src.png`.
+- **Портрета «Курьера» на старом сайте нет** — ни в сетке, ни в статьях; нужен другой источник.
+- `tools/build_followers_origin.py` / `build_viper_origin.py` теперь рендерят `orig-hero`
+  с `<img>` (двухколоночный блок, как у «Гуля»); путь в `_new_article.php` исправлен на `/tmp/`.
+
 ## Открытые вопросы
 
 - **Напитки, химия, одежда, журналы** — данных в приложении хватает
