@@ -389,6 +389,9 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
   `overrides/catalog-index.json`: токен узнаётся, но ссылкой не становится (никаких 404).
 - Выкладка и включение: `tools/deploy_plugin.sh` (залить, зарегистрировать, сбросить кэш).
   CSS ссылок-токенов — блок «Токены каталога» в `assets/custom.css`.
+- **Тесты**: `python3 tools/test_catalog_index.py` (резолв, падежи, приёмка),
+  `node tools/test_token_studio.js` (та же логика в JS), `php tools/test_f2d20.php`
+  (сам плагин: заглушки Joomla, 21 случай; без PHP — `node tools/run_php_test.js`).
 - Подробно: `docs/token-index.md`; исходное ТЗ — `docs/tz-token-index.md`.
 
 ## 15. Данные: откуда берутся и где правятся

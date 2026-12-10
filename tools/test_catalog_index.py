@@ -82,7 +82,7 @@ def test_morph():
 
     # бренд-дефис не превращается в «нюков-колов»
     fn = morph.forms('Нюка-Кола')
-    ok('morph/нюка:род.пад.', 'Нюка-колы' in fn, fn[:6])
+    ok('morph/нюка:род.пад.', 'нюка-колы' in [B.norm(x) for x in fn], fn[:6])
     ok('morph/нюка:без мусора', not any('Нюков' in x for x in fn), fn[:6])
 
 

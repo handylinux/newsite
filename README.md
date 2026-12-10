@@ -144,7 +144,8 @@ python3 tools/build_catalog_index.py --verify        # проверка ссыл
   отчёт `docs/catalog-index.md` служит планом наполнения.
 - Морфология (`pymorphy3`) нужна только при сборке, на сервере её нет.
 - Подробно: `docs/token-index.md`; тесты: `tools/test_catalog_index.py`,
-  `node tools/test_token_studio.js`.
+  `node tools/test_token_studio.js`, `php tools/test_f2d20.php`
+  (без PHP — `node tools/run_php_test.js`).
 
 ## CSS и JS для сайта (подключить один раз)
 

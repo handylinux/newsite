@@ -34,10 +34,10 @@
 					type="list"
 					label="Неизвестный токен"
 					description="Что делать с {…}, которого нет ни в каталоге, ни в словаре подсказок."
-					default="text"
+					default="keep"
 					>
-					<option value="text">Текстом без скобок (по умолчанию)</option>
-					<option value="keep">Оставить как {написано}</option>
+					<option value="keep">Оставить как {написано} (по умолчанию)</option>
+					<option value="text">Текстом без скобок</option>
 					<option value="mark">Пометить для автора (span.f2-miss)</option>
 				</field>
 				<field

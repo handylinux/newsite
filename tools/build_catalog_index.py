@@ -145,6 +145,18 @@ CASES = ('nomn', 'gent', 'datv', 'accs', 'ablt', 'loct')
 NUMBERS = ('sing', 'plur')
 
 
+def _cap_like(src, out):
+    """Регистр как в исходном слове: «Нюка-Кола» → «Нюка-Колы», «Т-51» → «Т-51»."""
+    if src[:1].isupper():
+        out = out[:1].upper() + out[1:]
+    if '-' in src and '-' in out:
+        head, _, tail = out.rpartition('-')
+        if src.rpartition('-')[2][:1].isupper():
+            tail = tail[:1].upper() + tail[1:]
+        out = head + '-' + tail
+    return out
+
+
 class Morph(object):
     """Словоформы русских названий. pymorphy3 — по возможности.
 
@@ -186,7 +198,46 @@ class Morph(object):
             return True
         return False
 
-    def _agree(self, word, case, number, gender):
+    ADJ_END = (('ый', 'masc'), ('ий', 'masc'), ('ой', 'masc'),
+               ('ая', 'femn'), ('яя', 'femn'),
+               ('ое', 'neut'), ('ее', 'neut'))
+
+    SOFT_END = {'gent': 'я', 'datv': 'ю', 'ablt': 'ем', 'loct': 'е'}
+
+    def _soft_forms(self, word):
+        """Мужской -ь без словарного разбора: дутень → дутеня, дутеню, дутеней."""
+        low = word.lower()
+        if not low.endswith('ь') or len(low) < 3:
+            return []
+        stem = low[:-1]
+        out = []
+        for tail in ('я', 'ю', 'ем', 'е', 'и', 'ей'):
+            form = _cap_like(word, stem + tail)
+            if form not in out:
+                out.append(form)
+        return out
+
+    def _gender(self, words, head, parses):
+        """Род названия: по прилагательному перед головным словом, иначе по нему.
+
+        Окончание надёжнее разбора: «Боевой» pymorphy разбирает и как женский
+        («боевой» ← «боевая»), из-за чего выходило «Боевая нож». «Печёный
+        дутень» — наоборот: существительное разобрано как женское, а
+        прилагательное выдаёт мужской род.
+        """
+        for i in range(head):
+            ps = parses[i]
+            if not ps or ps[0].tag.POS not in ('ADJF', 'PRTF'):
+                continue
+            low = words[i].lower()
+            for end, g in self.ADJ_END:
+                if low.endswith(end):
+                    return g
+            if ps[0].tag.gender:
+                return ps[0].tag.gender
+        return parses[head][0].tag.gender if parses[head] else None
+
+    def _agree(self, word, case, number, gender, anim=None):
         """Одна словоформа слова в падеже/числе (согласование по роду).
 
         pymorphy даёт несколько разборов; выбираем тот, что стоит в словарной
@@ -200,6 +251,12 @@ class Morph(object):
         low = word.lower()
         lemmas = [p for p in parses if p.normal_form == low]
         pool = (lemmas or parses)[:5]
+        if gender:
+            # род берём от прилагательного («Печёный дутень», а не «Печёная»):
+            # среди разборов существительного ищем тот же род
+            same = [p for p in pool if p.tag.POS == 'NOUN' and p.tag.gender == gender]
+            if same:
+                pool = same
         grams = {case, number}
         scored = []
         for p in pool:
@@ -209,6 +266,9 @@ class Morph(object):
             want = set(grams)
             if number == 'sing' and pos in ('ADJF', 'ADJS', 'PRTF', 'PRTS') and gender:
                 want.add(gender)
+            if case == 'accs' and pos in ('ADJF', 'ADJS', 'PRTF', 'PRTS'):
+                # без одушевлённости pymorphy даёт «Боевого нож»
+                want.add(anim or 'inan')
             try:
                 inf = p.inflect(want)
             except Exception:
@@ -219,9 +279,26 @@ class Morph(object):
         if not scored:
             return word
         out = max(scored, key=lambda x: x[0])[1]
-        if word[:1].isupper():
-            out = out[:1].upper() + out[1:]
-        return out
+        return _cap_like(word, out)
+
+    def _soft_form(self, word, case, number):
+        """Мужской -ь без словарного разбора: дутень → дутеня/дутеню/дутенем.
+
+        Возвращает None, если слово не подходит (не на -ь).
+        """
+        low = word.lower()
+        if not low.endswith('ь') or len(low) < 3:
+            return None
+        stem = low[:-1]
+        table = {
+            ('nomn', 'sing'): 'ь', ('gent', 'sing'): 'я', ('datv', 'sing'): 'ю',
+            ('accs', 'sing'): 'я', ('ablt', 'sing'): 'ем', ('loct', 'sing'): 'е',
+            ('nomn', 'plur'): 'и', ('gent', 'plur'): 'ей', ('datv', 'plur'): 'ям',
+            ('accs', 'plur'): 'и', ('ablt', 'plur'): 'ями', ('loct', 'plur'): 'ях',
+        }
+        if (case, number) not in table:
+            return None
+        return _cap_like(word, stem + table[(case, number)])
 
     def forms(self, name):
         """Все падежные формы названия (включая исходную)."""
@@ -239,22 +316,74 @@ class Morph(object):
                 break
         if head is None:
             head = 0
-        gender = parses[head][0].tag.gender if parses[head] else None
+        if ':' in name:
+            # «Лесной житель: Домашняя стряпня» — подзаголовок после двоеточия
+            # не склоняем, а первую часть склоняем как обычное название
+            head_part, sep, tail = name.partition(':')
+            if not head_part.strip():
+                return [name]
+            out = []
+            for hf in self.forms(head_part.strip()):
+                phrase = hf + sep + tail
+                if phrase not in out:
+                    out.append(phrase)
+            return out or [name]
+        gender = self._gender(words, head, parses)
+        hp = parses[head][0] if parses[head] else None
+        anim = 'anim' if (hp is not None and 'anim' in hp.tag.grammemes) else 'inan'
+        soft = bool(gender == 'masc' and hp is not None and hp.tag.POS == 'NOUN'
+                    and hp.tag.gender not in (None, 'masc')
+                    and words[head].lower().endswith('ь'))
+
         out = []
         for case in CASES:
             for number in NUMBERS:
                 parts = []
+                broken = False
+                frozen = False
                 for i, w in enumerate(words):
+                    ps = parses[i]
+                    if ps and ps[0].tag.POS == 'PREP':
+                        frozen = True          # «с мягким панцирем» — не трогаем
+                    if w.endswith(':'):
+                        frozen = True          # «Лесной житель: Домашняя стряпня»
+                    if frozen:
+                        parts.append(w)        # подзаголовок и хвост неизменны
+                        continue
                     if i == head:
-                        parts.append(self._agree(w, case, number, None))
-                    elif self._fixed_modifier(w):
+                        parts.append(self._agree(w, case, number, None, anim))
+                        continue
+                    nxt = words[i + 1] if i + 1 < len(words) else ''
+                    if self._fixed_modifier(w) or (i > head and nxt and self._fixed_modifier(nxt)):
+                        # «ближнего боя»: прилагательное внутри неизменяемого оборота
                         parts.append(w)
-                    else:
-                        parts.append(self._agree(w, case, number, gender))
+                        continue
+                    form = self._agree(w, case, number, gender, anim)
+                    pos0 = parses[i][0].tag.POS if parses[i] else ''
+                    if (form == w and case != 'nomn' and pos0 in ('ADJF', 'ADJS', 'PRTF', 'PRTS')
+                            and w != self._base_form(w)):
+                        # прилагательное не согласовалось («Боевого нож») — форма негодная
+                        broken = True
+                        break
+                    parts.append(form)
+                if broken:
+                    continue
                 phrase = ' '.join(p for p in parts if p)
                 if phrase and phrase not in out:
                     out.append(phrase)
+                if soft:
+                    alt = self._soft_form(words[head], case, number)
+                    if alt and alt != parts[head]:
+                        dup = list(parts)
+                        dup[head] = alt
+                        alt_phrase = ' '.join(p for p in dup if p)
+                        if alt_phrase and alt_phrase not in out:
+                            out.append(alt_phrase)
         return out
+
+    def _base_form(self, word):
+        ps = self._parses(word)
+        return ps[0].normal_form if ps else word.lower()
 
     def count_forms(self, name):
         """1 / 2–4 / 5+ для исчисляемых: стимпак / стимпака / стимпаков."""
@@ -272,10 +401,14 @@ class Morph(object):
             if ps and ps[0].tag.POS == 'NOUN':
                 head = i
                 break
-        gender = parses[head][0].tag.gender if parses[head] else None
+        gender = self._gender(words, head, parses)
         parts = []
+        frozen = False
         for i, w in enumerate(words):
-            if i != head and self._fixed_modifier(w):
+            ps = parses[i]
+            if ps and ps[0].tag.POS == 'PREP':
+                frozen = True
+            if i != head and (frozen or self._fixed_modifier(w)):
                 parts.append(w)
             else:
                 parts.append(self._agree(w, case, number, None if i == head else gender))
@@ -661,7 +794,9 @@ def add_forms(items, morph, ov):
         if not names:
             exclude[norm(form)].add('*')
     for it in items:
-        forms = []
+        # каноничное имя — всегда первая форма: даже если морфология ошиблась,
+        # токен {Само название} обязан находиться
+        forms = [it.name]
         for f in morph.forms(it.name) + it.forms_extra + it.aliases:
             f = (f or '').strip()
             if f and f not in forms:
