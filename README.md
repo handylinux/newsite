@@ -45,6 +45,7 @@ assets/
                        (slide 400ms, макс 1 открыт), bt-таблицы (<768px)
 docs/
   standard.md          стандарт каталога: раскладка, терминология, токены
+  token-index.md       токены {…} → ссылки: инструмент, правила, деплой
 make_pages/
   html.py              строительные блоки вёрстки (карточки, табы,
                        аккордеоны, плашки, сборка статьи)
@@ -53,7 +54,11 @@ make_pages/
   power_armor.py       силовая броня (система / обшивка / Mk, каркас)
   joomla_api.py        REST-клиент com_content (find/create/update)
   cli.py               build / push
+plugins-src/f2d20/     плагин токенов: f2d20.php, terms.json (подсказки),
+                       catalog-keys.json (словарь ссылок, собирается)
 overrides/             данные сверх companion (наши русские таблицы)
+  catalog-index.json   РУЧНОЕ для индекса токенов: разделы, синонимы,
+                       исключения, приоритеты, игнор-токены
   pa_system_mods_ru.json   21 системный мод (старый сайт = книга)
   x01.json                 X-01: описание, плашки, 6 обшивок, 20 Mk
   leatherArmor.json        кожаная: карточки/варианты/17 модов (v9)
@@ -116,6 +121,30 @@ python3 tools/extract_weapons_dump.py /путь/c54016_fallout_2d20_ru.sql
 Терминология: push оружия идёт ПОСЛЕ активации правил ReReplacer (sql/70):
 в текстах страниц токены `{/CD}` (боевой кубик) и `{Термин}` (тултип).
 Новые термины, которых нет в sql/70, — `out/weapons/weapons-missing-terms.json`.
+
+## Токены `{…}` → ссылки на каталог
+
+Автор пишет `{Боевой нож}`, `{10-мм пистолета}` — плагин подставляет ссылку,
+падеж сохраняется. `{/CD}` — кубик, `{Тихое}`/«Тихое» — подсказка качества.
+Статьи не меняются: правится словарь, а не текст.
+
+```bash
+python3 tools/build_catalog_index.py                 # индекс + словарь плагина + отчёты
+python3 tools/build_catalog_index.py --search "трость"
+python3 tools/build_catalog_index.py --check         # что не распозналось
+python3 tools/build_token_studio.py                  # out/token-studio.html (офлайн)
+python3 tools/build_catalog_index.py --from-site     # адреса из базы сайта
+python3 tools/build_catalog_index.py --verify        # проверка ссылок по HTTP
+./tools/deploy_plugin.sh                             # плагин + словарь на сайт
+```
+
+- Словарь: `plugins-src/f2d20/catalog-keys.json` (в git), правится через
+  `overrides/catalog-index.json` (разделы, синонимы, `prefer`, `exclude_forms`).
+- Раздел без страниц (`published: false`) — токен узнаётся, но ссылкой не становится:
+  отчёт `docs/catalog-index.md` служит планом наполнения.
+- Морфология (`pymorphy3`) нужна только при сборке, на сервере её нет.
+- Подробно: `docs/token-index.md`; тесты: `tools/test_catalog_index.py`,
+  `node tools/test_token_studio.js`.
 
 ## CSS и JS для сайта (подключить один раз)
 
@@ -186,6 +215,11 @@ API-клиент их не трогает.
 | Одежда | 3 записи (в companion мало — одежда из книги) | equipment/clothes |
 | **Оружие** | **140 страниц собрано 1:1 со старого сайта** (744 мод-таблицы; Гладкоствол = эталон v3) | дамп (overrides/weapons-dump.json) + companion для сверки |
 | Качества/эффекты оружия | 42 RU-имени («Вплотную», «Порочный», «Ненадежное»…) | system/qualities + damageEffects |
+
+Инструмент токенов готов: 642 предмета, 6370 словоформ, 253 со ссылкой
+(оружие 140, броня 7, силовая 6, еда 64, бестиарий 21, происхождения 14);
+389 «ждут страницы» — это и есть план по напиткам, препаратам, одежде, журналам.
+Цифры обновляются: `python3 tools/build_catalog_index.py --stats`.
 
 Известное расхождение источников: в helper-репо (Fallout-2d20-helper)
 вес улучшений Mk и обшивок вдвое меньше книжного — источник истины

@@ -13,6 +13,11 @@ if [ "${1:-}" = "--off" ]; then
   exit 0
 fi
 
+if [ ! -s "$HERE/plugins-src/f2d20/catalog-keys.json" ]; then
+  echo "нет plugins-src/f2d20/catalog-keys.json — соберите индекс:"
+  echo "  python3 tools/build_catalog_index.py"
+  exit 1
+fi
 (cd "$HERE/plugins-src" && tar czf /tmp/f2d20-plugin.tar.gz f2d20)
 "$S" put /tmp/f2d20-plugin.tar.gz /tmp/f2d20-plugin.tar.gz >/dev/null
 "$S" ssh "cd $SITE_ROOT && mkdir -p plugins/content && tar xzf /tmp/f2d20-plugin.tar.gz -C plugins/content && php -l plugins/content/f2d20/f2d20.php && find $SITE_ROOT/cache -name '*.php' -delete; echo файлы на месте"

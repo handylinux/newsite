@@ -2,11 +2,72 @@
 <extension type="plugin" group="content" method="upgrade">
 	<name>Content - F2D20 токены</name>
 	<author>fallout2d20</author>
-	<creationDate>2026-12-09</creationDate>
-	<version>1.0.0</version>
-	<description>Иконка боевого кубика вместо {/CD} и всплывающие подсказки качеств/эффектов вместо {Тихое} / «Тихое». Словарь — terms.json (tools/build_terms.py).</description>
+	<creationDate>2026-12-10</creationDate>
+	<version>1.1.0</version>
+	<description>
+		Токены статей Fallout 2D20: {/CD} — иконка боевого кубика; {Боевой нож} — ссылка на страницу каталога
+		(падеж любой: {боевого ножа}); {Тихое} и «Тихое» — всплывающая подсказка качества/эффекта.
+		Словари рядом с плагином: catalog-keys.json (индекс каталога, tools/build_catalog_index.py)
+		и terms.json (подсказки, tools/build_terms.py). Статьи не меняются: отключаешь плагин — возвращаются токены.
+	</description>
 	<files>
 		<filename plugin="f2d20">f2d20.php</filename>
 		<filename>terms.json</filename>
+		<filename>catalog-keys.json</filename>
 	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="links"
+					type="radio"
+					label="Включать ссылки"
+					description="Выкл — токены остаются текстом без ссылок (подсказки продолжают работать)."
+					default="1"
+					class="btn-group btn-group-yesno"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="unknown"
+					type="list"
+					label="Неизвестный токен"
+					description="Что делать с {…}, которого нет ни в каталоге, ни в словаре подсказок."
+					default="text"
+					>
+					<option value="text">Текстом без скобок (по умолчанию)</option>
+					<option value="keep">Оставить как {написано}</option>
+					<option value="mark">Пометить для автора (span.f2-miss)</option>
+				</field>
+				<field
+					name="target"
+					type="text"
+					label="Открывать ссылки"
+					description="Пусто — в том же окне; _blank — в новой вкладке."
+					default=""
+					filter="cmd"
+				/>
+				<field
+					name="class"
+					type="text"
+					label="CSS-класс ссылки"
+					description="Класс для ссылок-токенов, по умолчанию f2-tok (стили в custom.css)."
+					default="f2-tok"
+					filter="cmd"
+				/>
+				<field
+					name="debug"
+					type="radio"
+					label="Отладка"
+					description="Добавляет ссылкам data-f2 с id предмета — видно, куда ведёт токен."
+					default="0"
+					class="btn-group btn-group-yesno"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
 </extension>
