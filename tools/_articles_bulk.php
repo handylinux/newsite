@@ -49,6 +49,10 @@ foreach ($items as $it) {
     $title = $m->real_escape_string($it['title']);
     $alias = $m->real_escape_string($it['alias']);
     $body  = $m->real_escape_string($it['body']);
+    // attribs: по умолчанию прячем наш h2#own-title, чтобы не было двух заголовков
+    // (RULES §19). Можно передать свой набор в item['attribs'].
+    $attribs = $m->real_escape_string(json_encode(
+        $it['attribs'] ?? ['show_own_title' => 1], JSON_UNESCAPED_UNICODE));
     if ($title === '' || $alias === '') {
         $errors[] = 'пропуск: пустой title/alias';
         continue;
@@ -62,7 +66,7 @@ foreach ($items as $it) {
             echo "обновил бы id={$id} /{$alias}\n";
         } else {
             $m->query("UPDATE {$p}content SET title='{$title}', introtext='{$body}', `fulltext`='',
-                       state={$state}, modified=UTC_TIMESTAMP() WHERE id={$id}");
+                       attribs='{$attribs}', state={$state}, modified=UTC_TIMESTAMP() WHERE id={$id}");
         }
         $updated++;
         continue;
@@ -81,7 +85,7 @@ foreach ($items as $it) {
          metakey, metadesc, access, hits, metadata, featured, language, note)
         SELECT 0, '{$title}', '{$alias}', '{$body}', '', {$state}, {$catid}, UTC_TIMESTAMP(), created_by,
          '', UTC_TIMESTAMP(), modified_by, NULL, NULL, UTC_TIMESTAMP(), NULL,
-         '{}', '{}', '{}', 1,
+         '{}', '{}', '{$attribs}', 1,
          (SELECT IFNULL(MAX(c2.ordering), 0) + 1 FROM {$p}content c2 WHERE c2.catid = {$catid}),
          '', '', 1, 0, '', 0, '*', ''
         FROM {$p}content WHERE id={$tpl}";
