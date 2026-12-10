@@ -23,6 +23,7 @@ import argparse
 import html
 import json
 import re
+import os
 import sys
 from pathlib import Path
 
@@ -32,8 +33,22 @@ SEF = ROOT / 'datacache' / 'sef-map.json'
 OLDMENU = ROOT / 'datacache' / 'old-menu.json'
 OLDCATS = ROOT / 'datacache' / 'old-cats.json'
 OUT = ROOT / 'out' / 'news'
-SITE = 'https://fallout2d20.na4u.ru'
-TOKEN = 'c2hhMjU2OjE6MjdmNzJjZTc0MzE5M2JkNTJhZjk4ODIxYzlkNzU3NTdkZWNjMGZkZDhhYTViNzIwYTFhM2VkMDFlODEwOTM1Mg=='
+
+def _cred(key: str, default: str = '') -> str:
+    """Значение из окружения, иначе из ~/.secrets/joomla.env (файл вне репозитория)."""
+    if os.environ.get(key):
+        return os.environ[key]
+    f = Path.home() / '.secrets' / 'joomla.env'
+    if f.is_file():
+        for line in f.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if line.startswith(key + '='):
+                return line.split('=', 1)[1].strip().strip('"\'')
+    return default
+
+
+SITE = _cred('JOOMLA_SITE', 'https://www.fallout-2d20.ru')
+TOKEN = _cred('JOOMLA_TOKEN')     # токен в коде не храним: только env или ~/.secrets/joomla.env
 CATID = 23
 
 

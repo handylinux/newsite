@@ -16,6 +16,7 @@ push_home_page.py — положить главную страницу мате�
   python3 tools/push_home_page.py --dry      # только показать, что будет сделано
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,8 +25,22 @@ sys.path.insert(0, str(ROOT / 'make_pages'))
 
 from joomla_api import JoomlaAPI                    # noqa: E402
 
-SITE = 'https://fallout2d20.na4u.ru'
-TOKEN = 'c2hhMjU2OjE6MjdmNzJjZTc0MzE5M2JkNTJhZjk4ODIxYzlkNzU3NTdkZWNjMGZkZDhhYTViNzIwYTFhM2VkMDFlODEwOTM1Mg=='
+
+def _cred(key: str, default: str = '') -> str:
+    """Значение из окружения, иначе из ~/.secrets/joomla.env (файл вне репозитория)."""
+    if os.environ.get(key):
+        return os.environ[key]
+    f = Path.home() / '.secrets' / 'joomla.env'
+    if f.is_file():
+        for line in f.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if line.startswith(key + '='):
+                return line.split('=', 1)[1].strip().strip('"\'')
+    return default
+
+
+SITE = _cred('JOOMLA_SITE', 'https://www.fallout-2d20.ru')
+TOKEN = _cred('JOOMLA_TOKEN')     # токен в коде не храним: только env или ~/.secrets/joomla.env
 CATID = 2          # Uncategorised: без кнопки «Назад в категорию»
 ALIAS = 'glavnaya'
 TITLE = 'Главная'

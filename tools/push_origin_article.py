@@ -19,6 +19,7 @@ push_origin_article.py — публикация собранной статьи 
 """
 import json
 import re
+import os
 import sys
 from pathlib import Path
 
@@ -29,8 +30,22 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from joomla_api import JoomlaAPI                    # noqa: E402
 import build_origin_article as B                    # noqa: E402
 
-SITE = 'https://fallout2d20.na4u.ru'
-TOKEN = 'c2hhMjU2OjE6MjdmNzJjZTc0MzE5M2JkNTJhZjk4ODIxYzlkNzU3NTdkZWNjMGZkZDhhYTViNzIwYTFhM2VkMDFlODEwOTM1Mg=='
+
+def _cred(key: str, default: str = '') -> str:
+    """Значение из окружения, иначе из ~/.secrets/joomla.env (файл вне репозитория)."""
+    if os.environ.get(key):
+        return os.environ[key]
+    f = Path.home() / '.secrets' / 'joomla.env'
+    if f.is_file():
+        for line in f.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if line.startswith(key + '='):
+                return line.split('=', 1)[1].strip().strip('"\'')
+    return default
+
+
+SITE = _cred('JOOMLA_SITE', 'https://www.fallout-2d20.ru')
+TOKEN = _cred('JOOMLA_TOKEN')     # токен в коде не храним: только env или ~/.secrets/joomla.env
 CATID = 27
 # id статей на сайте (по ним и правим; текст статьи — наш фрагмент)
 IDS = {'bos': 334, 'dikar': 341, 'nkr': 206, 'minitmen': 344, 'atom': 342, 'vault': 337, 'gul': 335, 'sm': 336, 'ten': 343, 'handy': 338, 'vyzhivshij': 333, 'robomozg': 345, 'oskolok': 346, 'protektron': 209, 'treefamilies': 520, 'shturmotron': 339, 'izgoj': 340}

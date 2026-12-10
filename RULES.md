@@ -168,6 +168,34 @@ bash tools/server.sh ssh  "команда"                    # выполнит
 bash tools/server.sh sql  "SELECT ..."                 # один запрос, без точки с запятой в конце
 ```
 
+### Web Services API (публикация материалов без SQL)
+
+```
+сайт:    https://www.fallout-2d20.ru/api/index.php/v1      (именно www: na4u → редирект)
+заголовки: X-Joomla-Token: <токен>   Accept: application/vnd.api+json
+```
+
+- Без `Accept: application/vnd.api+json` Joomla отвечает **406 «Could not match accept header»** —
+  это не проблема токена.
+- Токен — API-токен пользователя (Профиль → «API-токены» в админке). Лежит **вне репозитория**:
+  `~/.secrets/joomla.env` (права 600, в `.gitignore`). Подключение:
+
+  ```bash
+  set -a; . ~/.secrets/joomla.env; set +a      # JOOMLA_SITE, JOOMLA_TOKEN
+  python -m make_pages push --set x01 --dry
+  ```
+
+- Проверено на живом сайте (10.12.2026): чтение — `GET /content/articles?page[limit]=2` → 200;
+  запись — `PATCH /content/articles/<id>` → 200. Эндпоинта `/users/me` нет (404) — проверять
+  доступ лучше на `content/articles`.
+- `catid` лежит не в `attributes`, а в `relationships.category` — при чтении статьи смотреть туда.
+- **Секретов в репозитории быть не должно.** Токен живёт только в `~/.secrets/joomla.env`
+  (права 600) или в переменных окружения. Все скрипты публикации (`build_bestiary.py`,
+  `build_food_articles.py`, `build_power_armor_old.py`, `import_news.py`, `import_section.py`,
+  `push_home_page.py`, `push_origin_article.py`) берут его через `_cred('JOOMLA_TOKEN')`:
+  сначала env, потом файл. Если токен попал в код или в документацию — считать его
+  скомпрометированным и перевыпустить (админка → Профиль → API-токены).
+
 Правила работы с сервером:
 
 - PHP-скрипты запускаются из `/tmp`: `php /tmp/скрипт.php <аргументы> [site_root]`.
