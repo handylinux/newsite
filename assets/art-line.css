@@ -1,0 +1,73 @@
+/* ================= ЛИНИИ В ТЕКСТЕ (art-line.css) ================= */
+/* Черта под заголовком — вещь ситуативная: в одном материале она разделяет
+   подразделы, в другом лезет на картинку или дублирует рамку таблицы.
+   Поэтому по умолчанию линий НЕТ нигде. Включаются они тремя способами:
+
+   1. Отдельный элемент — там, где линия нужна:
+        <hr class="art-line">                 (рекомендуется)
+        <div class="art-line"></div>          (равнозначно)
+      Модификаторы: art-line--short (34em), art-line--tight, art-line--bold.
+
+   2. Класс на самом заголовке:
+        <h3 class="art-line-below">Ранг навыка</h3>
+
+   3. Класс-обёртка или суффикс страницы «content-lines»:
+        <div class="content-lines"> … </div>
+      либо Page Class Suffix = content-lines в пункте меню — тогда линии
+      получают все h3 внутри материала этой страницы.
+      Отменить одну линию внутри такого блока: <h3 class="art-line-off">.
+
+   Ничего из этого не срабатывает само: без класса/элемента черты не будет. */
+
+/* 1. Отдельная линия ------------------------------------------------------- */
+.com-content-article__body hr.art-line,
+.com-content-article__body div.art-line,
+hr.art-line,
+div.art-line{
+  display:block;height:0;margin:1.6rem 0;padding:0;
+  border:0;border-top:1px solid #b9b1a5;background:none;
+  opacity:1;                            /* BS5 гасит hr через opacity */
+  float:none;clear:both;                /* не «ныряет» под обтекающие картинки */
+}
+hr.art-line.art-line--short,
+div.art-line.art-line--short{max-width:34em}
+hr.art-line.art-line--tight,
+div.art-line.art-line--tight{margin:.9rem 0}
+hr.art-line.art-line--bold,
+div.art-line.art-line--bold{border-top-width:2px;border-top-color:#000}
+
+/* 1b. Голый <hr> из редактора (кнопка «горизонтальная линия») ---------------
+   Он появляется только там, где его вставили руками, поэтому его можно
+   оформить в палитру сайта: иначе Bootstrap рисует серую полупрозрачную полосу. */
+.com-content-article__body hr{height:0;margin:1.6rem 0;border:0;
+  border-top:1px solid #b9b1a5;opacity:1}
+
+/* 2. Линия под конкретным заголовком -------------------------------------- */
+h1.art-line-below,
+h2.art-line-below,
+h3.art-line-below,
+h4.art-line-below{
+  padding-bottom:.35rem;border-bottom:1px solid #b9b1a5;
+}
+
+/* 3. Линии у подзаголовков внутри области (обёртка или суффикс страницы) ----
+   Только h3/h4: заголовки разделов (h1/h2) линию не получают — под ними и так
+   идёт пауза, а крупный заголовок с чертой выглядит как подчёркнутый абзац. */
+.content-lines h3:not(.art-line-off),
+.content-lines h4:not(.art-line-off){
+  padding-bottom:.35rem;border-bottom:1px solid #b9b1a5;
+}
+/* Заголовок с картинкой внутри (или сразу после картинки) — без черты:
+   линия не должна липнуть к изображению. */
+.content-lines h3:has(img),
+.content-lines h4:has(img),
+.content-lines figure + h3,
+.content-lines figure + h4{border-bottom:0;padding-bottom:0}
+
+/* Внутри рамок/карточек своих линий не добавляем — там уже есть границы. */
+.rules-table h1,.rules-table h2,.rules-table h3,.rules-table h4,
+.card h1,.card h2,.card h3,.card h4{border-bottom:0;padding-bottom:0}
+
+@media(max-width:767px){
+  hr.art-line,div.art-line{margin:1.2rem 0}
+}

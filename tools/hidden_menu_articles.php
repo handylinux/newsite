@@ -78,11 +78,15 @@ function hidden_menu_item(mysqli $db, string $P, string $menutype, int $componen
     echo "создан пункт {$db->insert_id}: /{$alias}\n";
 }
 
+// Page Class Suffix «content-lines» включает черты под h3 в тексте этой страницы
+// (см. assets/art-line.css). Убрать суффикс в админке — черты исчезнут.
+$pageSuffix = ['pageclass_sfx' => 'content-lines'];
+
 foreach ($wanted as $alias => $articleId) {
     $res = $db->query("SELECT title FROM {$P}content WHERE id = {$articleId}");
     if (!$res || !$res->num_rows) { echo "статья {$articleId} не найдена, пропуск\n"; continue; }
     hidden_menu_item($db, $P, $menutype, $componentId, $alias,
-        'index.php?option=com_content&view=article&id=' . $articleId, $res->fetch_row()[0]);
+        'index.php?option=com_content&view=article&id=' . $articleId, $res->fetch_row()[0], $pageSuffix);
 }
 
 /* ---------- категории, которым нужен свой адрес --------------------------- */
@@ -108,7 +112,7 @@ foreach ($wantedCats as $alias => $catId) {
             'show_no_articles'  => 0,
             'filter_field'      => 'hide',
             'show_pagination_limit' => 0,
-        ]);
+        ] + $pageSuffix);
 }
 
 echo "готово. Дальше: php menu_rebuild.php <site_root> и чистка cache/\n";

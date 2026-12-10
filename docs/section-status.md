@@ -748,3 +748,18 @@ Itemid главной, и на странице вылезает шапка-ба
 лежали в «Игровых фракциях» и кнопка «Назад в категорию» вела на фракции). У пункта 166
 скрыты автор/просмотры/фильтр, выведен H1. Проверено: все 9 адресов и основные разделы — 200,
 шапка-баннер только на `/` (itemid 147).
+
+## Черты под заголовками: больше не автоматически (10.12.2026)
+
+Жёсткое `.com-content-article__body h3{border-bottom:1px solid #b9b1a5}` из `assets/rules.css`
+убрано — оно рисовало линию у любого `h3` в любой статье. Линии теперь только по явному
+классу/элементу: `<hr class="art-line">`, `h3.art-line-below`, обёртка или Page Class Suffix
+`content-lines`. Подробности и таблица «как отменить» — `docs/art-line.md`.
+
+- Блок в `custom.css`: `/* ================= ЛИНИИ В ТЕКСТЕ (art-line.css) ================= */`,
+  исходник `assets/art-line.css`, выкладка `tools/sync_art_line_css.sh` (идемпотентно, `.bak` + чистка кэша).
+- Суффикс `content-lines` проставлен пунктам 158–165 (`tools/hidden_menu_articles.php`), поэтому
+  статьи раздела «Правила игры» выглядят как раньше, а обычные статьи — без черт.
+- Проверка по факту: `/navyki`, `/testy-navykov`, `/ochki-dejstvij` — у `h3` `border-bottom:1px`,
+  у `h1`/`h2` — 0; `/bestiarij/rejdery/rejder` (itemid 122), `/proiskhozhdeniya/gul` (itemid 125) —
+  `border-bottom:0` у всех `h3`. Превью: `previews/lines-navyki.png`, `previews/lines-rejder.png`.

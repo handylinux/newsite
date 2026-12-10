@@ -16,8 +16,7 @@
 .com-content-article__body h2{font-size:30px;line-height:1.2;font-weight:700;
   margin:2.6rem 0 .9rem}
 .com-content-article__body h3{font-size:22px;line-height:1.25;font-weight:700;
-  margin:1.9rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid #b9b1a5;
-  max-width:34em}
+  margin:1.9rem 0 .6rem}   /* черты по умолчанию нет — см. art-line.css */
 .com-content-article__body p{margin:0 0 .9rem;line-height:1.65}
 .com-content-article__body ul{margin:.4rem 0 1.1rem;padding-left:1.35rem}
 .com-content-article__body li{margin:.25rem 0;line-height:1.6}
