@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+	<name>Content - F2D20 токены</name>
+	<author>fallout2d20</author>
+	<creationDate>2026-12-09</creationDate>
+	<version>1.0.0</version>
+	<description>Иконка боевого кубика вместо {/CD} и всплывающие подсказки качеств/эффектов вместо {Тихое} / «Тихое». Словарь — terms.json (tools/build_terms.py).</description>
+	<files>
+		<filename plugin="f2d20">f2d20.php</filename>
+		<filename>terms.json</filename>
+	</files>
+</extension>

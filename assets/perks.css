@@ -1,0 +1,238 @@
+/* ============================================================
+   ПЕРКИ — вывод статей категории perki через альтернативный layout
+   html/com_content/category/perks.php (пункт меню «Категория → Perks»).
+   Разметка layout:  .perks-blog (Page Class пункта меню добавляется сюда:
+   cols-3 … cols-6 меняют число колонок) > .perks-grid > .perk-card-item
+     > .perk-card-title + .perk-card-content
+   Внутри карточки — текст статьи с его собственной разметкой
+   .perk-card > .perk-card-body (иконка 30% / текст 70%).
+   Стили .perk-card из текста статей НЕ стилизуем (иначе рамка в рамке).
+   Добавляется в templates/shaper_helixultimate/css/custom.css.
+   ============================================================ */
+
+/* === Сетка карточек: по умолчанию 2 колонки === */
+.perks-blog .perks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Колонки управляются Page Class пункта меню: «cols-3», «cols-4» … */
+.perks-blog.cols-1 .perks-grid { grid-template-columns: 1fr; }
+.perks-blog.cols-3 .perks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.perks-blog.cols-4 .perks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.perks-blog.cols-5 .perks-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.perks-blog.cols-6 .perks-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+/* Планшет: 3+ колонки сжимаются до 2 */
+@media (max-width: 991px) {
+    .perks-blog.cols-3 .perks-grid,
+    .perks-blog.cols-4 .perks-grid,
+    .perks-blog.cols-5 .perks-grid,
+    .perks-blog.cols-6 .perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Мобильный: одна колонка */
+@media (max-width: 600px) {
+    .perks-blog .perks-grid { grid-template-columns: 1fr; }
+}
+
+/* === Карточка-статья: рамка с паттерном (как на старом сайте) === */
+.perks-blog .perk-card-item {
+    box-sizing: border-box;
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)), url('/images/food-truck-pattern.jpg');
+    background-repeat: repeat;
+    background-position: center;
+    box-shadow: 7px 5px 0px 0px #C3C3C3;
+    padding: 12px;
+}
+
+/* Заголовок карточки — чёрным (как было: .article-header h2 a) */
+.perks-blog .perk-card-title,
+.perks-blog .perk-card-title a {
+    color: #000 !important;
+    margin: 0 0 8px 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+/* === Раскладка карточки внутри статьи: иконка 30% / текст 70% === */
+.perk-card-body {
+    display: flex;
+    flex-direction: row;
+    background: transparent;
+}
+.perk-card-image-col {
+    width: 30%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: transparent;
+}
+.perk-card-image-col img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.perk-card-text-col {
+    width: 70%;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    background: transparent;
+}
+.perk-card-text-col p {
+    margin: 0 0 5px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+.perk-card-desc {
+    margin-top: 8px;
+    line-height: 1.5;
+    font-size: 0.92rem;
+}
+
+/* === Адаптивность карточек === */
+@media (max-width: 480px) {
+    .perk-card-body { flex-direction: column; }
+    .perk-card-image-col { width: 100%; padding: 15px 15px 5px 15px; }
+    .perk-card-image-col img { max-width: 120px; margin: 0 auto; }
+    .perk-card-text-col { width: 100%; padding: 5px 15px 15px 15px; }
+}
+
+/* === Панель фильтров (заготовка со старого сайта, пока не используется) === */
+#filter-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(110, 110, 110, 0.2);
+}
+#filter-attributes span {
+    font-weight: 600;
+}
+#filter-attributes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select: none;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px 10px;
+    transition: background 0.2s;
+}
+#filter-attributes label:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+#filter-attributes input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+#filter-attributes button {
+    padding: 5px 16px;
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+#filter-attributes button:hover {
+    background: #c82333;
+}
+
+/* === Тултипы в описаниях перков (стили со старой страницы) === */
+.dotted-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 1px dotted #999;
+    color: inherit;
+}
+.tooltip-text {
+    visibility: hidden;
+    width: 310px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 8px;
+    position: absolute;
+    z-index: 100;
+    bottom: 100%;
+    left: 90%;
+    transform: translateX(-90%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 13px;
+    line-height: 1.1;
+}
+.dotted-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+@media (min-width: 769px) {
+    .tooltip-text {
+        visibility: hidden;
+        width: 500px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 4px;
+        padding: 8px;
+        position: absolute;
+        z-index: 100;
+        bottom: 100%;
+        left: 85%;
+        transform: translateX(-85%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+}
+
+/* === Адаптивные таблицы: свёртка в пары «поле | значение» на мобильных === */
+table.xposed {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+table.xposed th, table.xposed td {
+    border: 1px solid #000;
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+table.xposed th {
+    width: 40%;
+    background-color: #000;
+    color: #fff;
+}
+table.xposed td {
+    width: 60%;
+    background-color: #f0dea8;
+}
+
+/* === Якоря: карточка по прямой ссылке /perki#<alias> не уезжает под шапку === */
+.perks-blog .perk-card-item {
+    scroll-margin-top: 100px;
+}
+
+/* === Пагинация: обязательный зазор после сетки + поверх любых наложений
+   (в одноколоночном режиме зазора не было вовсе) === */
+.perks-blog .perks-grid {
+    margin-bottom: 28px;
+}
+.perks-blog .com-content-category-blog__navigation {
+    clear: both;
+    position: relative;
+    z-index: 2;
+}
+

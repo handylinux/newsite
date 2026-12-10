@@ -1,0 +1,138 @@
+/* ============================================================================
+   catalog.css — стили каталога (броня / силовая броня / оружие).
+   Источник: утверждённые превью («Кожаная броня v9», «Гладкоствол v3»).
+   Встраивается в шаблон сайта (custom CSS/переназначения), в статьи
+   НЕ попадает — статьи содержат только разметку с этими классами.
+   Правило аккордеона: slide 400ms «шторкой» (анимируется высота), caret 0.4s,
+   открыт максимум 1 спойлер (JS). Табы: active/hover #F2C74B, текст чёрный,
+   radius 6px, без underline; смена панели — fade opacity 150ms без transform.
+   Мод-таблицы: шапка чёрная, ВСЕ строки #F8F1DA (без зебры); на мобильном
+   транспонируются (bt): метки — белое на чёрном, значения — на кремовом.
+   Вариантные таблицы на мобильном НЕ транспонируются.
+
+   Кнопка «Назад в категорию» стоит НАД контентом (вне .catalog, её стилизует
+   шаблон классами btn btn-sm btn-secondary); здесь только отступ.
+   ============================================================================ */
+
+.back-to-category{margin:0 0 1rem}
+
+/* на каталогных страницах кнопка «Назад в категорию», Joomla-заголовок
+   и info-строка должны стоять в той же колее 1140px, что и контент
+   (.catalog .container), а не на всю ширину колонки шаблона.
+   Класс .catalog-page ставит catalog.js (есть .catalog -> класс). */
+.catalog-page .back-to-category,
+.catalog-page .page-header,
+.catalog-page .article-info{width:100%;max-width:1140px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px}
+
+/* --- bootstrap-сетка (самодостаточное подмножество; скоуп .catalog,
+   чтобы не конфликтовать с сеткой шаблона сайта) --- */
+.catalog *,.catalog *::before,.catalog *::after{box-sizing:border-box}
+.catalog .container{width:100%;padding:0 15px;margin:0 auto}
+@media(min-width:1200px){.catalog .container{max-width:1140px}}
+.catalog .row{display:flex;flex-wrap:wrap;margin:-15px}
+.catalog .row>*{width:100%;padding:15px}
+@media(min-width:768px){.catalog .col-md-6{flex:0 0 50%;max-width:50%}}
+@media(min-width:992px){
+.catalog .col-lg-5{flex:0 0 41.6667%;max-width:41.6667%}
+.catalog .col-lg-6{flex:0 0 50%;max-width:50%}
+.catalog .col-lg-7{flex:0 0 58.3333%;max-width:58.3333%}}
+
+/* --- база (в границах каталога; body обслуживает шаблон сайта) --- */
+.catalog img{max-width:100%;height:auto}
+.descr{font-size:15.5px;line-height:1.6;margin:0}
+.descr.ph{color:#777;font-style:italic}
+
+/* --- заголовки: отдельные блоки по центру, черта чуть длиннее названия --- */
+.page-title{font-size:30px;font-weight:800;margin:6px 0 4px;text-align:center}
+.sec-block{width:fit-content;max-width:100%;margin:34px auto 18px;text-align:center}
+h2.sec,h3.sec{font-weight:800;margin:0}
+h2.sec{font-size:26px}
+h3.sec{font-size:22px}
+.sec-line{height:2px;background:#000;width:calc(100% + 44px);margin:10px -22px 0}
+/* на мобильном заголовки переносятся на 2 строки — черта короче */
+@media(max-width:767px){.sec-line{width:calc(100% + 16px);margin:10px -8px 0}}
+
+/* --- картинка --- */
+.hero-img img{display:block;margin:0 auto;max-width:100%;height:auto}
+@media(min-width:992px){.hero-img img{max-width:440px;max-height:620px;width:auto}}
+
+/* --- карточка части: левый столбец чёрный/белый, правый кремовый --- */
+.part-cell{text-align:center}
+.part-name{font-size:15px;font-weight:700;margin:0 0 8px;text-align:center}
+.acard-table{border-collapse:collapse;margin:0 auto}
+.acard-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.acard-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
+  padding:5px 14px;font-size:14px;white-space:nowrap;min-width:4.6em}
+
+/* --- вариантные таблицы (на мобильном не транспонируются) --- */
+.var-name{font-size:15px;font-weight:700;margin:0 0 10px;text-align:center}
+.avar-table{border-collapse:collapse;margin:0 auto}
+.avar-table th{background:#000;border:1px solid #fff;color:#fff;text-align:center;
+  padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.avar-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
+  padding:5px 14px;font-size:14px;min-width:4.6em}
+@media(max-width:767px){
+.avar-table th,.avar-table td{padding:4px 5px;font-size:12.5px}
+.avar-table td{min-width:3.4em}}
+
+/* --- таблица характеристик оружия --- */
+.hstat-table{border-collapse:collapse;width:100%}
+.hstat-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap;width:38%;vertical-align:middle}
+.hstat-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
+  padding:6px 12px;font-size:14px;line-height:1.45;vertical-align:middle}
+@media(max-width:767px){.hstat-table th,.hstat-table td{padding:4px 6px;font-size:12.5px}}
+.weapon-head{text-align:center}
+.weapon-head .hero-img{margin-top:12px}
+
+/* --- плашка-пояснение (кремовый фон, золотая тень-смещение) --- */
+.note-block{background:#F8F1DA;box-shadow:7px 7px 0 0 #E1B91E;padding:25px;margin:8px 10% 0}
+@media(max-width:767px){.note-block{margin:8px 0 0;padding:20px 14px}}
+.note-title{font-size:26px;font-weight:800;color:#E1B91E;margin:0 0 10px;text-align:center}
+.note-text{margin:0;font-size:15.5px;line-height:1.6}
+
+/* --- табы: чёрные, актив/ховер #F2C74B, без подчёркивания, скругление 6px --- */
+.atabs{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.atabs li{margin:0 8px 8px 0}
+.atabs a{display:block;background:#000;color:#fff;border:1px solid #000;border-radius:6px;
+  padding:10px 24px;font-weight:700;font-size:14px;letter-spacing:.6px;cursor:pointer;
+  user-select:none;text-decoration:none}
+.atabs a:hover,.atabs li.active a{background:#F2C74B;color:#000;border-color:#F2C74B}
+.atab-pane{display:none;padding:14px 0 4px;opacity:0;transition:opacity .15s linear}
+.atab-pane.active{display:block}
+.atab-pane.in{opacity:1}
+
+/* --- аккордеон: максимум 1 открытый; скругление 4px; ховера нет --- */
+.asp{border:1px solid #ddd;border-radius:4px;margin:0 0 10px;overflow:hidden;background:#fff}
+.asp-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:#fff;border:0;padding:10px 16px;font-weight:700;font-size:15px;text-align:left;cursor:pointer}
+.asp-caret{transition:transform .4s ease;color:#000}
+.asp.open .asp-caret{transform:rotate(90deg)}
+/* раскрытие = slide: анимируется высота обёртки (400ms, «swing»), контент
+   статичен и подрезается снизу; паддинг и рамка — во внутреннем блоке */
+.asp-b{height:0;overflow:hidden;background:#fff;
+  transition:height .4s cubic-bezier(.455,.03,.515,.955)}
+.asp-bi{padding:12px;border-top:1px solid #ddd;background:#fff}
+
+/* --- таблицы модов: чёрная шапка с белыми разделителями, ВСЕ строки кремовые --- */
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.amod{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;
+  background:#F8F1DA;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.amod th{background:#000;border-right:1px solid #fff;color:#fff;padding:11px 12px;
+  font-size:13px;font-weight:700;letter-spacing:.4px;text-align:center;vertical-align:middle}
+.amod th:last-child{border-right:0}
+.amod td{background:#F8F1DA;border:0;padding:10px 12px;text-align:center;vertical-align:middle}
+.amod tbody tr+tr td{border-top:1px solid #fff}
+
+/* --- транспонирование мод-таблиц на мобильном (аналог .bt живого сайта):
+   названия полей — белое на чёрном, значения — на rgba(255,235,205,.55) --- */
+table.bt{border:0!important;background:transparent!important;overflow:visible!important}
+table.bt thead{display:none!important}
+table.bt tbody tr{display:block;border:1px solid #000;border-radius:4px;margin-bottom:8px;overflow:hidden}
+table.bt tbody td{display:flex;border:0!important;border-top:1px solid #000!important;
+  background:rgba(255,235,205,.55)!important;padding:7px 12px;text-align:left}
+table.bt tbody tr+tr td{border-top:0!important}
+table.bt tbody td:first-child{border-top:0!important}
+table.bt tbody td::before{content:attr(data-th);flex-shrink:0;width:9.5em;
+  margin:-7px 12px -7px -12px;padding:7px 10px;background:#000;color:#fff;font-weight:700}

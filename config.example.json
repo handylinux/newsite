@@ -1,0 +1,9 @@
+{
+  "repo_dir": "../Fallout-2d20-companion",
+  "images_base": "images/armor",
+  "categories": {
+    "armor": 39,
+    "power": 41
+  },
+  "site": "https://fallout2d20.na4u.ru"
+}

@@ -1,0 +1,1219 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:900i');
+
+/* ============================================================
+   custom.css — стили сайта (Joomla 5 + Helix Ultimate)
+
+   КУДА ВСТАВИТЬ:
+   Шаблоны → Helix Ultimate → Template Options → Custom Code
+   → Custom CSS (в конец, если там уже что-то есть).
+   Либо файлом: templates/shaper_helixultimate/css/custom.css —
+   Helix подключает такой файл автоматически.
+
+   РАЗДЕЛ A — кнопка «Подробнее» со шевроном.
+     Классы .wrapper / .cta — глобальные, имена совпадают с
+     raw_html-сниппетом SP Page Builder, поэтому кнопка работает:
+       • в переопределении списка категорий (default_items.php);
+       • в любом аддоне SPPB «RAW HTML» на любой странице —
+       достаточно вставить HTML-сниппет (см. cta-snippet.html).
+   РАЗДЕЛ B — плитки категорий (переопределения com_content/categories
+     и com_content/category — «Список всех категорий» и «Блог категории»).
+   РАЗДЕЛ C — обвязка плиток на страницах «Блог категории».
+   ============================================================ */
+
+
+/* ============================================================
+   РАЗДЕЛ A. Кнопка «Подробнее» со шевроном (глобальная)
+   ============================================================ */
+.wrapper { display: flex; justify-content: center; }
+
+.cta {
+    /* Настройки кнопки */
+    --cta-bg: #000000;           /* фон кнопки */
+    --cta-color: #ffffff;        /* цвет текста и стрелок */
+    --cta-shadow: #808080;       /* жёсткая тень */
+    --cta-shadow-hover: #FBC638; /* тень при наведении */
+    --cta-accent: #FBC638;       /* цвет мигания стрелок */
+
+    display: flex;
+    align-items: center;
+    gap: 14px; /* отступ между «Подробнее» и стрелками */
+    padding: 10px 45px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    color: var(--cta-color);
+    background: var(--cta-bg);
+    transition: 1s;
+    box-shadow: 6px 6px 0 var(--cta-shadow);
+    transform: skewX(-15deg);
+}
+.cta:focus { outline: none; }
+
+/* Если хотите, чтобы текст кнопки был прямым (не скошенным вместе с кнопкой),
+   раскомментируйте — так текст выглядит на вашей тестовой копии сейчас:*/
+.cta span { transform: skewX(15deg); }
+.cta:hover,
+.cta:focus {
+    transition: .5s;
+    box-shadow: 10px 10px 0 var(--cta-shadow-hover);
+    color: var(--cta-color);
+    text-decoration: none;
+}
+
+/* Стрелки: по умолчанию три шеврона сложены в один «>»,
+   при наведении выезжают вправо и раскрываются в «>>>».
+   Сдвиг в px — пользовательские единицы SVG (viewBox = 66):
+   -40px и -20px складывают стрелки в позицию левого шеврона.
+   overflow: visible — кончик стрелки не обрезается об край SVG
+   (у svg overflow: hidden по умолчанию).
+   Размер кнопки при наведении НЕ меняется. */
+.cta svg { overflow: visible; }
+.cta path.one { transition: .4s; transform: translateX(-40px); }
+.cta path.two { transition: .5s; transform: translateX(-20px); }
+.cta:hover path.one,
+.cta:focus path.one   { transform: translateX(0); animation: color_anim 1s infinite .6s; }
+.cta:hover path.two,
+.cta:focus path.two   { transform: translateX(0); animation: color_anim 1s infinite .4s; }
+.cta:hover path.three,
+.cta:focus path.three { animation: color_anim 1s infinite .2s; }
+
+/* Мигание стрелок при наведении.
+   Имя color_anim — как в оригинальном сниппете: этот keyframes
+   заодно «оживляет» старые CTA-блоки SPPB на уже существующих
+   страницах, у которых keyframes не был определён. */
+@keyframes color_anim {
+    0%   { fill: var(--cta-color); }
+    50%  { fill: var(--cta-accent); }
+    100% { fill: var(--cta-color); }
+}
+
+@media (max-width: 575.98px) {
+    .cta { padding: 10px 28px; font-size: 18px; }
+}
+
+
+/* ============================================================
+   РАЗДЕЛ B. Плитки категорий
+   (переопределение html/com_content/categories/)
+   ============================================================ */
+.ccard {
+    --ccard-img-max: 240px; /* макс. высота картинки */
+    --ccard-radius: .5rem;
+}
+.ccard__page-heading { margin: 0 0 1.25rem; }
+.ccard__base-desc { margin: 0 0 1.5rem; }
+
+/* Сетка: 1 колонка на телефоне, 2 с ≥576px, 3 с ≥992px.
+   CSS Grid — не зависит от версии Bootstrap (Helix 1 = BS4, Helix 2 = BS5).
+   Нужно 6 в ряду, как на странице-образце: replace(3, 1fr) → replace(6, 1fr). */
+.ccard__grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem 1.25rem; }
+@media (min-width: 576px) { .ccard .ccard__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .ccard .ccard__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.ccard .ccard__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* как карточки каталога (.v-card): видимая рамка без скруглений, равные отступы */
+    border: 1px solid #6e6e6e;
+    border-radius: 0;
+    padding: 1.25rem .9rem 1.1rem;
+}
+/* больше воздуха между карточками: по горизонтали как было (1.25rem), по вертикали — больше */
+.ccard .ccard__grid { gap: 2.75rem 1.25rem; }
+/* бокс картинки забирает свободное место — кнопки во всех карточках на одной линии */
+.ccard .ccard__media {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 220px;
+    margin: .25rem 0 1rem;
+}
+.ccard .ccard__col > .wrapper { margin-top: auto; }
+/* ссылка внутри бокса картинки тянется на всю ширину: иначе «пустая» заглушка
+   схлопывается в узкую полоску (процент ширины считался от shrink-to-fit) */
+.ccard .ccard__media > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+}
+.ccard .ccard__img--empty { width: min(100%, 240px); }
+
+/* Заголовок категории — вверху, по центру, ссылка */
+.ccard__title {
+    margin: 0 0 .75rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: inherit;
+}
+.ccard__title a { color: inherit; text-decoration: none; }
+.ccard__title a:hover,
+.ccard__title a:focus { color: inherit; text-decoration: underline; }
+.ccard__count { flex-shrink: 0; }
+
+/* Картинка — в центре (натуральный размер, без обрезки) */
+.ccard__media { margin: 0 0 1rem; }
+.ccard__media a { display: block; text-decoration: none; }
+.ccard__img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--ccard-img-max);
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+}
+/* Заглушка, если у категории нет изображения */
+.ccard__img--empty {
+    display: grid;
+    place-items: center;
+    width: min(100%, 240px);
+    height: 140px;
+    margin: 0 auto;
+    border: 1px dashed currentColor;
+    border-radius: var(--ccard-radius);
+    opacity: .55;
+}
+.ccard__img--empty svg { width: 2rem; height: 2rem; }
+
+/* Описание категории (если включено в пункте меню) */
+.ccard__desc { margin: 0 0 1rem; font-size: .9rem; }
+.ccard__desc > :last-child { margin-bottom: 0; }
+
+/* Подкатегории — те же плитки в пунктирной рамке, кнопка поменьше */
+.ccard__children {
+    flex: 1 0 auto;
+    margin-top: 1.25rem;
+    padding: 1.25rem .75rem .75rem;
+    border: 1px dashed currentColor;
+    border-radius: var(--ccard-radius);
+    opacity: .92;
+}
+.ccard__children > .ccard__grid { gap: 1.25rem .75rem; }
+.ccard__children .ccard__title { font-size: 1.125rem; }
+.ccard__children .ccard__desc { display: none; }
+.ccard__children .cta { padding: 8px 28px; font-size: 17px; box-shadow: 4px 4px 0 var(--cta-shadow); }
+.ccard__children .cta:hover { box-shadow: 7px 7px 0 var(--cta-shadow-hover); }
+
+.ccard__empty { margin: 0; }
+
+
+/* ============================================================
+   РАЗДЕЛ D. Витрина карточек («Блог категории» + класс страницы vitrina)
+   Включение: пункт меню «Блог категории» → «Показ страницы» →
+   «Класс страницы»: vitrina   (опционально + folder-<имя> — папка картинок).
+   Диспетчер: html/com_content/category/blog.php; макет: blog_showcase.php.
+   Карточка: PNG по алиасу статьи → заголовок → кнопка «Подробнее» (.wrapper/.cta).
+   Фон карточек задаёт шаблон — здесь только геометрия сетки.
+   ============================================================ */
+.vitrina {
+    --v-img-max: 220px;     /* макс. высота картинки карточки */
+    --v-radius: .5rem;
+}
+
+/* Сетка: 1 колонка на телефоне, 2 с ≥576px, 3 с ≥992px */
+.vitrina .v-grid { display: grid; grid-template-columns: 1fr; gap: 2.75rem 1.25rem; }  /* по горизонтали — как было, по вертикали воздух больше */
+@media (min-width: 576px) { .vitrina .v-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .vitrina .v-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.vitrina .v-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* рамка как на старом сайте (там — .sppb-column: 1px solid #6e6e6e) */
+    border: 1px solid #6e6e6e;
+    padding: 1.25rem .9rem 1.1rem;
+}
+/* Карточки в ряду тянутся на одну высоту: бокс картинки забирает свободное место,
+   кнопка «Подробнее» прижимается к низу — кнопки во всех карточках на одной линии. */
+.vitrina .v-card__media { flex: 1 1 auto; min-height: var(--v-img-box, 230px); }
+.vitrina .v-card > .wrapper { margin-top: auto; }
+
+.v-card__title {
+    margin: 0 0 .75rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: inherit;
+}
+.v-card__title a { color: inherit; text-decoration: none; }
+.v-card__title a:hover,
+.v-card__title a:focus { color: inherit; text-decoration: underline; }
+
+/* Картинка карточки: images/<папка>/<алиас>.png */
+.v-card__media { margin: 0 0 1rem; }
+.v-card__media a { display: block; text-decoration: none; }
+.v-card__img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--v-img-max);
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+}
+/* Заглушка, если PNG с алиасом статьи не найден */
+.v-card__img--empty {
+    display: grid;
+    place-items: center;
+    width: min(100%, 220px);
+    height: 150px;
+    margin: 0 auto;
+    border: 1px dashed currentColor;
+    border-radius: var(--v-radius);
+    opacity: .55;
+}
+.v-card__img--empty svg { width: 2rem; height: 2rem; }
+
+.v-pagination { margin-top: 1.75rem; }
+/* ============================================================================
+   catalog.css — стили каталога (броня / силовая броня / оружие).
+   Источник: утверждённые превью («Кожаная броня v9», «Гладкоствол v3»).
+   Встраивается в шаблон сайта (custom CSS/переназначения), в статьи
+   НЕ попадает — статьи содержат только разметку с этими классами.
+   Правило аккордеона: slide 400ms «шторкой» (анимируется высота), caret 0.4s,
+   открыт максимум 1 спойлер (JS). Табы: active/hover #F2C74B, текст чёрный,
+   radius 6px, без underline; смена панели — fade opacity 150ms без transform.
+   Мод-таблицы: шапка чёрная, ВСЕ строки #F8F1DA (без зебры); на мобильном
+   транспонируются (bt): метки — белое на чёрном, значения — на кремовом.
+   Вариантные таблицы на мобильном НЕ транспонируются.
+   ============================================================================ */
+
+/* --- bootstrap-сетка (самодостаточное подмножество; скоуп .catalog,
+   чтобы не конфликтовать с сеткой шаблона сайта) --- */
+.catalog *,.catalog *::before,.catalog *::after{box-sizing:border-box}
+.catalog .container{width:100%;padding:0 15px;margin:0 auto}
+@media(min-width:1200px){.catalog .container{max-width:1140px}}
+.catalog .row{display:flex;flex-wrap:wrap;margin:-15px}
+.catalog .row>*{width:100%;padding:15px}
+@media(min-width:768px){.catalog .col-md-6{flex:0 0 50%;max-width:50%}}
+@media(min-width:992px){
+.catalog .col-lg-5{flex:0 0 41.6667%;max-width:41.6667%}
+.catalog .col-lg-6{flex:0 0 50%;max-width:50%}
+.catalog .col-lg-7{flex:0 0 58.3333%;max-width:58.3333%}}
+
+/* --- база (в границах каталога; body обслуживает шаблон сайта) --- */
+.catalog img{max-width:100%;height:auto}
+.descr{font-size:15.5px;line-height:1.6;margin:0}
+.descr-note{font-size:13.5px;line-height:1.5;color:#9a9a9a;margin:.55rem 0 0}
+.cd-icon{height:calc(1em + 6px) !important;width:auto !important;vertical-align:-.22em;display:inline-block}
+/* подсказка в таблицах характеристик: не шире колонки и по центру термина */
+.hstat-table .tooltip-text{width:min(360px,80vw);left:50%;transform:translateX(-50%)}
+.sec-empty{text-align:center;font-size:15.5px;line-height:1.6;color:#6f6f6f;margin:.4rem 0 0}
+.descr.ph{color:#777;font-style:italic}
+
+/* --- заголовки: отдельные блоки по центру, черта чуть длиннее названия --- */
+.page-title{font-size:30px;font-weight:800;margin:6px 0 4px;text-align:center}
+.sec-block{width:fit-content;max-width:100%;margin:34px auto 18px;text-align:center}
+h2.sec,h3.sec{font-weight:800;margin:0}
+h2.sec{font-size:26px}
+h3.sec{font-size:22px}
+.sec-line{height:2px;background:#000;width:calc(100% + 44px);margin:10px -22px 0}
+/* на мобильном заголовки переносятся на 2 строки — черта короче */
+@media(max-width:767px){.sec-line{width:calc(100% + 16px);margin:10px -8px 0}}
+
+/* --- картинка --- */
+.hero-img img{display:block;margin:0 auto;max-width:100%;height:auto}
+@media(min-width:992px){.hero-img img{max-width:440px;max-height:620px;width:auto}}
+
+/* --- карточка части: левый столбец чёрный/белый, правый кремовый --- */
+.part-cell{text-align:center}
+.part-name{font-size:15px;font-weight:700;margin:0 0 8px;text-align:center}
+.acard-table{border-collapse:collapse;margin:0 auto}
+.acard-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.acard-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
+  padding:5px 14px;font-size:14px;white-space:nowrap;min-width:4.6em}
+
+/* --- вариантные таблицы (на мобильном не транспонируются) --- */
+.var-name{font-size:15px;font-weight:700;margin:0 0 10px;text-align:center}
+.avar-table{border-collapse:collapse;margin:0 auto 1.5rem;max-width:100%}
+.avar-table th{background:#000;border:1px solid #fff;color:#fff;text-align:center;
+  padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.avar-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
+  padding:5px 14px;font-size:14px;min-width:4.6em}
+@media(max-width:767px){
+/* на телефоне 7 колонок в 360 px не влезают при nowrap — разрешаем перенос */
+.avar-table{table-layout:fixed;width:100%}
+.avar-table th,.avar-table td{padding:4px 3px;font-size:11.5px;white-space:normal;min-width:0}
+.avar-table th{font-size:10.5px}}
+/* «Варианты» стоят двумя колонками (col-lg-6): при nowrap таблица шире колонки
+   и наезжает на соседнюю. Разрешаем сжиматься — заголовки переносятся по словам. */
+@media(min-width:992px){
+.avar-table{table-layout:fixed;width:100%}
+.avar-table th,.avar-table td{padding:5px 3px;font-size:12.5px;white-space:normal;min-width:0}
+.avar-table th{font-size:11.5px}
+.acard-table{table-layout:fixed;width:100%}
+.acard-table th,.acard-table td{padding:5px 4px;font-size:12.5px;white-space:normal;min-width:0}}
+
+/* --- таблица характеристик оружия --- */
+.hstat-table{border-collapse:collapse;width:100%}
+.hstat-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap;width:38%;vertical-align:middle}
+.hstat-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
+  padding:6px 12px;font-size:14px;line-height:1.45;vertical-align:middle}
+@media(max-width:767px){.hstat-table th,.hstat-table td{padding:4px 6px;font-size:12.5px}}
+.weapon-head{text-align:center}
+.weapon-head .hero-img{margin-top:12px}
+
+/* --- плашка-пояснение (кремовый фон, золотая тень-смещение) --- */
+.note-block{background:#F8F1DA;box-shadow:7px 7px 0 0 #E1B91E;padding:25px;margin:8px 10% 0}
+@media(max-width:767px){.note-block{margin:8px 0 0;padding:20px 14px}}
+.note-title{font-size:26px;font-weight:800;color:#E1B91E;margin:0 0 10px;text-align:center}
+.note-text{margin:0;font-size:15.5px;line-height:1.6}
+
+/* --- табы: чёрные, актив/ховер #F2C74B, без подчёркивания, скругление 6px --- */
+.atabs{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.atabs li{margin:0 8px 8px 0}
+.atabs a{display:block;background:#000;color:#fff;border:1px solid #000;border-radius:6px;
+  padding:10px 24px;font-weight:700;font-size:14px;letter-spacing:.6px;cursor:pointer;
+  user-select:none;text-decoration:none}
+.atabs a:hover,.atabs li.active a{background:#F2C74B;color:#000;border-color:#F2C74B}
+.atab-pane{display:none;padding:14px 0 4px;opacity:0;transition:opacity .15s linear}
+.atab-pane.active{display:block}
+.atab-pane.in{opacity:1}
+
+/* --- аккордеон: максимум 1 открытый; скругление 4px; ховера нет --- */
+.asp{border:1px solid #ddd;border-radius:4px;margin:0 0 10px;overflow:hidden;background:#fff}
+.asp-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:#fff;border:0;padding:10px 16px;font-weight:700;font-size:15px;text-align:left;cursor:pointer}
+.asp-caret{transition:transform .4s ease;color:#000}
+.asp.open .asp-caret{transform:rotate(90deg)}
+/* раскрытие = slide: анимируется высота обёртки (400ms, «swing»), контент
+   статичен и подрезается снизу; паддинг и рамка — во внутреннем блоке */
+.asp-b{height:0;overflow:hidden;background:#fff;
+  transition:height .4s cubic-bezier(.455,.03,.515,.955)}
+.asp-bi{padding:12px;border-top:1px solid #ddd;background:#fff}
+
+/* --- таблицы модов: чёрная шапка с белыми разделителями, ВСЕ строки кремовые --- */
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.amod{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;
+  background:#F8F1DA;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.amod th{background:#000;border-right:1px solid #fff;color:#fff;padding:11px 12px;
+  font-size:13px;font-weight:700;letter-spacing:.4px;text-align:center;vertical-align:middle}
+.amod th:last-child{border-right:0}
+.amod td{background:#F8F1DA;border:0;padding:10px 12px;text-align:center;vertical-align:middle}
+.amod tbody tr+tr td{border-top:1px solid #fff}
+
+/* --- транспонирование мод-таблиц на мобильном (аналог .bt живого сайта):
+   названия полей — белое на чёрном, значения — на rgba(255,235,205,.55) --- */
+table.bt{border:0!important;background:transparent!important;overflow:visible!important}
+table.bt thead{display:none!important}
+table.bt tbody tr{display:block;border:1px solid #000;border-radius:4px;margin-bottom:8px;overflow:hidden}
+table.bt tbody td{display:flex;border:0!important;border-top:1px solid #000!important;
+  background:rgba(255,235,205,.55)!important;padding:7px 12px;text-align:left}
+table.bt tbody tr+tr td{border-top:0!important}
+table.bt tbody td:first-child{border-top:0!important}
+table.bt tbody td::before{content:attr(data-th);flex-shrink:0;width:9.5em;
+  margin:-7px 12px -7px -12px;padding:7px 10px;background:#000;color:#fff;font-weight:700}
+/* ============================================================
+   ПЕРКИ — вывод статей категории perki через альтернативный layout
+   html/com_content/category/perks.php (пункт меню «Категория → Perks»).
+   Разметка layout:  .perks-blog (Page Class пункта меню добавляется сюда:
+   cols-3 … cols-6 меняют число колонок) > .perks-grid > .perk-card-item
+     > .perk-card-title + .perk-card-content
+   Внутри карточки — текст статьи с его собственной разметкой
+   .perk-card > .perk-card-body (иконка 30% / текст 70%).
+   Стили .perk-card из текста статей НЕ стилизуем (иначе рамка в рамке).
+   Добавляется в templates/shaper_helixultimate/css/custom.css.
+   ============================================================ */
+
+/* === Сетка карточек: по умолчанию 2 колонки === */
+.perks-blog .perks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+/* Колонки управляются Page Class пункта меню: «cols-3», «cols-4» … */
+.perks-blog.cols-1 .perks-grid { grid-template-columns: 1fr; }
+.perks-blog.cols-3 .perks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.perks-blog.cols-4 .perks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.perks-blog.cols-5 .perks-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.perks-blog.cols-6 .perks-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+/* Планшет: 3+ колонки сжимаются до 2 */
+@media (max-width: 991px) {
+    .perks-blog.cols-3 .perks-grid,
+    .perks-blog.cols-4 .perks-grid,
+    .perks-blog.cols-5 .perks-grid,
+    .perks-blog.cols-6 .perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Мобильный: одна колонка */
+@media (max-width: 600px) {
+    .perks-blog .perks-grid { grid-template-columns: 1fr; }
+}
+
+/* === Карточка-статья: рамка с паттерном (как на старом сайте) === */
+.perks-blog .perk-card-item {
+    box-sizing: border-box;
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)), url('/images/food-truck-pattern.jpg');
+    background-repeat: repeat;
+    background-position: center;
+    box-shadow: 7px 5px 0px 0px #C3C3C3;
+    padding: 12px;
+}
+
+/* Заголовок карточки — чёрным (как было: .article-header h2 a) */
+.perks-blog .perk-card-title,
+.perks-blog .perk-card-title a {
+    color: #000 !important;
+    margin: 0 0 8px 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+/* === Раскладка карточки внутри статьи: иконка 30% / текст 70% === */
+.perk-card-body {
+    display: flex;
+    flex-direction: row;
+    background: transparent;
+}
+.perk-card-image-col {
+    width: 30%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: transparent;
+}
+.perk-card-image-col img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.perk-card-text-col {
+    width: 70%;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    background: transparent;
+}
+.perk-card-text-col p {
+    margin: 0 0 5px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+.perk-card-desc {
+    margin-top: 8px;
+    line-height: 1.5;
+    font-size: 0.92rem;
+}
+
+/* === Адаптивность карточек === */
+@media (max-width: 480px) {
+    .perk-card-body { flex-direction: column; }
+    .perk-card-image-col { width: 100%; padding: 15px 15px 5px 15px; }
+    .perk-card-image-col img { max-width: 120px; margin: 0 auto; }
+    .perk-card-text-col { width: 100%; padding: 5px 15px 15px 15px; }
+}
+
+/* === Панель фильтров (заготовка со старого сайта, пока не используется) === */
+#filter-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(110, 110, 110, 0.2);
+}
+#filter-attributes span {
+    font-weight: 600;
+}
+#filter-attributes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select: none;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px 10px;
+    transition: background 0.2s;
+}
+#filter-attributes label:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+#filter-attributes input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+#filter-attributes button {
+    padding: 5px 16px;
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+#filter-attributes button:hover {
+    background: #c82333;
+}
+
+/* === Тултипы в описаниях перков (стили со старой страницы) === */
+.dotted-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 1px dotted #999;
+    color: inherit;
+}
+.tooltip-text {
+    visibility: hidden;
+    width: 310px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 8px;
+    position: absolute;
+    z-index: 100;
+    bottom: 100%;
+    left: 90%;
+    transform: translateX(-90%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 13px;
+    line-height: 1.1;
+}
+.dotted-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+@media (min-width: 769px) {
+    .tooltip-text {
+        visibility: hidden;
+        width: 500px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 4px;
+        padding: 8px;
+        position: absolute;
+        z-index: 100;
+        bottom: 100%;
+        left: 85%;
+        transform: translateX(-85%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+}
+
+/* === Адаптивные таблицы: свёртка в пары «поле | значение» на мобильных === */
+table.xposed {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+table.xposed th, table.xposed td {
+    border: 1px solid #000;
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+table.xposed th {
+    width: 40%;
+    background-color: #000;
+    color: #fff;
+}
+table.xposed td {
+    width: 60%;
+    background-color: #f0dea8;
+}
+
+/* === Якоря: карточка по прямой ссылке /perki#<alias> не уезжает под шапку === */
+.perks-blog .perk-card-item {
+    scroll-margin-top: 100px;
+}
+.perks-blog .perks-grid {
+    margin-bottom: 28px;
+}
+.perks-blog .com-content-category-blog__navigation {
+    clear: both;
+    position: relative;
+    z-index: 2;
+}
+/* ============================================================
+   FALLOUT MENU — нативный mod_menu, стиль привязан ТОЛЬКО к
+   суффиксу модуля « fallout-menu». Никаких классов у ссылок:
+   фоновая картинка плашки выбирается ПО ПОЗИЦИИ пункта —
+   1…6 как в оригинале SPPB-модуля (дамп page 101), 7+ циклится:
+     1 Главная        голубая  menu-item-bg-lblue2.png
+     2 Происхождения  оранжевая menu-item-bg-orange2.png
+     3 Снаряжение     зелёная  menu-item-bg-green2.png
+     4 Перки          розовая  menu-item-bg-pink.png
+     5 Бестиарий      голубая  menu-item-bg-lblue.png
+     6 Форум          зелёная  menu-item-bg-green.png
+   Фон самой области меню НЕ задаётся — оформляется шаблоном.
+   Установка: модуль «Меню» → позиция topmenu, суффикс класса
+   « fallout-menu» (с ведущим пробелом); блок — в конец custom.css.
+   ============================================================ */
+
+.fallout-menu ul.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fallout-menu ul.menu > li {
+    flex: 1 1 0;              /* равные доли, как col-xl-2 было */
+    min-width: 110px;
+    max-width: 220px;
+}
+
+/* Плашка: типографика оригинала */
+.fallout-menu ul.menu > li > a,
+.fallout-menu ul.menu > li > span.nav-header {
+    display: block;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 14px 8px;
+    background-size: contain;             /* PNG с прозрачностью — без подложки */
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.4;
+    text-shadow: 1px 3px 5px #484848;
+    text-decoration: none;
+    transition: font-size 0.12s ease;
+}
+
+.fallout-menu ul.menu > li > a:hover,
+.fallout-menu ul.menu > li > a:focus {
+    color: #fff;
+    font-size: 17px;                      /* текст чуть увеличивается */
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+}
+
+/* Текущий пункт — андерлайн.
+   Только .current (точное совпадение страницы): .active в Joomla — это
+   «след», и при заходе по URL без пункта меню он помечает главную. */
+.fallout-menu ul.menu > li.current > a,
+.fallout-menu ul.menu a.current {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+}
+
+/* Плашка-«текст без ссылки» (заглушка) */
+.fallout-menu ul.menu > li > span.nav-header {
+    cursor: default;
+}
+
+/* === Фоны ПО ПОЗИЦИИ: 1–6 как в оригинале, 7+ цикл === */
+.fallout-menu ul.menu > li:nth-child(6n+1) > a,
+.fallout-menu ul.menu > li:nth-child(6n+1) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-lblue2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+2) > a,
+.fallout-menu ul.menu > li:nth-child(6n+2) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-orange2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+3) > a,
+.fallout-menu ul.menu > li:nth-child(6n+3) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-green2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+4) > a,
+.fallout-menu ul.menu > li:nth-child(6n+4) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-pink.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+5) > a,
+.fallout-menu ul.menu > li:nth-child(6n+5) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-lblue.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+6) > a,
+.fallout-menu ul.menu > li:nth-child(6n+6) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-green.png');
+}
+
+/* Подпункты (если заведёте): колонка под плашкой, без фоновых картинок */
+.fallout-menu ul.menu > li > ul {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: none;
+}
+.fallout-menu ul.menu > li:hover > ul,
+.fallout-menu ul.menu > li.open > ul {
+    display: block;
+}
+.fallout-menu ul.menu > li > ul > li > a {
+    display: block;
+    padding: 7px 10px;
+    background: rgba(59, 59, 59, 0.95);
+    color: #fff;
+    font-size: 14px;
+    text-transform: none;
+    text-shadow: 1px 2px 4px #484848;
+    text-decoration: none;
+}
+.fallout-menu ul.menu > li > ul > li > a:hover {
+    text-decoration: underline;
+}
+
+/* ================= ПРОИСХОЖДЕНИЯ (origins-article.css) ================= */
+/* ============================================================================
+   origins-article.css — страница происхождения (статья категории cat27).
+   Надстройка НАД catalog.css: переиспользует .sec-block / .note-block / .asp /
+   .amod / bootstrap-сетку, добавляет только обвязку страницы.
+
+   КУДА: в конец css/custom.css шаблона (после блока ПЕРКИ и каталожных правил).
+   Подключать catalog.css не нужно — он уже в custom.css.
+   Вызов макета: article.php-диспетчер по маркеру категории (origins-page).
+   ============================================================================ */
+
+.origins-article { font-size: 16px; line-height: 1.4; color: #000; }
+.origins-article .container { padding: 44px 15px 70px; }
+
+/* --- заголовок статьи: слева, как на оружейной странице --- */
+.origins-article .page-title {
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 0 0 22px;
+    text-align: left;
+}
+
+/* --- шапка: портрет + лид --- */
+.origins-article .orig-hero { align-items: center; }
+.origins-article .orig-hero .hero-img img { max-width: 100%; max-height: 430px; width: auto; }
+.origins-article .orig-lead { font-size: 17px; line-height: 1.65; }
+
+/* --- текстовые блоки --- */
+.origins-article .descr { font-size: 16.5px; line-height: 1.62; }
+.origins-article .descr + .descr { margin-top: 14px; }
+.origins-article .orig-list { margin: 0; padding-left: 22px; }
+.origins-article .orig-list li { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+.origins-article .orig-list li::marker { color: #c8a41a; }
+
+/* --- ЧЕРТЫ: кремовая плашка с оранжевой тенью — воздух внутри плашки (padding),
+   margin оставляем каталожный (8px 10% 0), чтобы тень-смещение не отрывалась --- */
+.origins-article .note-block {
+    margin: 30px 10% 0;
+    padding-top: 40px;      /* 25px из catalog.css + 15px воздуха внутри плашки */
+    padding-bottom: 40px;
+}
+/* воздух МЕЖДУ двумя плашками черт — 30 снизу + 30 сверху = 60px
+   (margin’ы соседей схлопнулись бы, поэтому задаём одним значением) */
+.origins-article .note-block + .note-block { margin-top: 60px; }
+.origins-article .note-block .asp .asp-bi p.descr { margin: 0; }
+
+/* --- КОМПЛЕКТЫ СНАРЯЖЕНИЯ: плотнее, как отступы между спойлерами черт --- */
+.origins-article .sec-block:has(+ .load-row) { margin: 60px auto 40px; }
+/* ряд комплектов: каталожный .row даёт по 15px padding каждой колонке (на мобильном
+   это 30px дыры между карточками) — вертикаль убираем, между карточками 10px */
+.origins-article .load-row { margin-top: 0; margin-bottom: 0; }
+.origins-article .load-row > * { padding-top: 0; padding-bottom: 0; }
+.origins-article .load-row .asp { margin: 0 0 10px; }
+.origins-article .load-list { margin: 12px 0 4px; padding-left: 22px; }
+.origins-article .load-list li { margin: 0 0 9px; font-size: 15.5px; line-height: 1.55; }
+.origins-article .load-list li::marker { color: #c8a41a; }
+
+/* --- мобильный --- */
+@media (max-width: 767px) {
+    .origins-article .container { padding: 24px 15px 46px; }
+    .origins-article .page-title { font-size: 34px; letter-spacing: -.02em; }
+    .origins-article .orig-hero .hero-img img { max-height: 320px; }
+    .origins-article .note-block { padding-top: 32px; padding-bottom: 32px; }
+    .origins-article .sec-block:has(+ .load-row) { margin: 48px auto 32px; }
+    .origins-article .note-block + .note-block { margin-top: 48px; }
+}
+
+/* --- Таблицы в статьях происхождений (места поражения, оснащение манипуляторов) ---
+   Длинные текстовые колонки раньше распирали страницу вправо: таблица шире контейнера. */
+.origins-article .table-wrap { margin: 18px 0 22px; max-width: 100%; overflow-x: auto; }
+.origins-article .orig-table { width: 100%; table-layout: fixed; margin: 0; }
+.origins-article .orig-table th,
+.origins-article .orig-table td {
+    white-space: normal;          /* .acard-table тянет nowrap — иначе текст вылезает за ячейку */
+    text-align: left;
+    vertical-align: top;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.origins-article .orig-table th:first-child { width: 30%; }
+.origins-article .orig-table thead th { white-space: nowrap; }
+
+@media (max-width: 767px) {
+    /* двухколоночные таблицы на телефоне не транспонируются — просто даём первой
+       колонке больше места, чтобы слова не рвались по слогам */
+    .origins-article .orig-table { table-layout: auto; }
+    .origins-article .orig-table th:first-child,
+    .origins-article .orig-table td:first-child { width: 42%; }
+}
+
+/* Цвета таблиц статей — как в эталонной палитре (скриншот пользователя, PWA):
+   строки через одну #FFEBCD (бланшированный миндаль) и #FFCC99, сетка золотая #D4AF37,
+   шапка чёрная с белым. Текст по левому краю: первая колонка — диапазоны, вторая — описание. */
+.origins-article .orig-table tbody td,
+.origins-article .orig-table tbody th {
+    background-color: #FFEBCD;
+    border-color: #D4AF37;
+    text-align: left;
+}
+.origins-article .orig-table tbody tr:nth-child(even) td,
+.origins-article .orig-table tbody tr:nth-child(even) th {
+    background-color: #FFCC99;
+}
+.origins-article .orig-table thead th {
+    border-color: #000;
+}
+
+
+/* === origins.css — витрина происхождений === */
+/* ============================================================
+   ПРОИСХОЖДЕНИЯ — витрина карточек (блог категории с маркером
+   origins-page в «Метки метаданных»; макет blog_origins.php).
+   Данные статьи: интро-изображение → левая половина карточки
+   (жёлтая панель bg-fon-3.png: natural size, по центру, без
+   растяжения); вводный текст → правая половина (паттерн
+   food-truck-pattern.jpg, падающая тень — как у перков).
+   Кнопка «Подробнее» (.cta) ставится макетом автоматически —
+   стиль кнопки живёт в «РАЗДЕЛЕ A» custom.css, здесь только
+   посадка в карточку.
+
+   КУДА: в конец css/custom.css шаблона (после блока ПЕРКИ).
+   ОТКАТ: удалить этот блок — макет останется без стилей,
+   других частей сайта изменение не касается.
+   ============================================================ */
+
+.origins-blog .origins-grid {
+    margin: 0 -10px 28px;          /* гуттеры 20px + зазор до пагинации */
+}
+
+.origins-blog .origins-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Карточка = два самостоятельных блока 6+6; контейнер — без оформления */
+.origins-blog .ocard {
+    width: 100%;
+    padding: 0 10px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.origins-blog .oimg,
+.origins-blog .otext {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    /* половины карточки: иллюстрация 6 + описание 6 */
+    .origins-blog .oimg,
+    .origins-blog .otext { width: 50%; }
+}
+
+@media (min-width: 992px) {
+    /* 2 карточки в ряду */
+    .origins-blog .ocard { width: 50%; }
+}
+
+/* Левая половина: жёлтая панель — natural size, по центру ячейки,
+   вертикальное выравнивание персонажа; никакого другого оформления */
+.origins-blog .oimg {
+    min-width: 0;                  /* иначе широкий портрет распирает половину и карточка ломается */
+    padding: 20px 0;
+    background-image: url('/images/2025/03/30/bg-fon-3.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.origins-blog .oimg img {
+    /* в карточке живёт миниатюра 250px (images/origins/thumbs/*.webp),
+       поэтому ограничение по ширине дублируем — на случай старых путей */
+    max-width: 250px;
+    width: auto;
+    height: auto;
+}
+
+/* Правая половина: паттерн (как у перков) + падающая тень
+   — тень ТОЛЬКО у блока описания */
+.origins-blog .otext {
+    display: flex;                 /* кнопка всегда прижата к низу карточки */
+    flex-direction: column;
+    padding: 30px 20px 30px 30px;
+    /* как у перков: серый полупрозрачный слой + паттерн, иначе на светлом
+       фоне текстура не читается */
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)),
+                      url('/images/food-truck-pattern.jpg');
+    background-repeat: repeat;
+    box-shadow: 7px 5px 0 #C3C3C3;
+}
+
+.origins-blog .otext h3 {
+    text-align: center;
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: #1a1a1a;
+}
+
+.origins-blog .otext h3 a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.origins-blog .otext p {
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+}
+
+/* CTA в карточке: компактная посадка (как в витрине каталога),
+   гарантированно влезает в половину колонки */
+.origins-blog .otext .wrapper {
+    margin-top: auto;              /* прижимаем CTA к низу */
+    padding-top: 14px;
+}
+
+.origins-blog .cta {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 8px 28px;
+    font-size: 17px;
+    box-shadow: 4px 4px 0 var(--cta-shadow, #808080);
+}
+
+.origins-blog .cta:hover,
+.origins-blog .cta:focus {
+    box-shadow: 7px 7px 0 var(--cta-shadow-hover, #FBC638);
+}
+
+/* Пагинация: не налезает на сетку (тот же фикс, что у перков) */
+.origins-blog .com-content-category-blog__navigation {
+    clear: both;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* === back-to-category.css — кнопка «Назад в категорию» === */
+/* кнопка «Назад в категорию: <категория>» на страницах карточек каталога.
+   Стиль — как у каталожных кнопок: чёрная плашка, жёлтый на hover,
+   тап-зона не меньше 44px (мобильные). */
+.back-to-category { margin: 0 0 26px; }
+.back-to-category .pagination { margin: 0; display: block; }
+
+.back-to-category a.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid #000;
+    border-radius: 6px;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 #c3c3c3;
+}
+.back-to-category a.btn:hover,
+.back-to-category a.btn:focus {
+    background: #F2C74B;
+    border-color: #F2C74B;
+    color: #000;
+    box-shadow: 5px 5px 0 #c3c3c3;
+}
+.back-to-category a.btn:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.back-to-category .icon-chevron-left { font-size: 12px; line-height: 1; }
+
+@media (max-width: 767px) {
+    .back-to-category { margin-bottom: 18px; }
+    .back-to-category a.btn { font-size: 13px; padding: 10px 14px; gap: 8px; }
+}
+
+
+/* ==================== ГЛАВНАЯ (.home-map) — из assets/home-page.css ==================== */
+/* ============================================================================
+   home-page.css — оформление главной страницы (fallout2d20.ru, разметка .home-map).
+   В статью/материал не вставлять: файл кладётся в custom.css шаблона целиком.
+   Разметка главной — out/home/home-fragment.html (только классы).
+
+   Геометрия и типографика сняты со старой главной: цветная косая плашка-баннер
+   (/images/2025/04/24/menu-item-bg-*.png), поверх — название раздела
+   (белый, 19px/19px, 600, капсом, тень 1px 3px 5px), под ней список с точками
+   (16px/24px, disc → circle, отступ 32px), ссылки #b15b23 без подчёркивания.
+   ============================================================================ */
+
+.home-map {
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+}
+
+.home-map *,
+.home-map *::before,
+.home-map *::after { box-sizing: border-box; }
+
+/* --- сетка: три блока в ряд -------------------------------------------- */
+/* На сайте уже есть Bootstrap (.row/.col-md-4); .hm-row/.hm-col дают ту же
+   сетку без Bootstrap — на случай, если её отключат. */
+
+.home-map .hm-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px 30px;
+}
+
+.home-map .hm-col {
+    flex: 1 1 33.333%;
+    max-width: 33.333%;
+    padding: 0 15px;
+}
+
+/* --- плашка-баннер с названием раздела --------------------------------- */
+
+.home-map .hm-banner {
+    padding: 15px 0;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: cover;
+}
+
+.home-map .hm-banner h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 19px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 1px 3px 5px rgb(72, 72, 72);
+}
+
+/* цвета плашек: один файл на раздел, как на старом сайте */
+.home-map .hm-blue   { background-image: url("/images/2025/04/24/menu-item-bg-lblue.png"); }
+.home-map .hm-blue2  { background-image: url("/images/2025/04/24/menu-item-bg-lblue-2.png"); }
+.home-map .hm-green  { background-image: url("/images/2025/04/24/menu-item-bg-green.png"); }
+.home-map .hm-orange { background-image: url("/images/2025/04/24/menu-item-bg-orange2.png"); }
+
+/* --- список пунктов ----------------------------------------------------- */
+
+.home-map .hm-list {
+    margin: 16px 0;
+    padding: 0 0 0 32px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    list-style: disc;
+}
+
+.home-map .hm-list ul {
+    margin: 0;
+    padding: 0 0 0 32px;
+    list-style-type: circle;
+}
+
+.home-map .hm-list li { margin: 0; }
+
+/* ссылки появятся, когда в меню и категориях будет порядок */
+.home-map .hm-list a { color: #b15b23; text-decoration: none; }
+.home-map .hm-list a:hover { text-decoration: underline; }
+
+/* --- мобильный ---------------------------------------------------------- */
+
+@media (max-width: 991px) {
+    .home-map .hm-col { flex: 1 1 50%; max-width: 50%; }
+}
+
+@media (max-width: 767px) {
+    .home-map .hm-row { margin: 0 -10px 24px; }
+    .home-map .hm-col { flex: 1 1 100%; max-width: 100%; padding: 0 10px; }
+    .home-map .hm-banner h2 { font-size: 17px; line-height: 17px; }
+}
+
+/* иконка «Боевой Кубик»: токен {/CD} в текстах каталогов (еда, химия, оружие) */
+.cd-die { height: 1.2em; width: auto; vertical-align: middle; display: inline-block; margin: 0 2px; }
+
+/* ============================================================================
+   Бестиарий: карточка существа (.catalog + свои классы)
+   ========================================================================== */
+.beast-sub { margin: 0 0 20px; font-size: 17px; line-height: 24px; color: #3a3a3a; }
+.beast-h {
+    margin: 28px 0 12px; font-size: 19px; line-height: 19px; font-weight: 700;
+    text-transform: uppercase; color: #fff; background: #000; display: inline-block;
+    padding: 7px 14px; border-radius: 4px;
+}
+.beast-block { margin: 0 0 16px; }
+.beast-stats .amod { font-size: 14px; }
+.beast-stats .amod th,
+.beast-stats .amod td { padding: 8px 10px; }
+
+/* особенности существа — плашки-чипы */
+.beast-feats { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 6px; padding: 0; }
+.beast-feats li {
+    background: #F8F1DA; border: 1px solid #e2d4ae; border-radius: 16px;
+    padding: 6px 14px; font-size: 14px; line-height: 20px; color: #2b2b2b;
+}
+.beast-feats li p { margin: 0; }
+.beast-feats .chip { font-weight: 600; }
+
+/* инвентарь / обыск / потрошение */
+.beast-inv { list-style: none; margin: 0; padding: 0; }
+.beast-inv > li {
+    background: #F8F1DA; border-left: 4px solid #b15b23; border-radius: 0 8px 8px 0;
+    padding: 12px 16px; margin: 0 0 12px; font-size: 15px; line-height: 23px;
+}
+.beast-inv > li p { margin: 0; }
+.beast-inv .amod { font-size: 14px; }
+
+/* сильнее, чем .catalog img{max-width:100%;height:auto} */
+.catalog img.cd-die,
+.com-content-article__body img.cd-die {
+    height: 1.2em; width: auto; max-width: none;
+    vertical-align: middle; display: inline-block; margin: 0 2px;
+}
+
+/* карточка витрины: единая рамка под картинку, чтобы кнопки стояли на одной линии */
+.vitrina .v-card__media {
+    height: var(--v-img-box, 230px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.vitrina .v-card__img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+
+/* картинка карточки: ограничение по высоте бокса (проценты не работают — img внутри <a>) */
+.vitrina .v-card__media a {
+    display: flex; align-items: center; justify-content: center;
+    height: var(--v-img-box, 230px);
+}
+.vitrina .v-card__img {
+    max-height: var(--v-img-box, 230px); max-width: 100%;
+    width: auto; height: auto; object-fit: contain;
+}

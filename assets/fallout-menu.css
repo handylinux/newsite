@@ -1,0 +1,126 @@
+/* ============================================================
+   FALLOUT MENU — нативный mod_menu, стиль привязан ТОЛЬКО к
+   суффиксу модуля « fallout-menu». Никаких классов у ссылок:
+   фоновая картинка плашки выбирается ПО ПОЗИЦИИ пункта —
+   1…6 как в оригинале SPPB-модуля (дамп page 101), 7+ циклится:
+     1 Главная        голубая  menu-item-bg-lblue2.png
+     2 Происхождения  оранжевая menu-item-bg-orange2.png
+     3 Снаряжение     зелёная  menu-item-bg-green2.png
+     4 Перки          розовая  menu-item-bg-pink.png
+     5 Бестиарий      голубая  menu-item-bg-lblue.png
+     6 Форум          зелёная  menu-item-bg-green.png
+   Фон самой области меню НЕ задаётся — оформляется шаблоном.
+   Установка: модуль «Меню» → позиция topmenu, суффикс класса
+   « fallout-menu» (с ведущим пробелом); блок — в конец custom.css.
+   ============================================================ */
+
+.fallout-menu ul.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fallout-menu ul.menu > li {
+    flex: 1 1 0;              /* равные доли, как col-xl-2 было */
+    min-width: 110px;
+    max-width: 220px;
+}
+
+/* Плашка: типографика оригинала */
+.fallout-menu ul.menu > li > a,
+.fallout-menu ul.menu > li > span.nav-header {
+    display: block;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 14px 8px;
+    background-size: contain;             /* PNG с прозрачностью — без подложки */
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.4;
+    text-shadow: 1px 3px 5px #484848;
+    text-decoration: none;
+    transition: font-size 0.12s ease;
+}
+
+.fallout-menu ul.menu > li > a:hover,
+.fallout-menu ul.menu > li > a:focus {
+    color: #fff;
+    font-size: 17px;                      /* текст чуть увеличивается */
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+}
+
+/* Текущий пункт — андерлайн.
+   Только .current (точное совпадение страницы): .active в Joomla — это
+   «след», и при заходе по URL без пункта меню он помечает главную. */
+.fallout-menu ul.menu > li.current > a,
+.fallout-menu ul.menu a.current {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+}
+
+/* Плашка-«текст без ссылки» (заглушка) */
+.fallout-menu ul.menu > li > span.nav-header {
+    cursor: default;
+}
+
+/* === Фоны ПО ПОЗИЦИИ: 1–6 как в оригинале, 7+ цикл === */
+.fallout-menu ul.menu > li:nth-child(6n+1) > a,
+.fallout-menu ul.menu > li:nth-child(6n+1) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-lblue2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+2) > a,
+.fallout-menu ul.menu > li:nth-child(6n+2) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-orange2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+3) > a,
+.fallout-menu ul.menu > li:nth-child(6n+3) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-green2.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+4) > a,
+.fallout-menu ul.menu > li:nth-child(6n+4) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-pink.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+5) > a,
+.fallout-menu ul.menu > li:nth-child(6n+5) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-lblue.png');
+}
+.fallout-menu ul.menu > li:nth-child(6n+6) > a,
+.fallout-menu ul.menu > li:nth-child(6n+6) > span.nav-header {
+    background-image: url('/images/2025/04/24/menu-item-bg-green.png');
+}
+
+/* Подпункты (если заведёте): колонка под плашкой, без фоновых картинок */
+.fallout-menu ul.menu > li > ul {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: none;
+}
+.fallout-menu ul.menu > li:hover > ul,
+.fallout-menu ul.menu > li.open > ul {
+    display: block;
+}
+.fallout-menu ul.menu > li > ul > li > a {
+    display: block;
+    padding: 7px 10px;
+    background: rgba(59, 59, 59, 0.95);
+    color: #fff;
+    font-size: 14px;
+    text-transform: none;
+    text-shadow: 1px 2px 4px #484848;
+    text-decoration: none;
+}
+.fallout-menu ul.menu > li > ul > li > a:hover {
+    text-decoration: underline;
+}

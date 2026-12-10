@@ -1,0 +1,108 @@
+/* ============================================================================
+   origins-article.css — страница происхождения (статья категории cat27).
+   Надстройка НАД catalog.css: переиспользует .sec-block / .note-block / .asp /
+   .amod / bootstrap-сетку, добавляет только обвязку страницы.
+
+   КУДА: в конец css/custom.css шаблона (после блока ПЕРКИ и каталожных правил).
+   Подключать catalog.css не нужно — он уже в custom.css.
+   Вызов макета: article.php-диспетчер по маркеру категории (origins-page).
+   ============================================================================ */
+
+.origins-article { font-size: 16px; line-height: 1.4; color: #000; }
+.origins-article .container { padding: 44px 15px 70px; }
+
+/* --- заголовок статьи: слева, как на оружейной странице --- */
+.origins-article .page-title {
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 0 0 22px;
+    text-align: left;
+}
+
+/* --- шапка: портрет + лид --- */
+.origins-article .orig-hero { align-items: center; }
+.origins-article .orig-hero .hero-img img { max-width: 100%; max-height: 430px; width: auto; }
+.origins-article .orig-lead { font-size: 17px; line-height: 1.65; }
+
+/* --- текстовые блоки --- */
+.origins-article .descr { font-size: 16.5px; line-height: 1.62; }
+.origins-article .descr + .descr { margin-top: 14px; }
+.origins-article .orig-list { margin: 0; padding-left: 22px; }
+.origins-article .orig-list li { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+.origins-article .orig-list li::marker { color: #c8a41a; }
+
+/* --- ЧЕРТЫ: кремовая плашка с оранжевой тенью — воздух внутри плашки (padding),
+   margin оставляем каталожный (8px 10% 0), чтобы тень-смещение не отрывалась --- */
+.origins-article .note-block {
+    margin: 30px 10% 0;
+    padding-top: 40px;      /* 25px из catalog.css + 15px воздуха внутри плашки */
+    padding-bottom: 40px;
+}
+/* воздух МЕЖДУ двумя плашками черт — 30 снизу + 30 сверху = 60px
+   (margin’ы соседей схлопнулись бы, поэтому задаём одним значением) */
+.origins-article .note-block + .note-block { margin-top: 60px; }
+.origins-article .note-block .asp .asp-bi p.descr { margin: 0; }
+
+/* --- КОМПЛЕКТЫ СНАРЯЖЕНИЯ: плотнее, как отступы между спойлерами черт --- */
+.origins-article .sec-block:has(+ .load-row) { margin: 60px auto 40px; }
+/* ряд комплектов: каталожный .row даёт по 15px padding каждой колонке (на мобильном
+   это 30px дыры между карточками) — вертикаль убираем, между карточками 10px */
+.origins-article .load-row { margin-top: 0; margin-bottom: 0; }
+.origins-article .load-row > * { padding-top: 0; padding-bottom: 0; }
+.origins-article .load-row .asp { margin: 0 0 10px; }
+.origins-article .load-list { margin: 12px 0 4px; padding-left: 22px; }
+.origins-article .load-list li { margin: 0 0 9px; font-size: 15.5px; line-height: 1.55; }
+.origins-article .load-list li::marker { color: #c8a41a; }
+
+/* --- мобильный --- */
+@media (max-width: 767px) {
+    .origins-article .container { padding: 24px 15px 46px; }
+    .origins-article .page-title { font-size: 34px; letter-spacing: -.02em; }
+    .origins-article .orig-hero .hero-img img { max-height: 320px; }
+    .origins-article .note-block { padding-top: 32px; padding-bottom: 32px; }
+    .origins-article .sec-block:has(+ .load-row) { margin: 48px auto 32px; }
+    .origins-article .note-block + .note-block { margin-top: 48px; }
+}
+
+/* --- Таблицы в статьях происхождений (места поражения, оснащение манипуляторов) ---
+   Длинные текстовые колонки раньше распирали страницу вправо: таблица шире контейнера. */
+.origins-article .table-wrap { margin: 18px 0 22px; max-width: 100%; overflow-x: auto; }
+.origins-article .orig-table { width: 100%; table-layout: fixed; margin: 0; }
+.origins-article .orig-table th,
+.origins-article .orig-table td {
+    white-space: normal;          /* .acard-table тянет nowrap — иначе текст вылезает за ячейку */
+    text-align: left;
+    vertical-align: top;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.origins-article .orig-table th:first-child { width: 30%; }
+.origins-article .orig-table thead th { white-space: nowrap; }
+
+@media (max-width: 767px) {
+    /* двухколоночные таблицы на телефоне не транспонируются — просто даём первой
+       колонке больше места, чтобы слова не рвались по слогам */
+    .origins-article .orig-table { table-layout: auto; }
+    .origins-article .orig-table th:first-child,
+    .origins-article .orig-table td:first-child { width: 42%; }
+}
+
+/* Цвета таблиц статей — как в эталонной палитре (скриншот пользователя, PWA):
+   строки через одну #FFEBCD (бланшированный миндаль) и #FFCC99, сетка золотая #D4AF37,
+   шапка чёрная с белым. Текст по левому краю: первая колонка — диапазоны, вторая — описание. */
+.origins-article .orig-table tbody td,
+.origins-article .orig-table tbody th {
+    background-color: #FFEBCD;
+    border-color: #D4AF37;
+    text-align: left;
+}
+.origins-article .orig-table tbody tr:nth-child(even) td,
+.origins-article .orig-table tbody tr:nth-child(even) th {
+    background-color: #FFCC99;
+}
+.origins-article .orig-table thead th {
+    border-color: #000;
+}

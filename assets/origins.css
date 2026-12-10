@@ -1,0 +1,133 @@
+/* ============================================================
+   ПРОИСХОЖДЕНИЯ — витрина карточек (блог категории с маркером
+   origins-page в «Метки метаданных»; макет blog_origins.php).
+   Данные статьи: интро-изображение → левая половина карточки
+   (жёлтая панель bg-fon-3.png: natural size, по центру, без
+   растяжения); вводный текст → правая половина (паттерн
+   food-truck-pattern.jpg, падающая тень — как у перков).
+   Кнопка «Подробнее» (.cta) ставится макетом автоматически —
+   стиль кнопки живёт в «РАЗДЕЛЕ A» custom.css, здесь только
+   посадка в карточку.
+
+   КУДА: в конец css/custom.css шаблона (после блока ПЕРКИ).
+   ОТКАТ: удалить этот блок — макет останется без стилей,
+   других частей сайта изменение не касается.
+   ============================================================ */
+
+.origins-blog .origins-grid {
+    margin: 0 -10px 28px;          /* гуттеры 20px + зазор до пагинации */
+}
+
+.origins-blog .origins-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Карточка = два самостоятельных блока 6+6; контейнер — без оформления */
+.origins-blog .ocard {
+    width: 100%;
+    padding: 0 10px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.origins-blog .oimg,
+.origins-blog .otext {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    /* половины карточки: иллюстрация 6 + описание 6 */
+    .origins-blog .oimg,
+    .origins-blog .otext { width: 50%; }
+}
+
+@media (min-width: 992px) {
+    /* 2 карточки в ряду */
+    .origins-blog .ocard { width: 50%; }
+}
+
+/* Левая половина: жёлтая панель — natural size, по центру ячейки,
+   вертикальное выравнивание персонажа; никакого другого оформления */
+.origins-blog .oimg {
+    min-width: 0;                  /* иначе широкий портрет распирает половину и карточка ломается */
+    padding: 20px 0;
+    background-image: url('/images/2025/03/30/bg-fon-3.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.origins-blog .oimg img {
+    /* в карточке живёт миниатюра 250px (images/origins/thumbs/*.webp),
+       поэтому ограничение по ширине дублируем — на случай старых путей */
+    max-width: 250px;
+    width: auto;
+    height: auto;
+}
+
+/* Правая половина: паттерн (как у перков) + падающая тень
+   — тень ТОЛЬКО у блока описания */
+.origins-blog .otext {
+    display: flex;                 /* кнопка всегда прижата к низу карточки */
+    flex-direction: column;
+    padding: 30px 20px 30px 30px;
+    /* как у перков: серый полупрозрачный слой + паттерн, иначе на светлом
+       фоне текстура не читается */
+    background-image: linear-gradient(rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)),
+                      url('/images/food-truck-pattern.jpg');
+    background-repeat: repeat;
+    box-shadow: 7px 5px 0 #C3C3C3;
+}
+
+.origins-blog .otext h3 {
+    text-align: center;
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: #1a1a1a;
+}
+
+.origins-blog .otext h3 a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.origins-blog .otext p {
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+}
+
+/* CTA в карточке: компактная посадка (как в витрине каталога),
+   гарантированно влезает в половину колонки */
+.origins-blog .otext .wrapper {
+    margin-top: auto;              /* прижимаем CTA к низу */
+    padding-top: 14px;
+}
+
+.origins-blog .cta {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 8px 28px;
+    font-size: 17px;
+    box-shadow: 4px 4px 0 var(--cta-shadow, #808080);
+}
+
+.origins-blog .cta:hover,
+.origins-blog .cta:focus {
+    box-shadow: 7px 7px 0 var(--cta-shadow-hover, #FBC638);
+}
+
+/* Пагинация: не налезает на сетку (тот же фикс, что у перков) */
+.origins-blog .com-content-category-blog__navigation {
+    clear: both;
+    position: relative;
+    z-index: 2;
+}

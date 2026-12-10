@@ -1,0 +1,14 @@
+# сгенерированное и кэши
+out/
+datacache/
+previews/
+art-cache/
+art-local/
+*.bak-*
+__pycache__/
+.venv/
+# секреты и доступы
+*.pem
+*.key
+id_rsa*
+.netrc

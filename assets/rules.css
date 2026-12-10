@@ -1,0 +1,26 @@
+/* ================= ПРАВИЛА (rules.css) ================= */
+/* Таблицы на страницах «Правила игры» (Навыки, Тесты навыков, Очки действий).
+   Палитра та же, что у карточек оружия: чёрная шапка, кремовые ячейки, рамка 1px #000. */
+.rules-table{border-collapse:collapse;width:100%;margin:18px 0 10px}
+.rules-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:6px 12px;font-weight:600;font-size:14px}
+.rules-table td{background:rgb(255,235,205);border:1px solid #000;padding:6px 12px;
+  font-size:14px;line-height:1.45;vertical-align:top}
+.rules-table td:first-child{white-space:nowrap}
+@media(max-width:767px){
+  .rules-table th,.rules-table td{padding:4px 6px;font-size:12.5px}
+  .rules-table td:first-child{white-space:normal}}
+
+/* --- статьи раздела «Правила игры» (com_content, без SPPB) --- */
+.rules-lead{font-size:1.06rem;line-height:1.7;margin-bottom:1.4rem}
+.com-content-article__body h2{font-size:30px;line-height:1.2;font-weight:700;
+  margin:2.6rem 0 .9rem}
+.com-content-article__body h3{font-size:22px;line-height:1.25;font-weight:700;
+  margin:1.9rem 0 .6rem}   /* черты по умолчанию нет — см. art-line.css */
+.com-content-article__body p{margin:0 0 .9rem;line-height:1.65}
+.com-content-article__body ul{margin:.4rem 0 1.1rem;padding-left:1.35rem}
+.com-content-article__body li{margin:.25rem 0;line-height:1.6}
+.com-content-article__body table.rules-table{margin:1rem 0 1.4rem}
+@media(max-width:767px){
+  .com-content-article__body h2{font-size:24px;margin:2rem 0 .7rem}
+  .com-content-article__body h3{font-size:19px;margin:1.5rem 0 .5rem}}
