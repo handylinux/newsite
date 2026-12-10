@@ -145,6 +145,14 @@ python3 tools/preview_server.py       # http://localhost:8123/ — список 
 (`npm pack bootstrap@5.3.3`, файл → `out/vendor/bootstrap.min.css`) и без него
 страницы всё равно открываются.
 
+Скриншоты (посмотреть вёрстку, когда браузера нет):
+
+```bash
+npm i --no-save puppeteer-core @sparticuz/chromium
+node tools/shot_pages.js                       # out/shots/desk-*.png, mob-*.png
+node tools/shot_pages.js --only nyuka-kola --width 1440
+```
+
 ## Токены `{…}` → ссылки на каталог
 
 Автор пишет `{Боевой нож}`, `{10-мм пистолета}` — плагин подставляет ссылку,

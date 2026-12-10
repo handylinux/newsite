@@ -192,10 +192,12 @@ nav li{padding:6px 8px;border-radius:6px}
 nav li:hover{background:#333}
 nav a{color:#f0c46a;text-decoration:none}
 .pv-meta{display:block;color:#8d8d8d;font-size:11px}
+.pv-links a{color:#7fb3d5}
 iframe{flex:1;border:0;background:#f7f3ec}
 </style></head><body><div class="wrap">
 <nav><h1>Напитки · %(n)d</h1>
 <p>Превью вёрстки 7+4. Фрагменты статей — <code>out/drinks/</code>.</p>
+<p class="pv-links"><a href="/previews">другие превью</a> · <a href="/out/token-studio.html" target="_top">студия токенов</a></p>
 <ul>%(lis)s</ul></nav>
 <iframe name="pv" src="drinks-view/%(first)s.html"></iframe>
 </div></body></html>

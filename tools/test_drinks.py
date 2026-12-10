@@ -50,8 +50,10 @@ def main():
         ok('порядок меток: ' + tag, [p[0] for p in pairs] == LABELS,
            [p[0] for p in pairs])
         ok('ячеек th/td поровну: ' + tag,
-           page.count('<th>') == 7 and page.count('<td>') == 7,
-           (page.count('<th>'), page.count('<td>')))
+           page.count('<th>') == 7 and page.count('<td') == 7,
+           (page.count('<th>'), page.count('<td')))
+        ok('эффект размечен для левого края: ' + tag,
+           page.count('<td class="eff">') == 1, page.count('<td class="eff">'))
 
         # шапка статьи не должна содержать лишнего
         ok('без html/script/style: ' + tag,

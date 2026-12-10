@@ -96,7 +96,9 @@ h3.sec{font-size:22px}
   background:repeating-linear-gradient(45deg,#faf7f1,#faf7f1 12px,#f4efe6 12px,#f4efe6 24px)}
 @media(min-width:992px){.img-slot{max-width:440px;margin:0 auto;min-height:360px}}
 /* колонка характеристик напитка: длинные метки переносятся, а не вылезают */
-.drink-stats .hstat-table th{white-space:normal;width:52%}
+.drink-stats .hstat-table th{white-space:normal;width:44%}
+.drink-stats .hstat-table td{text-align:left}
+.drink-stats .hstat-table td:not(.eff){text-align:center}
 
 /* --- плашка-пояснение (кремовый фон, золотая тень-смещение) --- */
 .note-block{background:#F8F1DA;box-shadow:7px 7px 0 0 #E1B91E;padding:25px;margin:8px 10% 0}

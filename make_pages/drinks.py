@@ -56,8 +56,11 @@ def rows(item):
 
 
 def hstat_html(pairs):
-    tr = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in pairs)
-    return '<table class="hstat-table"><tbody>%s</tbody></table>' % tr
+    tr = []
+    for i, (a, b) in enumerate(pairs):
+        cls = ' class="eff"' if i == 0 else ''      # эффект — длинный текст
+        tr.append('<tr><th>%s</th><td%s>%s</td></tr>' % (esc(a), cls, esc(b)))
+    return '<table class="hstat-table"><tbody>%s</tbody></table>' % ''.join(tr)
 
 
 def hero_html(img_src=None, alt=''):
