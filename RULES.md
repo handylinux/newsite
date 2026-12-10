@@ -189,8 +189,12 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
   запись — `PATCH /content/articles/<id>` → 200. Эндпоинта `/users/me` нет (404) — проверять
   доступ лучше на `content/articles`.
 - `catid` лежит не в `attributes`, а в `relationships.category` — при чтении статьи смотреть туда.
-- Секретов в репозитории быть не должно: это правило дороже удобства. Токен в коде, в
-  `config.json` и в документации не храним.
+- **Секретов в репозитории быть не должно.** Токен живёт только в `~/.secrets/joomla.env`
+  (права 600) или в переменных окружения. Все скрипты публикации (`build_bestiary.py`,
+  `build_food_articles.py`, `build_power_armor_old.py`, `import_news.py`, `import_section.py`,
+  `push_home_page.py`, `push_origin_article.py`) берут его через `_cred('JOOMLA_TOKEN')`:
+  сначала env, потом файл. Если токен попал в код или в документацию — считать его
+  скомпрометированным и перевыпустить (админка → Профиль → API-токены).
 
 Правила работы с сервером:
 
