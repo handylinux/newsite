@@ -122,6 +122,19 @@ python3 tools/extract_weapons_dump.py /путь/c54016_fallout_2d20_ru.sql
 в текстах страниц токены `{/CD}` (боевой кубик) и `{Термин}` (тултип).
 Новые термины, которых нет в sql/70, — `out/weapons/weapons-missing-terms.json`.
 
+## Напитки
+
+```bash
+python3 tools/build_drinks.py --refresh   # данные из companion → overrides/drinks.json
+python3 tools/build_drinks.py             # страницы: out/drinks/ + превью
+python3 tools/build_drinks.py --push      # черновики на сайт (JOOMLA_TOKEN)
+python3 tools/build_drinks.py --push --publish
+```
+
+Вёрстка 7+4: слева заголовок и картинка (место пока зарезервировано),
+справа вертикальная таблица из 7 строк, ниже — строка под текст.
+Тест: `python3 tools/test_drinks.py`. Подробно — `docs/standard.md` §1.1.
+
 ## Токены `{…}` → ссылки на каталог
 
 Автор пишет `{Боевой нож}`, `{10-мм пистолета}` — плагин подставляет ссылку,

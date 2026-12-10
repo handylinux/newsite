@@ -33,6 +33,7 @@
 .catalog .row>*{width:100%;padding:15px}
 @media(min-width:768px){.catalog .col-md-6{flex:0 0 50%;max-width:50%}}
 @media(min-width:992px){
+.catalog .col-lg-4{flex:0 0 33.3333%;max-width:33.3333%}
 .catalog .col-lg-5{flex:0 0 41.6667%;max-width:41.6667%}
 .catalog .col-lg-6{flex:0 0 50%;max-width:50%}
 .catalog .col-lg-7{flex:0 0 58.3333%;max-width:58.3333%}}
@@ -85,6 +86,17 @@ h3.sec{font-size:22px}
 @media(max-width:767px){.hstat-table th,.hstat-table td{padding:4px 6px;font-size:12.5px}}
 .weapon-head{text-align:center}
 .weapon-head .hero-img{margin-top:12px}
+
+/* --- напитки: строка 7+4 — картинка слева, характеристики справа --- */
+.drink-head{text-align:center}
+.drink-head .hero-img{margin-top:12px}
+/* место под картинку, пока файла нет: видно в превью, исчезает при подстановке <img> */
+.img-slot{border:1px dashed #b9a58c;border-radius:8px;color:#8a7a66;font-size:13px;
+  display:flex;align-items:center;justify-content:center;min-height:240px;
+  background:repeating-linear-gradient(45deg,#faf7f1,#faf7f1 12px,#f4efe6 12px,#f4efe6 24px)}
+@media(min-width:992px){.img-slot{max-width:440px;margin:0 auto;min-height:360px}}
+/* колонка характеристик напитка: длинные метки переносятся, а не вылезают */
+.drink-stats .hstat-table th{white-space:normal;width:52%}
 
 /* --- плашка-пояснение (кремовый фон, золотая тень-смещение) --- */
 .note-block{background:#F8F1DA;box-shadow:7px 7px 0 0 #E1B91E;padding:25px;margin:8px 10% 0}

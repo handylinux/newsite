@@ -80,6 +80,28 @@ class JoomlaAPI:
                 return None
             offset += 100
 
+    def create_category(self, title, alias, parent_id=1, published=1, description=''):
+        """Категория com_content (POST /content/categories)."""
+        attrs = {'title': title, 'alias': alias, 'parent_id': parent_id,
+                 'published': published, 'description': description,
+                 'language': '*', 'extension': 'com_content'}
+        resp = self._req('POST', '/content/categories', attrs)
+        return resp['data']['attributes']
+
+    def ensure_category(self, title, alias, parent_alias=None, published=0):
+        """Категория по alias; создаёт, если её нет. Возвращает (id, действие)."""
+        found = self.find_category(alias)
+        if found:
+            return int(found['id']), 'exists'
+        parent_id = 1
+        if parent_alias:
+            parent = self.find_category(parent_alias)
+            if not parent:
+                raise JoomlaAPIError(0, 'нет категории-родителя %r' % parent_alias)
+            parent_id = int(parent['id'])
+        attrs = self.create_category(title, alias, parent_id=parent_id, published=published)
+        return int(attrs['id']), 'created'
+
     def find_article(self, catid, alias):
         for item in self.iter_articles(catid):
             if item['attributes'].get('alias') == alias:
