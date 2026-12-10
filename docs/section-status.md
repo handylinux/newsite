@@ -568,3 +568,55 @@
 хабе (`UPDATE jos_sppagebuilder SET content=…` + `DELETE FROM jos_sppagebuilder_render`) →
 снятие SPPB-страницы с публикации → скриншот в `previews/`. Одна страница = одна статья,
 вёрстка по эталону 215/207/208.
+
+## Кнопка «Назад в категорию» на страницах категорий (05.12.2026)
+
+Запрос владельца: дочерние категории открываются без пункта меню, подняться выше некуда —
+нужна кнопка возврата в **родительскую** категорию («Оружие» → «Снаряжение»,
+«Стрелковое оружие» → «Оружие»).
+
+- **Хелпер** `templates-override/helix/com_content/_back_to_parent.php` →
+  `helix_back_to_parent_html($catId, $lang)`: берёт категорию, её родителя, строит
+  `RouteHelper::getCategoryRoute(parent)`. Категории верхнего уровня (родитель — корень)
+  кнопку не получают. Ошибки не роняют страницу — уходят в HTML-комментарий.
+- **Точки подключения** (залиты на сервер):
+  `html/com_content/categories/default.php` (вид «Список категорий»: Оружие, Снаряжение,
+  Бестиарий, Игровые фракции) и `html/com_content/category/blog.php` (блог категории:
+  Стрелковое оружие, Рейдеры, Еда, Силовая броня …).
+- **Разметка/стили** — те же, что у кнопки в статье: `nav.pagenavigation.back-to-category`
+  + `btn btn-sm btn-secondary`, CSS уже в `custom.css` (блок `.back-to-category`,
+  исходник `assets/back-to-category.css`).
+- **Проверено curl:** `/snaryazhenie` — кнопки нет; `/snaryazhenie/oruzhie` →
+  «Назад в категорию: Снаряжение»; `/snaryazhenie/oruzhie/strelkovoe-oruzhie` → «Оружие»;
+  `/bestiarij/rejdery` → «Беетиарий» → «Бестиарий»; `/snaryazhenie/eda` → «Снаряжение».
+  Превью: `previews/cat-oruzhie.png`, `previews/cat-strelkovoe.png`.
+- **Найдено расхождение дерева:** категория **41 «Силовая броня»** висит под
+  «Снаряжением» (28), хотя пункт меню вложен в «Броню» (39) — кнопка у неё ведёт в
+  «Снаряжение», и на `/snaryazhenie` карточка силовой брони стоит рядом с «Бронёй».
+  Лечится переносом 41 под 39 (nested set + проверка `tools/check_category_tree.php`).
+
+## Шапка-баннер: модуль «Header» (05.12.2026)
+
+Запрос владельца: вернуть модуль Header с фоном и логотипом поверх, показывать только на
+главной и на страницах, которые он выберет.
+
+- **Модуль**: `mod_custom` **id 117 «Header»**, позиция `title`, `published = 1`,
+  `showtitle = 0`. Контент — только разметка:
+  `<div class="site-hero"><img class="site-hero__logo" src="/images/hero/site-logo.webp" …></div>`.
+  Создаётся/обновляется скриптом `tools/mk_header_module.php` (идемпотентно).
+- **Позиция в шаблоне**: в раскладку Helix (`#__template_styles.params.layout`, стиль 13)
+  добавлен ряд `Header` (`fluidrow = 1`, класс `site-hero-row`) с колонкой `title` сразу
+  после верхнего меню — рендерится как `<header id="sp-header">`.
+- **Графика** (`assets/header-hero.css` → блок в `custom.css`, синхронизация
+  `tools/sync_header_css.sh`, маркеры «ШАПКА-БАННЕР»): фон `images/fallout-76.jpg`
+  (пейзаж с силовой бронёй, он же фон сайта), радиальное затемнение, логотип
+  `images/hero/site-logo.webp` (1200×516, вырезан из `images/2025/03/30/logos.png`
+  — гранжевый FALLOUT, резкий при любом размере). Высота 300 px (планшет 240, телефон 160),
+  логотип 720 px (520 / 300).
+- **Привязка**: только пункт меню `id 147` (главная). Остальные страницы владелец
+  добавляет сам: Модули → «Header» → вкладка «Привязка к меню».
+- **Проверено**: на главной шапка есть (`previews/header-home-desktop.png`,
+  `previews/header-home-mobile.png`), на `/snaryazhenie` её нет (`previews/header-other-page.png`).
+- **Варианты фона/логотипа** (для выбора владельцем): `previews/header-variants2.png` —
+  1) пейзаж + белый Fallout 2d20, 2) пейзаж + гранжевый FALLOUT (**взят по умолчанию**),
+  3) арт Fallout 25 + гранжевый, 4) арт Fallout 25 + белый 2d20.

@@ -30,6 +30,13 @@ defined('_JEXEC') or die;
 
 $sfx = (string) $this->params->get('pageclass_sfx', '');
 
+// Кнопка «Назад в категорию: {родитель}» — для дочерних категорий, которых нет в меню
+// (Стрелковое оружие → Оружие, Рейдеры → Бестиарий …). У категорий верхнего уровня
+// родитель — корень, кнопка не выводится. См. _back_to_parent.php.
+require_once __DIR__ . '/../_back_to_parent.php';
+$backLang = (($this->category->language ?? '*') === '*') ? '' : (string) $this->category->language;
+echo helix_back_to_parent_html((int) ($this->category->id ?? 0), $backLang);
+
 if (preg_match('/(^|\s)vitrina(\s|$)/i', $sfx)) {
     require __DIR__ . '/blog_showcase.php';
     return;
