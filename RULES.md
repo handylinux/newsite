@@ -226,3 +226,195 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
 Подробности по конкретным темам — там же: `docs/section-status.md` (состояние разделов),
 `docs/art-line.md` (линии в тексте), `docs/comments-plan.md` (комментарии),
 `docs/old-site-audit.md` (инвентаризация старого сайта).*
+
+---
+
+# Приложение: с чем работаем
+
+Ниже — карта файлов, скриптов и переиспользуемых кусков. Всё, что относится к обработке
+картинок (арты, портреты, миниатюры, оптимизация), намеренно не описано: это одноразовые
+утилиты, повторять их без нужды не стоит.
+
+## 11. Дерево рабочей папки
+
+| Путь | Что там |
+|---|---|
+| `tools/` | скрипты: `*.php` — запускаются **на сервере** из `/tmp`, `*.py` — локально, `*.sh` — деплой и синк CSS |
+| `assets/` | исходники CSS/JS блоков; вкладываются в `custom.css` шаблона (в статьи не попадают) |
+| `templates-override/` | переопределения шаблона Helix (`html/com_content/…`) |
+| `plugins-src/f2d20/` | исходник плагина токенов `plg_content_f2d20` + `terms.json` |
+| `make_pages/` | пакет генератора каталожных страниц (`python -m make_pages build|push`) |
+| `overrides/` | ручные правки данных конкретного предмета (`json`) |
+| `datacache/` | локальные копии данных старого сайта и справочников (`json`, `jsonl.gz`) |
+| `out/` | собранные фрагменты страниц (`html`) и студия `sppb-studio.html` |
+| `sql/` | готовые `.sql` под `sql_apply.php` |
+| `docs/` | документация — см. §16 |
+| `config.json` | `repo_dir` (клон companion), `images_base`, `categories.armor/.power`, `site` |
+| `art-cache/`, `art-local/`, `previews/` | картинки и скриншоты — для правок текста не нужны |
+
+## 12. Скрипты по назначению
+
+### 12.1 Материалы, меню, SQL (`tools/*.php`, запуск на сервере из `/tmp`)
+
+| Скрипт | Аргументы | Что делает |
+|---|---|---|
+| `_new_article.php` | `<json> [site_root]` | создать/обновить материал по `alias`; JSON: `title, alias, catid, body, template` (по умолчанию 511); сам создаёт asset (nested set) и чистит кэш |
+| `_new_category.php` | `<json> [site_root]` | создать категорию по `alias` (`parent_id`) и перенести статьи (`move: [ids]`); идемпотентно |
+| `_body.php` | `<id> [site_root]` | выгрузить статью в JSON — посмотреть/сохранить тело |
+| `_q.php` | `<sql>` | выполнить запрос на сайте (креды берёт из `configuration.php`) |
+| `sql_apply.php` | `<file.sql> <site_root>` | применить SQL, **по одному стейтменту в строке** |
+| `menu_rebuild.php` | `<site_root>` | пересчитать nested set и `path` меню. **Обязателен после любой ручной правки `jos_menu`**, иначе SEF отдаёт 404 |
+| `menu_add.php` | `'<json>' <site_root> [--dry]` | добавить пункт меню прямым SQL (lft/rgt пересчитывает) |
+| `menu_set.php` | `<menu_id> <link> <site_root>` | переписать ссылку пункта меню |
+| `menu_params.php` | `<menu_id> '<json>' <site_root> [--dry]` | слить ключи в `params` пункта (блоговые настройки, Page Class Suffix) |
+| `menu_fix_component.php` | — | проставить `component_id` у пунктов `com_content` |
+| `set_home_menu.php` | — | перевести пункт 101 на материал (главная) |
+| `mk_header_module.php` | — | создать/обновить модуль «Header» (баннер, позиция `title`) и место в раскладке Helix |
+| `dump_sef_map.php` / `dump_articles_map.php` | — | карты «алиас/ид → SEF-путь» и «(catid, alias) → id»; нужны, потому что API ищет по alias, а ссылки живут в SEF |
+| `dump_old_articles.php` / `dump_old_aliases.php` / `dump_old_cats.php` / `dump_old_menu.php` | — | выгрузки **старого** сайта (статьи, алиасы, категории, пункты меню) |
+| `hidden_menu_articles.php` | `<site_root>` | скрытое меню для SEF-адресов статей. **Решение отменено владельцем — не запускать** |
+
+### 12.2 Публикация через Joomla API (не SQL)
+
+| Инструмент | Что делает |
+|---|---|
+| `python -m make_pages build --set x01` / `--all-armor` / `--all-power` | собрать каталожные страницы в `out/<alias>.html` (посмотреть глазами до отправки) |
+| `python -m make_pages push --set x01 [--dry]` | опубликовать материалы через Web Services (`JOOMLA_SITE`, `JOOMLA_TOKEN`); идемпотентно по `alias`+`catid` |
+| `tools/push_home_page.py` | главная материалом: берёт `out/home/home-fragment.html`, кладёт в материал `glavnaya`, категория 2 (чтобы не рисовалась кнопка «Назад в категорию») и вешает на пункт меню |
+| `tools/push_origin_article.py` | публикация страницы происхождения: оборачивает `out/origins/<alias>.html` в `<div class="catalog origins-article"><div class="container">` — **без обёртки не работают** скоупленные стили и каталожная сетка |
+
+### 12.3 Конвертеры со старого сайта (SPPB → HTML)
+
+| Файл | Что делает |
+|---|---|
+| `tools/sppb_export.php` | выгрузить страницы SPPB старого сайта в gzip-JSONL (`{"id","content"}`) |
+| `tools/sppb_fetch.py --view-id N` / `--list` | достать JSON одной страницы из `jos_sppagebuilder` |
+| `tools/sppb_to_html.py` | JSON конструктора → HTML, повторяющий разметку живого конструктора (её понимает `parse_body` в `build_origin_article.py`) |
+| `tools/sppb_text_to_article.py` | плоский текст SPPB-страницы → семантический HTML статьи: `el-heading h3`→`<h2>`, `h4`→`<h3>`, картинки, коробки текста |
+| `tools/convert_old_site.py` | патч **старого** сайта под SPPB 7 (историческая задача, к новому сайту не применяется) |
+| `tools/import_section.py` | перенос раздела со старого сайта: склеивает `introtext`+`fulltext`, всё кладёт в `introtext` |
+| `tools/import_news.py` | перенос новостей (старая категория 12 → новая 23) |
+| `tools/extract_weapons_dump.py` | разово: оружейные страницы из дампа → `overrides/weapons-dump.json` |
+| `tools/build_terms.py` | словарь подсказок из ReReplacer старого сайта → `plugins-src/f2d20/terms.json` |
+| `tools/build_rereplacer_report.py` | тот же словарь → таблица `docs/rereplacer-terms.md` |
+| `assets/sppb-convert.js` + `tools/build_studio.py` | студия конвертации: один офлайновый файл `out/sppb-studio.html` (вставил JSON → разметка `.fb-*`, превью и отчёт). То же ядро из node: `node assets/sppb-convert.js page.json --out frag.html` |
+
+### 12.4 Генераторы страниц (`build_*.py`, «собрать фрагмент в `out/`»)
+
+| Файл | Что собирает |
+|---|---|
+| `build_origin_article.py` | **главный** генератор страницы происхождения: тянет живую статью (или `--body`), разбирает SPPB-разметку в «вступление / секции / спойлеры», рендерит `out/origins/<alias>.html` + standalone-версию. Правила — `docs/origins-layout-rules.md`, вид — `assets/origins-article.css` |
+| `build_settler_origins.py`, `build_viper_origin.py`, `build_courier_origin.py`, `build_followers_origin.py` | пакетные/частные варианты происхождений |
+| `build_power_armor_old.py` | силовая броня по старому образцу |
+| `build_food_articles.py` | раздел «Еда» из старого сайта (карта `datacache/food-map.json`) |
+| `build_bestiary.py` | бестиарий: SPPB-страницы существ → разметка каталога |
+| `build_home_page.py` | главная: `.home-map`, девять блоков по три |
+| `build_rules_pages.py` | страницы правил **в формате SPPB** (историческое; словарь текстов `PAGES`) |
+| `build_rules_articles.py` | те же четыре страницы правил **обычными материалами** — актуальный путь, SPPB нет |
+| `build_art_map.py` | карта «алиас статьи → файл арта» (только для импорта картинок) |
+| `build_studio.py` | собрать студию `out/sppb-studio.html` |
+
+### 12.5 Проверки и чистка
+
+| Файл | Что проверяет/делает |
+|---|---|
+| `crawl_check.py` | обход всех материалов и категорий по SEF: код ответа, длина текста (ловит «пустые» страницы), число карточек |
+| `check_origin_losses.py` | сторож потерь при переносе: названия черт в плашках, пропавшие предложения старого текста |
+| `check_category_tree.php` | согласованность nested set в `jos_categories` |
+| `cleanup_empty_cats.php`, `cleanup_stubs.php` | в корзину (с бэкапом в `json`): пустые/дублирующие категории, статьи-пустышки, мусорный `fulltext` |
+| `remove_broken_images.php`, `fix_missing_perk_images.php` | убрать `<img>` на несуществующие файлы / починить картинки перков |
+| `fix_hero_attrs.php`, `rewrite_hero_images.php`, `restore_armor_layout.php` | починка разметки шапки, превью и раскладки брони |
+
+### 12.6 CSS и JS: что куда попадает
+
+| Исходник | Куда | Как обновлять |
+|---|---|---|
+| `assets/catalog.css` | блок CATALOG в `custom.css` | копированием блока |
+| `assets/origins.css` | `custom.css` (витрина происхождений) | копированием блока |
+| `assets/origins-article.css` | `custom.css` (страница происхождения) | `tools/sync_css.sh` |
+| `assets/fallout-menu.css` | `custom.css` (меню-плашки) | копированием блока |
+| `assets/perks.css` | `custom.css` (перки) | копированием блока |
+| `assets/back-to-category.css` | `custom.css` (кнопка) | копированием блока |
+| `assets/home-page.css` | `custom.css` (главная) | копированием блока |
+| `assets/rules.css` | `custom.css` (правила) | `tools/sync_rules_css.sh` |
+| `assets/header-hero.css` | `custom.css` (шапка-баннер) | `tools/sync_header_css.sh` |
+| `assets/art-line.css` | `custom.css` (линии) | `tools/sync_art_line_css.sh` |
+| `assets/catalog.js` + `assets/site-scripts.js` | `/templates/shaper_helixultimate/js/custom.js` (Helix грузит сам) | склейкой двух файлов |
+| `assets/editor-blocks.css` | **только** JCE → Профили → Default → «Редактор» → Content CSS | копированием; на сайте не подключается |
+| `assets/sppb-blocks.css` + `sppb-blocks.js` + `sppb-convert.js` | студия `out/sppb-studio.html` | `tools/build_studio.py` |
+
+Важно: четыре блока (origins-article, header-hero, rules, art-line) обновляются скриптом
+и идемпотентно. Остальные пока копируются в `custom.css` вручную — если начнёте их править
+часто, сделайте такой же `sync_*.sh` (шаблон — любой из четырёх).
+
+## 13. Переопределения шаблона
+
+Исходники в `templates-override/helix/com_content/`, на сайте — в
+`templates/shaper_helixultimate/html/com_content/`.
+
+| Файл | Что определяет | Чем включается |
+|---|---|---|
+| `article/default.php` | карточка статьи, кнопка «Назад в категорию» | все материалы |
+| `categories/default.php` | плитки категорий (`.ccard__*`) | пункт меню «Список категорий» |
+| `category/blog.php` | обычный блог категории | «Блог категории» |
+| `category/blog_origins.php` | витрина происхождений (`.origins-blog`) | маркер `origins-page` в «Метках метаданных» |
+| `category/blog_perks.php` | карточки перков (`.perks-blog`, `.perk-card-*`) | макет `Perks` в пункте меню; колонки — Page Class `cols-3`/`cols-4` |
+| `category/blog_showcase.php` | витрина карточек (`.card`) | Page Class `vitrina` |
+| `_back_to_parent.php` | кнопка «Назад в категорию» на страницах категорий | категории второго уровня и глубже |
+
+## 14. Плагин токенов `plg_content_f2d20`
+
+Заменяет в тексте на выводе, ничего не записывая в статью:
+
+| Токен | Во что превращается |
+|---|---|
+| `{/CD}` | иконка боевого кубика `/images/CD.png` |
+| `{Тихое}`, `«Тихое»`, `“Тихое”` | «Тихое» с всплывающей подсказкой (`.dotted-tooltip`) |
+
+- Словарь — `plugins-src/f2d20/terms.json`, собирается `tools/build_terms.py`; отчёт —
+  `docs/rereplacer-terms.md`. Правка словаря меняет подсказки во всех статьях сразу.
+- Выкладка и включение: `tools/deploy_plugin.sh` (залить, зарегистрировать, сбросить кэш).
+- CSS подсказок уже в шаблоне. Отключение плагина возвращает статьи к исходному виду —
+  поэтому токены безопасны.
+- В планах (согласовано, не реализовано): `build_catalog_index.py` — индекс предметов
+  со склонениями, ТЗ в `docs/tz-token-index.md`.
+
+## 15. Данные: откуда берутся и где правятся
+
+1. **Companion-репозиторий** (`config.json → repo_dir` или env `F2D20_REPO`,
+   `rpg-companios/Fallout-2d20-companion`): `modules/fallout/data/…` + i18n `ru-RU`.
+   Основной источник чисел и структуры для каталога. Данные переносятся **1:1**: секции
+   и таблицы рисуются только те, что есть в источнике.
+2. **`datacache/`** — локальные копии переводов и карт соответствий (`articles-map.json`,
+   `food-map.json`, `bestiary-map.json`, `sppb_all.jsonl.gz`, `news-old.json`, …).
+   Нужны, чтобы не тянуть тяжёлые дампы заново и когда клон недоступен.
+3. **`overrides/*.json`** — ручная правка данных конкретного предмета (например,
+   `leatherArmor.json`, `x01.json`, `weapons-dump.json`). Правило: override — только когда
+   в источнике нет данных или там ошибка; правка видна в файле, а не «зашита» в генератор.
+4. **Старый сайт** — тексты, картинки, названия. Текст переносим, вёрстку — нет.
+
+## 16. Документы в `docs/`
+
+| Файл | Про что |
+|---|---|
+| `standard.md` | стандарт каталога (броня, силовая броня, оружие), эталоны страниц |
+| `origins-layout-rules.md` | правила шаблонизации страницы происхождения (346 строк, утверждённый вид) |
+| `sppb-convert.md` | конвертер SPPB → чистый HTML и студия |
+| `section-status.md` | состояние разделов, найденные ловушки (SPPB, SEF, кэш) |
+| `art-line.md` | линии в тексте: классы, как включить/отменить |
+| `comments-plan.md` | варианты системы комментариев (Remark42 / своя Go+SQLite / giscus) |
+| `old-site-audit.md` | инвентаризация старого сайта: что осталось вернуть |
+| `tz-token-index.md` | ТЗ на индекс предметов и склонений (в планах) |
+| `rereplacer-terms.md` | таблица «термин → куда ведёт подсказка» |
+| `deploy-ssh.md` | доступ к серверу, деплой |
+
+## 17. Чего не делать
+
+- Не включать SPPB и не заводить SPPB-страницы. Тексты — только в материалах.
+- Не запускать `hidden_menu_articles.php` и `menu_sync.php`: первое — отменённое решение,
+  второе владелец отклонил (ждём готовое расширение вроде OSContent).
+- Не переписывать меню, категории и адреса без согласования; не «улучшать» навигацию.
+- Не переносить перки и пять SPPB-страниц — по ним решение: не переносить.
+- 21 статью, чей текст живёт только в SPPB, переносить **по одной** и проверять каждую.
+- Не хранить картинки в статьях как файлы «на будущее»: тексты ссылаются на `/images/…`,
+  а сами файлы живут отдельно.
