@@ -300,6 +300,7 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
 | `mk_header_module.php` | — | создать/обновить модуль «Header» (баннер, позиция `title`) и место в раскладке Helix |
 | `dump_sef_map.php` / `dump_articles_map.php` | — | карты «алиас/ид → SEF-путь» и «(catid, alias) → id»; нужны, потому что API ищет по alias, а ссылки живут в SEF |
 | `dump_old_articles.php` / `dump_old_aliases.php` / `dump_old_cats.php` / `dump_old_menu.php` | — | выгрузки **старого** сайта (статьи, алиасы, категории, пункты меню) |
+| `_articles_bulk.php` | `<json> <site_root> [--dry]` | создать/обновить пачку материалов из одного JSON (`catid`, `state`, `items[{title,alias,body}]`), идемпотентно по alias+catid, asset-записи создаёт сам |
 | `cd_tokens.php` | `<site_root> [--apply]` | найти в текстах «БК» / «Б.К.» и заменить на иконку кубика `{/CD}`; по умолчанию только показывает контексты, определение термина «(БК)» не трогает |
 | `hidden_menu_articles.php` | `<site_root>` | скрытое меню для SEF-адресов статей. **Решение отменено владельцем — не запускать** |
 
@@ -336,6 +337,7 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
 | `build_settler_origins.py`, `build_viper_origin.py`, `build_courier_origin.py`, `build_followers_origin.py` | пакетные/частные варианты происхождений |
 | `build_power_armor_old.py` | силовая броня по старому образцу |
 | `build_food_articles.py` | раздел «Еда» из старого сайта (карта `datacache/food-map.json`) |
+| `build_drinks.py` | раздел «Напитки» из companion-репозитория (данные 1:1, без выдуманных текстов): `out/drinks/*.html` + `manifest.json` |
 | `build_bestiary.py` | бестиарий: SPPB-страницы существ → разметка каталога |
 | `build_home_page.py` | главная: `.home-map`, девять блоков по три |
 | `build_rules_pages.py` | страницы правил **в формате SPPB** (историческое; словарь текстов `PAGES`) |
