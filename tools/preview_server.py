@@ -62,19 +62,22 @@ code{background:#efe8db;padding:1px 5px;border-radius:4px}
 <ul>%s</ul></body></html>""" % ''.join(rows)
 
 
-FIRST = OUT / 'preview-drinks.html'          # что открывать на «/»
+GALLERY = OUT / 'shots' / 'index.html'       # на «/» — скриншоты, если они есть
+FIRST = OUT / 'preview-drinks.html'          # иначе — собранная страница
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        # панель превью открывает корень: сразу показываем собранную страницу,
-        # а не список файлов; список — на /previews
-        if self.path == '/' and FIRST.exists():
-            self.send_response(302)
-            self.send_header('Location', '/out/' + FIRST.name)
-            self.send_header('Content-Length', '0')
-            self.end_headers()
-            return
+        # панель превью открывает корень: если собраны скриншоты — показываем их,
+        # иначе собранную страницу; список превью — /previews
+        if self.path == '/':
+            target = GALLERY if GALLERY.exists() else FIRST
+            if target.exists():
+                self.send_response(302)
+                self.send_header('Location', '/' + target.relative_to(ROOT).as_posix())
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
         if self.path in ('/previews', '/index.html'):
             body = index_html().encode('utf-8')
             self.send_response(200)

@@ -43,6 +43,8 @@
   при появлении файла `image` в `overrides/drinks.json` подставляется `<img>`.
 - Классы: `.drink-head`, `.drink-stats` (метки переносятся), `.img-slot`
   в `assets/catalog.css`.
+- Как это выглядит: `docs/shots/drinks-7x4.png` (десктоп 1280 px, «Нюка-Кола»
+  и «Пиво»). Скриншоты пересобираются `node tools/shot_pages.js`.
 
 ## 2. Терминология
 
