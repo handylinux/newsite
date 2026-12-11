@@ -222,7 +222,117 @@ def search_files(name: str) -> list[dict]:
     return out
 
 
+# Приоритет владельца: классика (Fallout 1, 2) → Fallout 4 → New Vegas → Fallout 3 → 76.
+# Для каждой игры на вики своя страница предмета: «Jet (Fallout 2)», «Med-X (Fallout 4)» …
+GAME_PRIORITY = (
+    ('FO1', '(Fallout)'),
+    ('FO2', '(Fallout 2)'),
+    ('FO4', '(Fallout 4)'),
+    ('FNV', '(Fallout: New Vegas)'),
+    ('FO3', '(Fallout 3)'),
+    ('FO76', '(Fallout 76)'),
+)
 GAME_PREFIXES = ('FO76 ', 'FO4 ', 'FO3 ', 'FNV ', 'Fallout4 ', 'Fallout76 ', 'Fallout3 ', 'FO2 ', '')
+
+
+def infobox_image(page: str, expect: str = '') -> dict | None:
+    """Иконка из инфобокса страницы: параметр `image =` в викитексте.
+
+    Именно там лежит картинка предмета для конкретной игры («Chem jet.png» для
+    классического Винта, «FO4 Jet.png» для Fallout 4). pageimages для старых
+    страниц отдаёт скриншот локации, поэтому берём викитекст.
+    """
+    try:
+        d = api({'action': 'parse', 'page': page, 'prop': 'wikitext', 'section': 0})
+        text = d['parse']['wikitext']['*']
+    except Exception:
+        return None
+    m = re.search(r'\|\s*image\d*\s*=\s*([^\n|]+)', text)
+    if not m:
+        return None
+    name = m.group(1).strip()
+    name = re.sub(r'^\[\[', '', name)
+    name = re.sub(r'^(File|Image):', '', name, flags=re.I)
+    name = re.sub(r'\]\]', '', name).split('|')[0].strip()
+    if not name:
+        return None
+    title = f'File:{name}'
+    try:
+        info = api({'action': 'query', 'titles': title, 'prop': 'imageinfo',
+                    'iiprop': 'url|size|mime'})
+    except Exception:
+        return None
+    for p in info.get('query', {}).get('pages', {}).values():
+        ii = (p.get('imageinfo') or [{}])[0]
+        if ii.get('url'):
+            if expect and not name_matches(title, expect):
+                return None      # вики подставила иконку «родителя» — не берём
+            return {'title': title, 'url': ii['url'], 'w': ii.get('width', 0),
+                    'h': ii.get('height', 0), 'mime': ii.get('mime', '')}
+    return None
+
+
+def name_matches(file_title: str, expect: str) -> bool:
+    """В имени файла есть все значимые слова предмета.
+
+    «Orange Mentats» требует и orange, и mentats: иначе на вики прилетает иконка
+    обычных ментатов, и все варианты выглядят одинаково.
+    """
+    stem = norm(Path(file_title).stem)
+    words = [w for w in re.split(r'[^a-zA-Z0-9]+', expect.lower()) if len(w) >= 3]
+    if not words:
+        return True
+    if len(words) == 1:
+        return words[0] in stem or stem in words[0] or stem.startswith(words[0][:max(4, len(words[0]) - 2)])
+    return all(w in stem for w in words)
+
+
+def page_image(page: str, expect: str = '') -> dict | None:
+    """Главная картинка страницы предмета (в инфобоксе — иконка этой игры)."""
+    try:
+        d = api({'action': 'query', 'titles': page, 'prop': 'pageimages',
+                 'piprop': 'original|thumbnail', 'pithumbsize': 400, 'redirects': 1})
+    except Exception:
+        return None
+    for p in d.get('query', {}).get('pages', {}).values():
+        if 'missing' in p:
+            continue
+        src = (p.get('original') or {}).get('source') or (p.get('thumbnail') or {}).get('source')
+        if src:
+            if expect and not name_matches(urllib.parse.unquote(src.rsplit('/', 1)[-1]), expect):
+                return None
+            return {'title': f"{p['title']} (инфобокс)", 'url': src, 'w': 0, 'h': 0, 'mime': 'image/png'}
+    return None
+
+
+def page_exists(titles: list[str]) -> dict:
+    """Какие страницы существуют: {заголовок: True}."""
+    out = {}
+    for chunk in (titles[i:i + 45] for i in range(0, len(titles), 45)):
+        try:
+            d = api({'action': 'query', 'titles': '|'.join(chunk), 'redirects': 1})
+        except Exception:
+            continue
+        for p in d.get('query', {}).get('pages', {}).values():
+            if 'missing' not in p:
+                out[p['title']] = True
+    return out
+
+
+def by_game(name: str) -> tuple[str, dict] | None:
+    """Первая (по приоритету игр) страница предмета с картинкой."""
+    variants = {name, name.replace('-', ' '), name.replace('-', '')}
+    candidates = []
+    for game, suffix in GAME_PRIORITY:
+        for v in variants:
+            candidates.append((game, f'{v} {suffix}'))
+    existing = page_exists([t for _, t in candidates])
+    for game, title in candidates:
+        if title in existing:
+            img = infobox_image(title, name) or page_image(title, name)
+            if img:
+                return game, img
+    return None
 
 
 def probe_files(name: str) -> list[dict]:
@@ -273,6 +383,10 @@ def to_card(raw: bytes, size: int = SIZE) -> bytes:
     """Квадрат с прозрачным фоном, вписанный по длинной стороне; webp."""
     im = Image.open(io.BytesIO(raw)).convert('RGBA')
     im.thumbnail((size, size), Image.LANCZOS)
+    # Классические иконки крошечные (40–80 px) — слегка поднимаем, но без фанатизма.
+    if min(im.size) < 96:
+        k = min(2.5, 160 / min(im.size))
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
     canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     canvas.paste(im, ((size - im.width) // 2, (size - im.height) // 2), im)
     buf = io.BytesIO()
@@ -354,7 +468,14 @@ def main() -> None:
                             return f
                     return None
 
-                chosen = pick(probe_files(name_en))
+                chosen = None
+                got = by_game(name_en)
+                if got:
+                    game, img = got
+                    chosen = img
+                    row['page'] = f'{name_en} {dict(GAME_PRIORITY)[game]}'
+                if chosen is None:
+                    chosen = pick(probe_files(name_en))
                 if chosen is None:
                     chosen = pick(files)
                 if chosen is None:
