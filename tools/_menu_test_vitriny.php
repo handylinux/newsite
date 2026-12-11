@@ -40,36 +40,10 @@ $comp = (int) ($m->query("SELECT extension_id FROM {$p}extensions
 // 3. пункты
 $items = [
     [
-        'title'  => 'Тест: витрина 3 столбца, компакт',
-        'alias'  => 'vitrina-3-kompakt',
+        'title'  => 'Тест: витрина 3 столбца',
+        'alias'  => 'vitrina-3',
         'params' => [
-            'pageclass_sfx'      => 'vitrina vitrina-3 vitrina-compact',
-            'num_lead'           => '0',
-            'num_intro_articles' => '0',
-            'num_links'          => '0',
-            'show_pagination'    => '0',
-            'show_page_heading'  => '0',
-            'show_category_title' => '1',
-        ],
-    ],
-    [
-        'title'  => 'Тест: витрина 3 столбца, карточка 274',
-        'alias'  => 'vitrina-3-274',
-        'params' => [
-            'pageclass_sfx'      => 'vitrina vitrina-3 vitrina-w274',
-            'num_lead'           => '0',
-            'num_intro_articles' => '0',
-            'num_links'          => '0',
-            'show_pagination'    => '0',
-            'show_page_heading'  => '0',
-            'show_category_title' => '1',
-        ],
-    ],
-    [
-        'title'  => 'Тест: витрина 3 столбца, карточка 274, зазор 20',
-        'alias'  => 'vitrina-3-274-g20',
-        'params' => [
-            'pageclass_sfx'      => 'vitrina vitrina-3 vitrina-w274 vitrina-g20',
+            'pageclass_sfx'      => 'vitrina vitrina-3',
             'num_lead'           => '0',
             'num_intro_articles' => '0',
             'num_links'          => '0',
@@ -92,6 +66,16 @@ $items = [
         ],
     ],
 ];
+
+// варианты, которые больше не нужны: в корзину (published = -2)
+$trash = ['vitrina-3-kompakt', 'vitrina-3-274', 'vitrina-3-274-g20'];
+foreach ($trash as $al) {
+    $al = $m->real_escape_string($al);
+    if (!$dry) {
+        $m->query("UPDATE {$p}menu SET published = -2 WHERE menutype = '$menuType' AND alias = '$al' AND published <> -2");
+        if ($m->affected_rows) { echo "в корзину: $al\n"; }
+    }
+}
 
 foreach ($items as $it) {
     $alias = $m->real_escape_string($it['alias']);
