@@ -15,6 +15,12 @@
     .vitrina-4 .v-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Бокс под картинку пропорционален ширине карточки (65%), а не зашит в 230 px:
+   при 3 столбцах картинка ~232 px, при 4 — ~178 px, при 2 — ~355 px. */
+.vitrina .v-card__media { flex: 0 0 auto; min-height: 0; height: auto; width: 100%; aspect-ratio: 1 / .65; }
+.vitrina .v-card__media a { height: 100%; }
+.vitrina .v-card__img { max-height: 100%; }
+
 @media (min-width: 992px) {
     .vitrina-2 .v-grid { grid-template-columns: repeat(2, 1fr); }
     .vitrina-3 .v-grid { grid-template-columns: repeat(3, 1fr); }
