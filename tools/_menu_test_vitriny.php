@@ -53,6 +53,19 @@ $items = [
         ],
     ],
     [
+        'title'  => 'Тест: витрина 3 столбца, карточка 274',
+        'alias'  => 'vitrina-3-274',
+        'params' => [
+            'pageclass_sfx'      => 'vitrina vitrina-3 vitrina-w274',
+            'num_lead'           => '0',
+            'num_intro_articles' => '0',
+            'num_links'          => '0',
+            'show_pagination'    => '0',
+            'show_page_heading'  => '0',
+            'show_category_title' => '1',
+        ],
+    ],
+    [
         'title'  => 'Тест: витрина 4 столбца',
         'alias'  => 'vitrina-4',
         'params' => [
@@ -100,4 +113,4 @@ if (!$dry) {
     }
     echo "кэш очищен\n";
 }
-echo "ссылки: /vitrina-3-kompakt , /vitrina-4\n";
+echo "ссылки: /vitrina-3-kompakt , /vitrina-3-274 , /vitrina-4\n";

@@ -21,6 +21,17 @@
     .vitrina-4 .v-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* фиксированная карточка 274 px: 3 столбца, узкие промежутки, сетка по центру
+   (вариант владельца: карточка как в 4-колоночной витрине, но столбцов три) */
+@media (min-width: 992px) {
+    .vitrina-w274 .v-grid {
+        grid-template-columns: repeat(3, 274px);
+        justify-content: center;
+        column-gap: .6rem;
+        row-gap: 1.6rem;
+    }
+}
+
 /* компактная карточка: тест «мелких» карточек */
 .vitrina-compact { --v-img-box: 160px; --v-img-max: 160px; }
 .vitrina-compact .v-grid { gap: 1.6rem .8rem; }
