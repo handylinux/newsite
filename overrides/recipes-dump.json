@@ -1,0 +1,9120 @@
+{
+ "schema": "f2d20.recipes/v1",
+ "source": {
+  "companion": "modules/fallout/data/recipes (rpg-companios/Fallout-2d20-companion)",
+  "names": "modules/fallout/i18n/ru-RU/data",
+  "book": "Основная книга правил RC1.1, стр. 151–173 (загруженный фрагмент — глава РАСХОДНИКИ)",
+  "book_status": "в загруженном фрагменте таблиц рецептов нет — сверка с книгой не выполнена"
+ },
+ "rules": {
+  "attribute": "ИНТ",
+  "attribute_note": "книга атрибут не закрепляет (воля ГМ); companion по умолчанию ИНТ",
+  "time_minutes": 60,
+  "time_station_minutes": 20,
+  "time_station_categories": [
+   "food",
+   "drinks"
+  ],
+  "complication_extra_minutes": 30,
+  "station_complication_extra_minutes": 10,
+  "fail_burns_materials": {
+   "ammo": {
+    "failBurnsMaterialsSkills": [
+     "EXPLOSIVES"
+    ]
+   },
+   "weapons": {
+    "failBurnsMaterialsSkills": []
+   },
+   "armor": {
+    "failBurnsMaterialsSkills": []
+   },
+   "chems": {
+    "failBurnsMaterialsSkills": [
+     "SCIENCE"
+    ]
+   },
+   "drinks": {
+    "failBurnsMaterialsSkills": [
+     "SURVIVAL"
+    ]
+   },
+   "explosives": {
+    "failBurnsMaterialsSkills": [
+     "EXPLOSIVES"
+    ]
+   },
+   "food": {
+    "failBurnsMaterialsSkills": [
+     "SURVIVAL"
+    ]
+   }
+  }
+ },
+ "categories": [
+  {
+   "key": "food",
+   "title_ru": "Еда",
+   "count": 27
+  },
+  {
+   "key": "drinks",
+   "title_ru": "Напитки",
+   "count": 8
+  },
+  {
+   "key": "chems",
+   "title_ru": "Препараты",
+   "count": 21
+  },
+  {
+   "key": "explosives",
+   "title_ru": "Взрывчатка",
+   "count": 9
+  },
+  {
+   "key": "ammo",
+   "title_ru": "Боеприпасы",
+   "count": 28
+  },
+  {
+   "key": "weapons",
+   "title_ru": "Модификации оружия",
+   "count": 164
+  },
+  {
+   "key": "armor",
+   "title_ru": "Модификации брони и одежды",
+   "count": 44
+  }
+ ],
+ "recipes": [
+  {
+   "id": "food_grilled_bloatfly",
+   "category": "food",
+   "name_ru": "Печёный дутень",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_bloatfly_meat",
+     "name_ru": "Мясо Дутня",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_bloodbug_steak",
+   "category": "food",
+   "name_ru": "Стейк из гнуса",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_bloodbug_meat",
+     "name_ru": "Мясо гнуса",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_cooked_softshell_mirelurk",
+   "category": "food",
+   "name_ru": "Приготовленный болотник с мягким панцирем",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_softshell_mirelurk_meat",
+     "name_ru": "Мясо болотника с мягким панцерем",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_crispy_squirrel_bits",
+   "category": "food",
+   "name_ru": "Хрустящие кусочки белки",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_squirrel_bits",
+     "name_ru": "Кусочки белки",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_deathclaw_omelette",
+   "category": "food",
+   "name_ru": "Омлет из яиц когтя смерти",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_blood_pack",
+     "name_ru": "Пакет крови",
+     "count": 1
+    },
+    {
+     "itemId": "food_deathclaw_egg",
+     "name_ru": "Яйцо Когтя смерти",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_deathclaw_steak",
+   "category": "food",
+   "name_ru": "Стейк из когтя смерти",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_deathclaw_meat",
+     "name_ru": "Мясо Когтя смерти",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_grilled_radroach",
+   "category": "food",
+   "name_ru": "Радтаракан Гриль",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_radroach_meat",
+     "name_ru": "Мясо Радтаракана",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_grilled_radstag",
+   "category": "food",
+   "name_ru": "Радолень гриль",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_radstag_meat",
+     "name_ru": "Мясо Радоленя",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_iguana_on_a_stick",
+   "category": "food",
+   "name_ru": "Игуана на палочке",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_iguana_bits",
+     "name_ru": "Кусочки игуаны",
+     "count": 1
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_iguana_stew",
+   "category": "food",
+   "name_ru": "Кусочки игуаны",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_carrot",
+     "name_ru": "Морковь",
+     "count": 1
+    },
+    {
+     "itemId": "food_iguana_bits",
+     "name_ru": "Кусочки игуаны",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_mirelurk_cake",
+   "category": "food",
+   "name_ru": "Пирог из болотника",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_mirelurk_egg",
+     "name_ru": "Яйцо Болотника",
+     "count": 1
+    },
+    {
+     "itemId": "food_mirelurk_meat",
+     "name_ru": "Мясо Болотника",
+     "count": 1
+    },
+    {
+     "itemId": "food_razorgrain",
+     "name_ru": "Бритвозлак",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_mirelurk_egg_omelette",
+   "category": "food",
+   "name_ru": "Омлет из яиц болотника",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_mirelurk_egg",
+     "name_ru": "Яйцо Болотника",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_mirelurk_queen_steak",
+   "category": "food",
+   "name_ru": "Стейк из матки болотников",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_mirelurk_queen_meat",
+     "name_ru": "Мясо матки болотников",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_mole_rat_chops",
+   "category": "food",
+   "name_ru": "Отбивные из кротокрыса",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_mole_rat_meat",
+     "name_ru": "Мясо кротокрыса",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_mutant_hound_ribs",
+   "category": "food",
+   "name_ru": "Рёбрышки гончей мутанта",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_mutant_hound_meat",
+     "name_ru": "Мясо гончей мутанта",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_dog_chops",
+   "category": "food",
+   "name_ru": "Отбивные из собачатины",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_dog_meat",
+     "name_ru": "Собачатина",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_noodle_bowl",
+   "category": "food",
+   "name_ru": "Миска лапши",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_razorgrain",
+     "name_ru": "Бритвозлак",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_radscorpion_egg_omelette",
+   "category": "food",
+   "name_ru": "Омлет из яиц радскорпиона",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_radscorpion_egg",
+     "name_ru": "Яйцо Радскорпиона",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_radscorpion_steak",
+   "category": "food",
+   "name_ru": "Стейк из радскорпиона",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_radscorpion_meat",
+     "name_ru": "Мясо Радскорпиона",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_radstag_stew",
+   "category": "food",
+   "name_ru": "Рагу из радоленя",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_vodka",
+     "name_ru": "Водка",
+     "count": 1
+    },
+    {
+     "itemId": "food_gourd",
+     "name_ru": "Тыква",
+     "count": 1
+    },
+    {
+     "itemId": "food_radstag_meat",
+     "name_ru": "Мясо Радоленя",
+     "count": 1
+    },
+    {
+     "itemId": "food_silt_bean",
+     "name_ru": "Илофасоль",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_ribeye_steak",
+   "category": "food",
+   "name_ru": "Стейк рибай",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_brahmin_meat",
+     "name_ru": "Мясо Брамина",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_roasted_mirelurk_meat",
+   "category": "food",
+   "name_ru": "Печёное мясо болотника",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_mirelurk_meat",
+     "name_ru": "Мясо Болотника",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_squirrel_on_a_stick",
+   "category": "food",
+   "name_ru": "Шашлык из белки",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_squirrel_bits",
+     "name_ru": "Кусочки белки",
+     "count": 1
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_stingwing_fillet",
+   "category": "food",
+   "name_ru": "Филе жалокрыла",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_stingwing_meat",
+     "name_ru": "Мясо жалокрыла",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_vegetable_soup",
+   "category": "food",
+   "name_ru": "Овощной суп",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_carrot",
+     "name_ru": "Морковь",
+     "count": 1
+    },
+    {
+     "itemId": "food_tato",
+     "name_ru": "Тошка",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_yao_guai_ribs",
+   "category": "food",
+   "name_ru": "Рёбрышки Яо-Гуая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_yao_guai_meat",
+     "name_ru": "Мясо Яо Гуая",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "food_yao_guai_roast",
+   "category": "food",
+   "name_ru": "Жаркое из Яо-Гуая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_carrot",
+     "name_ru": "Морковь",
+     "count": 1
+    },
+    {
+     "itemId": "food_tato",
+     "name_ru": "Тошка",
+     "count": 1
+    },
+    {
+     "itemId": "food_yao_guai_meat",
+     "name_ru": "Мясо Яо Гуая",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_glowing_blood_pack",
+   "category": "drinks",
+   "name_ru": "Светящийся пакет крови",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_blood_pack",
+     "name_ru": "Пакет крови",
+     "count": 1
+    },
+    {
+     "itemId": "drink_irradiated_blood",
+     "name_ru": "Облучённая кровь",
+     "count": 1
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_refreshing_beverage",
+   "category": "drinks",
+   "name_ru": "Освежающий напиток",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_radaway",
+     "name_ru": "Антирадин",
+     "count": 2
+    },
+    {
+     "itemId": "chem_stimpak",
+     "name_ru": "Стимулятор",
+     "count": 1
+    },
+    {
+     "itemId": "drink_blood_pack",
+     "name_ru": "Пакет крови",
+     "count": 1
+    },
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 2
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_dirty_wastelander",
+   "category": "drinks",
+   "name_ru": "Грязный обитатель Пустоши",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_nuka_cola",
+     "name_ru": "Нюка-Кола",
+     "count": 1
+    },
+    {
+     "itemId": "drink_whiskey",
+     "name_ru": "Виски",
+     "count": 2
+    },
+    {
+     "itemId": "food_mutfruit",
+     "name_ru": "Мутафрукт",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_purified_water",
+   "category": "drinks",
+   "name_ru": "Очищенная вода",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_melon_juice",
+   "category": "drinks",
+   "name_ru": "Дынный сок",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_melon",
+     "name_ru": "Дыня",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_mutfruit_juice",
+   "category": "drinks",
+   "name_ru": "Сок из мутафрукта",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_mutfruit",
+     "name_ru": "Мутафрукт",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_tarberry_juice",
+   "category": "drinks",
+   "name_ru": "Сок из смоляники",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_tarberry",
+     "name_ru": "Смоляника",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "drink_potato_juice",
+   "category": "drinks",
+   "name_ru": "Картофельный сок",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_tato",
+     "name_ru": "Тошка",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SURVIVAL",
+    "skill_ru": "ВЫЖИВАНИЕ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_antibiotics",
+   "category": "chems",
+   "name_ru": "Антибиотики",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_stimpak",
+     "name_ru": "Стимулятор",
+     "count": 3
+    },
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 2
+    },
+    {
+     "itemId": "food_glowing_fungus",
+     "name_ru": "Светящийся гриб",
+     "count": 3
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "chemist",
+      "name_ru": "ХИМИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "chem_mentats_berry",
+   "category": "chems",
+   "name_ru": "Ягодные ментаты",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_mentats",
+     "name_ru": "Ментаты",
+     "count": 1
+    },
+    {
+     "itemId": "food_tarberry",
+     "name_ru": "Смоляника",
+     "count": 2
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_buffjet",
+   "category": "chems",
+   "name_ru": "Баффвинт",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_buffout",
+     "name_ru": "Баффаут",
+     "count": 1
+    },
+    {
+     "itemId": "chem_jet",
+     "name_ru": "Винт",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_bufftats",
+   "category": "chems",
+   "name_ru": "Баффтаты",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_buffout",
+     "name_ru": "Баффаут",
+     "count": 1
+    },
+    {
+     "itemId": "chem_mentats",
+     "name_ru": "Ментаты",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_radaway_diluted",
+   "category": "chems",
+   "name_ru": "Антирадин (разбавленный)",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_radaway",
+     "name_ru": "Антирадин",
+     "count": 1
+    },
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_rad_x_diluted",
+   "category": "chems",
+   "name_ru": "Рад-икс (разбавленный)",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_rad_x",
+     "name_ru": "Рад-икс",
+     "count": 1
+    },
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_stimpak_diluted",
+   "category": "chems",
+   "name_ru": "Стимулятор (разбавленный)",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_stimpak",
+     "name_ru": "Стимулятор",
+     "count": 1
+    },
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_fury",
+   "category": "chems",
+   "name_ru": "Фьюри",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "ammo_syringe_berserk",
+     "name_ru": "Берсерк",
+     "count": 1
+    },
+    {
+     "itemId": "chem_buffout",
+     "name_ru": "Баффаут",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "chemist",
+      "name_ru": "ХИМИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "chem_mentats_grape",
+   "category": "chems",
+   "name_ru": "Виноградные ментаты",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_mentats",
+     "name_ru": "Ментаты",
+     "count": 1
+    },
+    {
+     "itemId": "drink_whiskey",
+     "name_ru": "Виски",
+     "count": 1
+    },
+    {
+     "itemId": "food_hubflower",
+     "name_ru": "Центроцвет",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_jet",
+   "category": "chems",
+   "name_ru": "Винт",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_jet_fuel",
+   "category": "chems",
+   "name_ru": "Винтовое топливо",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "ammo_flamer_fuel",
+     "name_ru": "Топливо для огнемета",
+     "count": 5
+    },
+    {
+     "itemId": "chem_jet",
+     "name_ru": "Винт",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "chemist",
+      "name_ru": "ХИМИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "chem_mentats",
+   "category": "chems",
+   "name_ru": "Ментаты",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "food_brain_fungus",
+     "name_ru": "Мозговой гриб",
+     "count": 2
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_mentats_orange",
+   "category": "chems",
+   "name_ru": "Оранжевые ментаты",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_mentats",
+     "name_ru": "Ментаты",
+     "count": 1
+    },
+    {
+     "itemId": "food_carrot",
+     "name_ru": "Морковь",
+     "count": 3
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_overdrive",
+   "category": "chems",
+   "name_ru": "Овердрайв",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_psycho",
+     "name_ru": "Психо",
+     "count": 1
+    },
+    {
+     "itemId": "drink_nuka_cola",
+     "name_ru": "Нюка-Кола",
+     "count": 1
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "chemist",
+      "name_ru": "ХИМИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "chem_psycho",
+   "category": "chems",
+   "name_ru": "Психо",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_stimpak",
+     "name_ru": "Стимулятор",
+     "count": 1
+    },
+    {
+     "itemId": "food_hubflower",
+     "name_ru": "Центроцвет",
+     "count": 2
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_psycho_jet",
+   "category": "chems",
+   "name_ru": "Психо-винт",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_jet",
+     "name_ru": "Винт",
+     "count": 1
+    },
+    {
+     "itemId": "chem_psycho",
+     "name_ru": "Психо",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_psychobuff",
+   "category": "chems",
+   "name_ru": "Психобафф",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_buffout",
+     "name_ru": "Баффаут",
+     "count": 1
+    },
+    {
+     "itemId": "chem_psycho",
+     "name_ru": "Психо",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_radaway",
+   "category": "chems",
+   "name_ru": "Антирадин",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_glowing_fungus",
+     "name_ru": "Светящийся гриб",
+     "count": 3
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_skeeto_spit",
+   "category": "chems",
+   "name_ru": "Слюна кровокрыса",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "blood_sac",
+     "name_ru": "Кровяной мешок",
+     "count": 1
+    },
+    {
+     "itemId": "food_bloodleaf",
+     "name_ru": "Кроволист",
+     "count": 1
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_stimpak",
+   "category": "chems",
+   "name_ru": "Стимулятор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "antiseptic",
+     "name_ru": "Антисептик",
+     "count": 2
+    },
+    {
+     "itemId": "drink_blood_pack",
+     "name_ru": "Пакет крови",
+     "count": 1
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "chem_ultra_jet",
+   "category": "chems",
+   "name_ru": "Ультра-винт",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_jet",
+     "name_ru": "Винт",
+     "count": 1
+    },
+    {
+     "itemId": "food_bloodleaf",
+     "name_ru": "Кроволист",
+     "count": 1
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "chemist",
+      "name_ru": "ХИМИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_baseball_grenade",
+   "category": "explosives",
+   "name_ru": "Бейсбольная граната",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_frag_grenade",
+   "category": "explosives",
+   "name_ru": "Осколочная граната",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_molotov",
+   "category": "explosives",
+   "name_ru": "Коктейль Молотова",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "weapon_plasma_grenade",
+   "category": "explosives",
+   "name_ru": "Плазменная граната",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_pulse_grenade",
+   "category": "explosives",
+   "name_ru": "Импульсная граната",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_bottlecap_mine",
+   "category": "explosives",
+   "name_ru": "Крышкомина",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_frag_mine",
+   "category": "explosives",
+   "name_ru": "Осколочная мина",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_plasma_mine",
+   "category": "explosives",
+   "name_ru": "Плазменная мина",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon_pulse_mine",
+   "category": "explosives",
+   "name_ru": "Pulse Mine",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "EXPLOSIVES",
+    "skill_ru": "ВЗРЫВЧАТКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "demolitionExpert",
+      "name_ru": "ЭКСПЕРТ ПОДРЫВНИК",
+      "rank": 1
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_38",
+   "category": "ammo",
+   "name_ru": "Патрон .38",
+   "output": {
+    "base": 10,
+    "cd": 5
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_10mm",
+   "category": "ammo",
+   "name_ru": "Патрон 10-мм",
+   "output": {
+    "base": 8,
+    "cd": 4
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_308",
+   "category": "ammo",
+   "name_ru": "Патрон .308",
+   "output": {
+    "base": 6,
+    "cd": 3
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_flare",
+   "category": "ammo",
+   "name_ru": "Сигнальная ракета",
+   "output": {
+    "base": 2,
+    "cd": 1
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_shotgun_shell",
+   "category": "ammo",
+   "name_ru": "Патроны для дробовика",
+   "output": {
+    "base": 6,
+    "cd": 3
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_45",
+   "category": "ammo",
+   "name_ru": "Патрон .45",
+   "output": {
+    "base": 8,
+    "cd": 4
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_flamer_fuel",
+   "category": "ammo",
+   "name_ru": "Топливо для огнемета",
+   "output": {
+    "base": 12,
+    "cd": 6
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_energy_cell",
+   "category": "ammo",
+   "name_ru": "Энергоячейка",
+   "output": {
+    "base": 14,
+    "cd": 7
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_gamma_round",
+   "category": "ammo",
+   "name_ru": "Гамма-патроны",
+   "output": {
+    "base": 4,
+    "cd": 2
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_railway_spike",
+   "category": "ammo",
+   "name_ru": "Железнодорожный костыль",
+   "output": {
+    "base": 6,
+    "cd": 3
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_syringe",
+   "category": "ammo",
+   "name_ru": "Шприц",
+   "output": {
+    "base": 4,
+    "cd": 2
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_44_magnum",
+   "category": "ammo",
+   "name_ru": "Патрон .44 Магнум",
+   "output": {
+    "base": 4,
+    "cd": 2
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_50_cal",
+   "category": "ammo",
+   "name_ru": "Патрон .50",
+   "output": {
+    "base": 4,
+    "cd": 2
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_5_56mm",
+   "category": "ammo",
+   "name_ru": "Патрон 5.56 мм",
+   "output": {
+    "base": 8,
+    "cd": 4
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_5mm",
+   "category": "ammo",
+   "name_ru": "Патрон 5 мм",
+   "output": {
+    "base": 12,
+    "cd": 6
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_fusion_core",
+   "category": "ammo",
+   "name_ru": "Ядерный блок",
+   "output": {
+    "base": 1
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_missile",
+   "category": "ammo",
+   "name_ru": "Ракета",
+   "output": {
+    "base": 2,
+    "cd": 1
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_plasma_cartridge",
+   "category": "ammo",
+   "name_ru": "Плазменный картридж",
+   "output": {
+    "base": 10,
+    "cd": 5
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_2mm_ec",
+   "category": "ammo",
+   "name_ru": "Патрон 2 мм ЭК",
+   "output": {
+    "base": 6,
+    "cd": 3
+   },
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "ammosmith",
+      "name_ru": "ПАТРОНЩИК",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "ammo_syringe_berserk",
+   "category": "ammo",
+   "name_ru": "Берсерк",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_bourbon",
+     "name_ru": "Бурбон",
+     "count": 1
+    },
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 1
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_bleed_out",
+   "category": "ammo",
+   "name_ru": "Кровопуск",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_bloatfly_larva",
+   "category": "ammo",
+   "name_ru": "Личинка дутня",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "bloatfly_gland",
+     "name_ru": "Железа дутня",
+     "count": 1
+    },
+    {
+     "itemId": "chem_psycho",
+     "name_ru": "Психо",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_endangerol",
+   "category": "ammo",
+   "name_ru": "Опасностин",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "chem_med_x",
+     "name_ru": "Мед-икс",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_lock_joint",
+   "category": "ammo",
+   "name_ru": "Стопор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_dirty_water",
+     "name_ru": "Грязная вода",
+     "count": 1
+    },
+    {
+     "itemId": "food_tarberry",
+     "name_ru": "Смоляника",
+     "count": 2
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    },
+    {
+     "itemId": "stingwing_barb",
+     "name_ru": "Шип жалокрыла",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_mind_cloud",
+   "category": "ammo",
+   "name_ru": "Затуманенное сознание",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "abraxo_cleaner",
+     "name_ru": "Чистящее средство Абраксо",
+     "count": 1
+    },
+    {
+     "itemId": "asbestos",
+     "name_ru": "Асбест",
+     "count": 2
+    },
+    {
+     "itemId": "drink_purified_water",
+     "name_ru": "Очищенная вода",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_pax",
+   "category": "ammo",
+   "name_ru": "Умиротворение",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "drink_nuka_cola",
+     "name_ru": "Нюка-Кола",
+     "count": 1
+    },
+    {
+     "itemId": "food_mutfruit",
+     "name_ru": "Мутафрукт",
+     "count": 2
+    },
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_radscorpion_venom",
+   "category": "ammo",
+   "name_ru": "Яд Радскорпиона",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 1
+    },
+    {
+     "itemId": "radscorpion_stinger",
+     "name_ru": "Жало радскорпиона",
+     "count": 1
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "ammo_syringe_yellow_belly",
+   "category": "ammo",
+   "name_ru": "Трусишка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_10mm_receiver",
+   "category": "weapons",
+   "name_ru": "10-мм",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_25mm_receiver",
+   "category": "weapons",
+   "name_ru": "25-мм гранатометный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 8
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 4
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 7,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_308_receiver",
+   "category": "weapons",
+   "name_ru": ".308",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_357_receiver",
+   "category": "weapons",
+   "name_ru": ".357",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_38_receiver",
+   "category": "weapons",
+   "name_ru": ".38",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_3_charge_camera",
+   "category": "weapons",
+   "name_ru": "3-зарядная камера",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_45_receiver",
+   "category": "weapons",
+   "name_ru": ".45",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_50_receiver",
+   "category": "weapons",
+   "name_ru": ".50",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_6_charge_camera",
+   "category": "weapons",
+   "name_ru": "6-зарядная камера",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_9mm_receiver",
+   "category": "weapons",
+   "name_ru": "9-мм",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_accelerated_barrel",
+   "category": "weapons",
+   "name_ru": "Ускоренный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_advanced",
+   "category": "weapons",
+   "name_ru": "Продвинутый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_aerodynamic_barrel",
+   "category": "weapons",
+   "name_ru": "Аэродинамический",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_armor_piercing",
+   "category": "weapons",
+   "name_ru": "Бронебойный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_armor_piercing_automatic",
+   "category": "weapons",
+   "name_ru": "Автоматический бронебойный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_armor_piercing_receiver",
+   "category": "weapons",
+   "name_ru": "Бронебойный ресивер",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_automatic",
+   "category": "weapons",
+   "name_ru": "Для автоогня",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_automatic_barrel",
+   "category": "weapons",
+   "name_ru": "Автоматический ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_automatic_piston",
+   "category": "weapons",
+   "name_ru": "Пистонный ресивер с автоогнём",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_balanced_stock",
+   "category": "weapons",
+   "name_ru": "Сбалансированная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_barbed",
+   "category": "weapons",
+   "name_ru": "Колючая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_barbed_harpoon",
+   "category": "weapons",
+   "name_ru": "Зазубренный гарпун",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_bayonet",
+   "category": "weapons",
+   "name_ru": "Штык",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_beam_focuser_institute_laser",
+   "category": "weapons",
+   "name_ru": "Фокусировщик луча",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_beam_focuser_minigun",
+   "category": "weapons",
+   "name_ru": "Фокусировщик луча",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_beam_splitter",
+   "category": "weapons",
+   "name_ru": "Разделитель луча",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_beta_wave_tuner",
+   "category": "weapons",
+   "name_ru": "Тюнер бета-волн",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_bladed",
+   "category": "weapons",
+   "name_ru": "Лезвия",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_block_frame",
+   "category": "weapons",
+   "name_ru": "Блочная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_boosted_capacitor",
+   "category": "weapons",
+   "name_ru": "Усиленный конденсатор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_bracketed_short_barrel",
+   "category": "weapons",
+   "name_ru": "Короткий ствол с кронштейном",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_bull_barrel",
+   "category": "weapons",
+   "name_ru": "Толстостенный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_burning_blade",
+   "category": "weapons",
+   "name_ru": "Горящее лезвие",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_calibrated",
+   "category": "weapons",
+   "name_ru": "Калиброванный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_calibrated_capacitor_pc",
+   "category": "weapons",
+   "name_ru": "Калиброванный конденсатор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_calibrated_powerful",
+   "category": "weapons",
+   "name_ru": "Калиброванный Усиленный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_capacitor_boosting_coil",
+   "category": "weapons",
+   "name_ru": "Усиливающая катушка конденсатора",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_capacitor_mk_iii",
+   "category": "weapons",
+   "name_ru": "MK III",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_capacitor_mk_iv",
+   "category": "weapons",
+   "name_ru": "MK IV",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_capacitor_mk_v",
+   "category": "weapons",
+   "name_ru": "MK V",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_capacitor_mk_vi",
+   "category": "weapons",
+   "name_ru": "MK VI",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_caustic",
+   "category": "weapons",
+   "name_ru": "Едкий",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_chain_wrapped",
+   "category": "weapons",
+   "name_ru": "Обмотанная цепью",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_charging_barrels",
+   "category": "weapons",
+   "name_ru": "Заряжающиеся стволы",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 8
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 4
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 7,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_comfort_grip",
+   "category": "weapons",
+   "name_ru": "Удобная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_compensator",
+   "category": "weapons",
+   "name_ru": "Компенсатор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_compression_nozzle",
+   "category": "weapons",
+   "name_ru": "Компрессионное",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_crystallizing_barrel",
+   "category": "weapons",
+   "name_ru": "Кристаллизирующий ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_curved_blade",
+   "category": "weapons",
+   "name_ru": "Потрошитель: Изогнутое лезвие",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_curved_chain",
+   "category": "weapons",
+   "name_ru": "Изогнутая шина",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_deep_dish",
+   "category": "weapons",
+   "name_ru": "Глубокая антенна",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_double_chain",
+   "category": "weapons",
+   "name_ru": "Двойная шина",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electric_signal_carrier_antennae",
+   "category": "weapons",
+   "name_ru": "Электросигнальные антенны",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electrification_module",
+   "category": "weapons",
+   "name_ru": "Модуль электризации",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electrified",
+   "category": "weapons",
+   "name_ru": "Дубинка: Электризованная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electrified_blade",
+   "category": "weapons",
+   "name_ru": "Электризованное",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electrified_blade_aa",
+   "category": "weapons",
+   "name_ru": "Электризованное лезвие",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electrified_blade_ab",
+   "category": "weapons",
+   "name_ru": "Электризованное лезвие",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_electrified_serrated_blade",
+   "category": "weapons",
+   "name_ru": "Электризованное зазубренное",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_extended_blade",
+   "category": "weapons",
+   "name_ru": "Потрошитель: Удлиненное лезвие",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_extended_curved_chain",
+   "category": "weapons",
+   "name_ru": "Удлинённая изогнутая шина",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_extra_claw",
+   "category": "weapons",
+   "name_ru": "Перчатка когтя смерти: Дополнительный коготь",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_extra_flame_jets",
+   "category": "weapons",
+   "name_ru": "Дополнительные воспламенительные форсунки",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_extra_heavy",
+   "category": "weapons",
+   "name_ru": "Разводной ключ: Сверхтяжелый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_extra_large_magazine",
+   "category": "weapons",
+   "name_ru": "Очень большой магазин",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_finned",
+   "category": "weapons",
+   "name_ru": "Ребристый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_five_crank_capacitor",
+   "category": "weapons",
+   "name_ru": "5-зарядный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_flamer_barrel",
+   "category": "weapons",
+   "name_ru": "Огнемётный ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_flamer_chain",
+   "category": "weapons",
+   "name_ru": "Огнемет",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     },
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_flechette_darts",
+   "category": "weapons",
+   "name_ru": "Игольчатые дротики",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_folding_stock",
+   "category": "weapons",
+   "name_ru": "Откидной",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_four_crank_capacitor",
+   "category": "weapons",
+   "name_ru": "4-зарядный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_front_sight_ring",
+   "category": "weapons",
+   "name_ru": "Переднее прицельное кольцо",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 8
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 4
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 7,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_full_capacitors",
+   "category": "weapons",
+   "name_ru": "Конденсаторы полной емкости",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_full_stock",
+   "category": "weapons",
+   "name_ru": "Полная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_fusion_mag",
+   "category": "weapons",
+   "name_ru": "Термоядерный магазин",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_gunner_sight",
+   "category": "weapons",
+   "name_ru": "Прицел стрелка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_gyro_compensating_lens",
+   "category": "weapons",
+   "name_ru": "Линза с гирокомпенсацией",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_hair_trigger",
+   "category": "weapons",
+   "name_ru": "Чувствительный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_hardened",
+   "category": "weapons",
+   "name_ru": "Укреплённый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_hardened_automatic",
+   "category": "weapons",
+   "name_ru": "Автоматический укреплённый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_hardened_piercing_auto",
+   "category": "weapons",
+   "name_ru": "Укреплённый проникающий автоматический",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_heating_coil",
+   "category": "weapons",
+   "name_ru": "Нагревательная спираль",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_heavy",
+   "category": "weapons",
+   "name_ru": "Свинцовая труба: Утяжеленная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_heavy_barrel",
+   "category": "weapons",
+   "name_ru": "Тяжелый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_high_speed_electrode",
+   "category": "weapons",
+   "name_ru": "Высокоскоростной электрод",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_hooked",
+   "category": "weapons",
+   "name_ru": "Разводной ключ: Крюк",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 1,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_huge_tank",
+   "category": "weapons",
+   "name_ru": "Огромный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_ignition_module",
+   "category": "weapons",
+   "name_ru": "Модуль зажигания",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 8
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 4
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 7,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_illuminated_sight",
+   "category": "weapons",
+   "name_ru": "С подсветкой",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_improved_barrel",
+   "category": "weapons",
+   "name_ru": "Улучшенный ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_improved_receiver",
+   "category": "weapons",
+   "name_ru": "Улучшенный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_incendiary_barrel",
+   "category": "weapons",
+   "name_ru": "Зажигательный ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_iron_sight",
+   "category": "weapons",
+   "name_ru": "Железный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_large_ampoule",
+   "category": "weapons",
+   "name_ru": "Большая ампула",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_large_bayonet",
+   "category": "weapons",
+   "name_ru": "Большой штык",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_large_magazine",
+   "category": "weapons",
+   "name_ru": "Большой магазин",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_large_quick_eject_mag",
+   "category": "weapons",
+   "name_ru": "Большой быстросъёмный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_large_tank",
+   "category": "weapons",
+   "name_ru": "Большой",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_large_vial",
+   "category": "weapons",
+   "name_ru": "Большой флакон",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_lead_lining",
+   "category": "weapons",
+   "name_ru": "Боксерская перчатка: Свинцовая подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_light_barrel",
+   "category": "weapons",
+   "name_ru": "Лёгкий ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_long",
+   "category": "weapons",
+   "name_ru": "Длинный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_long_barrel",
+   "category": "weapons",
+   "name_ru": "Длинный ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_long_night_vision_scope",
+   "category": "weapons",
+   "name_ru": "Длинный оптический ночного видения",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_long_scope",
+   "category": "weapons",
+   "name_ru": "Длинный оптический",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_m79_launcher",
+   "category": "weapons",
+   "name_ru": "Пусковая установка M79",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_marksmans_stock",
+   "category": "weapons",
+   "name_ru": "Ложа стрелка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_multi_shot_canister",
+   "category": "weapons",
+   "name_ru": "Многозарядная камора",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_muzzle_break",
+   "category": "weapons",
+   "name_ru": "Дульный тормоз",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_napalm_fuel",
+   "category": "weapons",
+   "name_ru": "Напалм",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_night_vision_scope",
+   "category": "weapons",
+   "name_ru": "Оптический ночного видения",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_photon_agitator",
+   "category": "weapons",
+   "name_ru": "Фотонная мешалка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_photon_exciter",
+   "category": "weapons",
+   "name_ru": "Возбудитель фотонов",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_poison_blade",
+   "category": "weapons",
+   "name_ru": "Ядовитое лезвие",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_ported",
+   "category": "weapons",
+   "name_ru": "Портированный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_powerful",
+   "category": "weapons",
+   "name_ru": "Усиленный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_powerful_automatic",
+   "category": "weapons",
+   "name_ru": "Автоматический усиленный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_protected_winch",
+   "category": "weapons",
+   "name_ru": "Защищенная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_pulse_capacitor",
+   "category": "weapons",
+   "name_ru": "Пульсовый конденсатор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_puncturing",
+   "category": "weapons",
+   "name_ru": "Прокалывающий",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_quad_barrel",
+   "category": "weapons",
+   "name_ru": "Четырёхствольный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_quantum_gyro_lens",
+   "category": "weapons",
+   "name_ru": "Квантовая гиростабилизирующая линза",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_quick_eject_mag",
+   "category": "weapons",
+   "name_ru": "Быстросъёмный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_rapid",
+   "category": "weapons",
+   "name_ru": "Скорострельный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_rapid_automatic",
+   "category": "weapons",
+   "name_ru": "Скорострельный автоматический",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_recoil_compensating",
+   "category": "weapons",
+   "name_ru": "Ложа с компенсатором отдачи",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_recoil_compensating_stock",
+   "category": "weapons",
+   "name_ru": "С компенсатором отдачи",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_recon_scope",
+   "category": "weapons",
+   "name_ru": "Прицел разведчика",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_reflex_sight",
+   "category": "weapons",
+   "name_ru": "Коллиматорный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_reflex_tactical",
+   "category": "weapons",
+   "name_ru": "Тактический коллиматорный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_reinforced_winch",
+   "category": "weapons",
+   "name_ru": "Усиленная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_sawed_off",
+   "category": "weapons",
+   "name_ru": "Сверхкороткий",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_scope",
+   "category": "weapons",
+   "name_ru": "Оптический",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_serrated_blade",
+   "category": "weapons",
+   "name_ru": "Зазубренное",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_sharp",
+   "category": "weapons",
+   "name_ru": "Заостренная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_sharpshooters_grip",
+   "category": "weapons",
+   "name_ru": "Тактическая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_shielded_barrel",
+   "category": "weapons",
+   "name_ru": "Экранированный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_shocking_coils",
+   "category": "weapons",
+   "name_ru": "Шокирующие катушки",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_short_night_vision_scope",
+   "category": "weapons",
+   "name_ru": "Короткий оптический ночного видения",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_short_scope",
+   "category": "weapons",
+   "name_ru": "Короткий оптический",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_shredder",
+   "category": "weapons",
+   "name_ru": "Измельчитель",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_signal_repeater",
+   "category": "weapons",
+   "name_ru": "Повторитель сигнала",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_six_crank_capacitor",
+   "category": "weapons",
+   "name_ru": "6-зарядный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_sniper_barrel",
+   "category": "weapons",
+   "name_ru": "Снайперский",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_snubnose",
+   "category": "weapons",
+   "name_ru": "Укороченный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_speedy_receiver",
+   "category": "weapons",
+   "name_ru": "Скоростной",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_spiked",
+   "category": "weapons",
+   "name_ru": "Шипастая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_splitter",
+   "category": "weapons",
+   "name_ru": "Расщепитель",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_stabilizer",
+   "category": "weapons",
+   "name_ru": "Стабилизатор",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_standard_stock",
+   "category": "weapons",
+   "name_ru": "Стандартная ложа",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_stealth_blade",
+   "category": "weapons",
+   "name_ru": "Скрытое",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_stun_pack",
+   "category": "weapons",
+   "name_ru": "Электрошокер",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 3
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_suppressor",
+   "category": "weapons",
+   "name_ru": "Глушитель",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_targeting_computer",
+   "category": "weapons",
+   "name_ru": "Компьютер наведения",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_tesla_coil_capacitor",
+   "category": "weapons",
+   "name_ru": "Конденсатор катушки Теслы",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_tesla_coil_dynamo",
+   "category": "weapons",
+   "name_ru": "Динамо катушки Теслы",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_three_crank_capacitor",
+   "category": "weapons",
+   "name_ru": "3-зарядный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "SCIENCE",
+    "skill_ru": "НАУКА",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_tri_barrel",
+   "category": "weapons",
+   "name_ru": "Пятиствольный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_triple_barrel",
+   "category": "weapons",
+   "name_ru": "Тройной ствол",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_tuned",
+   "category": "weapons",
+   "name_ru": "Настроенный",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_turbo",
+   "category": "weapons",
+   "name_ru": "Турбо",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "blacksmith",
+      "name_ru": "КУЗНЕЦ",
+      "rank": 2
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_vaporization_nozzle",
+   "category": "weapons",
+   "name_ru": "Испарительное",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_vented",
+   "category": "weapons",
+   "name_ru": "Вентилируемый",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "gunNut",
+      "name_ru": "ФАНАТИК ОРУЖИЯ",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_weave_ballistic",
+   "category": "armor",
+   "name_ru": "Баллистическое плетение",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_weave_ballistic_mk2",
+   "category": "armor",
+   "name_ru": "Баллистическое плетение Mk II",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_weave_ballistic_mk3",
+   "category": "armor",
+   "name_ru": "Баллистическое плетение Mk III",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_weave_ballistic_mk4",
+   "category": "armor",
+   "name_ru": "Баллистическое плетение Mk IV",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_weave_ballistic_mk5",
+   "category": "armor",
+   "name_ru": "Баллистическое плетение Mk V",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_vaultsuit_insulated",
+   "category": "armor",
+   "name_ru": "Утеплённая подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_vaultsuit_processed",
+   "category": "armor",
+   "name_ru": "Обработанная подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_vaultsuit_sturdy",
+   "category": "armor",
+   "name_ru": "Прочная подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_vaultsuit_protective",
+   "category": "armor",
+   "name_ru": "Защитная подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 4
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_vaultsuit_shielded",
+   "category": "armor",
+   "name_ru": "Экранированная подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 4
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_raider_welded",
+   "category": "armor",
+   "name_ru": "Сварная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_raider_hardened",
+   "category": "armor",
+   "name_ru": "Закалённая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_raider_reinforced",
+   "category": "armor",
+   "name_ru": "Укреплённая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_raider_bolstered",
+   "category": "armor",
+   "name_ru": "Усиленная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_leather_boiled",
+   "category": "armor",
+   "name_ru": "Вываренная кожа",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_leather_stitched",
+   "category": "armor",
+   "name_ru": "Расшитая кожа",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_leather_tanned",
+   "category": "armor",
+   "name_ru": "Дублёная кожа",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_leather_shadowed",
+   "category": "armor",
+   "name_ru": "Затенённая кожа",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_leather_studded",
+   "category": "armor",
+   "name_ru": "Клёпаная кожа",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_metal_painted",
+   "category": "armor",
+   "name_ru": "Крашенный металл",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 2,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_metal_enameled",
+   "category": "armor",
+   "name_ru": "Эмалированный металл",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_metal_shadowed",
+   "category": "armor",
+   "name_ru": "Затенённый металл",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_metal_alloy",
+   "category": "armor",
+   "name_ru": "Металлический сплав",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_metal_polished",
+   "category": "armor",
+   "name_ru": "Полированный металл",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_combat_reinforced",
+   "category": "armor",
+   "name_ru": "Усиленная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_combat_shadowed",
+   "category": "armor",
+   "name_ru": "Затенённая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_combat_fiberglass",
+   "category": "armor",
+   "name_ru": "Стекловолоконная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_combat_polymer",
+   "category": "armor",
+   "name_ru": "Полимерная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_synth_laminated",
+   "category": "armor",
+   "name_ru": "Ламинированная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": []
+   }
+  },
+  {
+   "id": "uniq_synth_rubberized",
+   "category": "armor",
+   "name_ru": "Прорезиненная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_synth_microcarbon",
+   "category": "armor",
+   "name_ru": "Микроуглеродистая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniq_synth_nanofiber",
+   "category": "armor",
+   "name_ru": "Нановолоконная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 8
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 4
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 7,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_soft_padding",
+   "category": "armor",
+   "name_ru": "Мягкая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": []
+   }
+  },
+  {
+   "id": "mod_std_asbestos_lining",
+   "category": "armor",
+   "name_ru": "Асбестовая подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_dense",
+   "category": "armor",
+   "name_ru": "Плотная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_biocomponents_mesh",
+   "category": "armor",
+   "name_ru": "Сеть биокомпонентов",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 8
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 4
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 7,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 4
+     },
+     {
+      "id": "science",
+      "name_ru": "НАУКА!",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_pneumatic",
+   "category": "armor",
+   "name_ru": "Пневматическая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_melee",
+   "category": "armor",
+   "name_ru": "Рукопашная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_parrying",
+   "category": "armor",
+   "name_ru": "Парирующая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_balanced",
+   "category": "armor",
+   "name_ru": "Сбалансированная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_aerodynamic",
+   "category": "armor",
+   "name_ru": "Аэродинамическая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 6
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 5,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_lightweight_arms",
+   "category": "armor",
+   "name_ru": "Облегчённая",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 7
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_rare_materials",
+     "name_ru": "Редкий материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 6,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_soft_padding_legs",
+   "category": "armor",
+   "name_ru": "Мягкая подкладка",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 4
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 2
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 3,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mod_std_soundproofed",
+   "category": "armor",
+   "name_ru": "Звукоизолированная",
+   "output": 1,
+   "materials": [
+    {
+     "itemId": "item_common_materials",
+     "name_ru": "Обычный материал",
+     "count": 5
+    },
+    {
+     "itemId": "item_uncommon_materials",
+     "name_ru": "Необычный материал",
+     "count": 3
+    }
+   ],
+   "check": {
+    "skill": "REPAIR",
+    "skill_ru": "РЕМОНТ",
+    "attribute": "ИНТ",
+    "complexity": 4,
+    "perks": [
+     {
+      "id": "armorer",
+      "name_ru": "БРОННИК",
+      "rank": 2
+     }
+    ]
+   }
+  }
+ ],
+ "unresolved_names": []
+}
