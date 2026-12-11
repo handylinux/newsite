@@ -358,6 +358,13 @@ h3.sec{font-size:22px}
 .hstat-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
   padding:6px 12px;font-size:14px;line-height:1.45;vertical-align:middle}
 @media(max-width:767px){.hstat-table th,.hstat-table td{padding:4px 6px;font-size:12.5px}}
+
+/* --- список рецептов крафта: 4 колонки должны влезать в 390 px без прокрутки --- */
+@media(max-width:767px){
+  .kraft-idx table.amod{font-size:12px}
+  .kraft-idx .amod th{font-size:11px;letter-spacing:0;padding:7px 4px}
+  .kraft-idx .amod td{padding:7px 4px}
+}
 .weapon-head{text-align:center}
 .weapon-head .hero-img{margin-top:12px}
 

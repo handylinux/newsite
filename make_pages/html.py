@@ -178,10 +178,12 @@ def build_weapon_article(title, img_src, hstat_html, descr=None,
             '  <div class="row">\n'
             '    <div class="col-12 col-lg-6 weapon-head">\n'
             '      <h2 id="own-title" class="page-title">%s</h2>\n'
-            '      <div class="hero-img"><img alt="%s" src="%s"></div>\n'
+            '      <div class="hero-img">%s</div>\n'
             '    </div>\n'
             '    <div class="col-12 col-lg-6">%s</div>\n'
-            '  </div>\n' % (esc(title), esc(title), img_src, hstat_html))
+            '  </div>\n' % (esc(title),
+                            ('<img alt="%s" src="%s">' % (esc(title), img_src)) if img_src else '',
+                            hstat_html))
     rows = [head]
     if descr:
         rows.append(DESCR_ROW % ('', esc(descr)))
