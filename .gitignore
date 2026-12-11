@@ -2,6 +2,7 @@
 out/
 datacache/
 previews/
+image-search/
 art-cache/
 art-local/
 *.bak-*
