@@ -1,0 +1,30 @@
+/* ================= ВИТРИНА: ЧИСЛО СТОЛБЦОВ (vitrina-cols.css) =================
+   Тег/класс страницы vitrina-N задаёт число столбцов на широком экране:
+   vitrina-2 → 2, vitrina-3 → 3, vitrina-4 → 4. Без суффикса — 3 (как раньше).
+   Телефон и планшет не меняются: 1 колонка, с 576px — 2.
+   vitrina-compact — модификатор для теста: карточка и картинка примерно на 30%
+   меньше (бокс под картинку 160px, карточка не шире 250px, заголовок 1rem).
+   ============================================================================= */
+.vitrina-2 .v-grid,
+.vitrina-3 .v-grid,
+.vitrina-4 .v-grid { grid-template-columns: 1fr; }
+
+@media (min-width: 576px) {
+    .vitrina-2 .v-grid,
+    .vitrina-3 .v-grid,
+    .vitrina-4 .v-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 992px) {
+    .vitrina-2 .v-grid { grid-template-columns: repeat(2, 1fr); }
+    .vitrina-3 .v-grid { grid-template-columns: repeat(3, 1fr); }
+    .vitrina-4 .v-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* компактная карточка: тест «мелких» карточек */
+.vitrina-compact { --v-img-box: 160px; --v-img-max: 160px; }
+.vitrina-compact .v-grid { gap: 1.6rem .8rem; }
+.vitrina-compact .v-card { padding: .7rem .55rem .65rem; width: 100%; max-width: 250px; margin-inline: auto; }
+.vitrina-compact .v-card__title { font-size: 1rem; margin: 0 0 .5rem; }
+.vitrina-compact .v-card__media { margin: 0 0 .6rem; }
+.vitrina-compact .cta { padding: 6px 18px; font-size: 14px; }
