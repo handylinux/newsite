@@ -339,7 +339,7 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
 | `build_food_articles.py` | раздел «Еда» из старого сайта (карта `datacache/food-map.json`) |
 | `build_drinks.py` | раздел «Напитки» из companion-репозитория (данные 1:1, без выдуманных текстов): `out/drinks/*.html` + `manifest.json` |
 | `build_chems.py` | раздел «Препараты» из данных companion: `out/chems/*.html` + `manifest.json` |
-| `fetch_cards.py` | картинки карточек с `fallout.fandom.com` → `art-cache/cards/*.webp`, отчёт `cards-report.csv`, ручные правки в `cards-map.json` (см. `docs/cards-art.md`) |
+| `fetch_cards.py` | картинки карточек с `fallout.fandom.com` → `art-cache/cards/*.webp`, отчёт `cards-report.csv`, ручные правки в `cards-map.json`. Приоритет игр: FO1 → FO2 → FO4 → FNV → FO3 → FO76 (см. `docs/cards-art.md`) |
 | `build_bestiary.py` | бестиарий: SPPB-страницы существ → разметка каталога |
 | `build_home_page.py` | главная: `.home-map`, девять блоков по три |
 | `build_rules_pages.py` | страницы правил **в формате SPPB** (историческое; словарь текстов `PAGES`) |
