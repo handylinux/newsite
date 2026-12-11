@@ -61,7 +61,7 @@ python3 tools/fetch_cards.py --category all --upload  # залить webp на �
 
 ## Результат прогона (drinks + chems)
 
-- 55 материалов: **40 иконок получено** (с приоритетом классики), 14 — на вики
+- 55 материалов: **53 иконки** (из них 13 — арт базового предмета) (с приоритетом классики), 14 — на вики
   иконки нет (только .jpg-скриншоты или вообще ничего): `refreshing-beverage`,
   `tarberry-juice`, `potato-juice`, `skeeto-spit`, `calmex`, `buffjet`, `jet-fuel`,
   `overdrive`, `psychobuff`, `psycho-jet`, `psychotats`, `ultra-jet`,
