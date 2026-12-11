@@ -118,8 +118,13 @@ $tagWords   = helix_vitrina_category_tags($catId);
 $tagLayout  = helix_vitrina_has_marker($tagWords);
 $tagPlain   = in_array('plain', $tagWords, true);
 
-if (!$tagLayout && !$tagPlain && $catId > 0) {
-    // Ближайший предок с маркером; `plain` по пути останавливает поиск.
+// Наследование: идём вверх по дереву всегда, но правила берём по-разному.
+//   • служебные слова (folder-…) наследуются всегда — «родитель задаёт правила,
+//     если ребёнок не задал свои»;
+//   • маркер макета (vitrina / vitrina-N / perks-page / origins-page) — только
+//     если у самой категории своего маркера нет;
+//   • `plain` по пути останавливает поиск.
+if (!$tagPlain && $catId > 0) {
     $db    = Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
     $query = $db->getQuery(true)
         ->select($db->quoteName(['id', 'title', 'published']))
@@ -131,16 +136,39 @@ if (!$tagLayout && !$tagPlain && $catId > 0) {
         ->order($db->quoteName('lft') . ' DESC');
     $db->setQuery($query);
 
+    $inheritService = false;   // folder-* и т. п.
+    $inheritMarker  = false;   // маркер макета, если своего нет
+    $ancestorWords  = [];
+
     foreach ((array) $db->loadObjectList() as $ancestor) {
-        $ancestorWords = helix_vitrina_category_tags((int) $ancestor->id);
-        if (in_array('plain', $ancestorWords, true)) {
-            break;
+        $words = helix_vitrina_category_tags((int) $ancestor->id);
+        if (in_array('plain', $words, true)) {
+            break;                                  // plain останавливает поиск
         }
-        if (helix_vitrina_has_marker($ancestorWords)) {
-            // Наследуем маркер и служебные слова (папка картинок — тоже).
-            $tagWords = array_values(array_unique(array_merge($tagWords, $ancestorWords)));
-            break;
+        $hasMarker = helix_vitrina_has_marker($words);
+        foreach ($words as $w) {
+            if ($w === 'plain') {
+                continue;
+            }
+            $isMarker = (bool) preg_match('/^(vitrina(-\d+)?|perks-page|origins-page)$/', $w);
+            if ($isMarker) {
+                if (!$tagLayout) {                  // свой маркер главнее
+                    $ancestorWords[] = $w;
+                    $inheritMarker   = true;
+                }
+            } else {
+                $ancestorWords[] = $w;              // служебные — всегда
+                $inheritService  = true;
+            }
         }
+        if ($hasMarker && $tagLayout) {
+            // у ребёнка свой маркер: маркеры предка дальше не ищем, службу — да
+            continue;
+        }
+    }
+
+    if ($inheritService || $inheritMarker) {
+        $tagWords = array_values(array_unique(array_merge($tagWords, $ancestorWords)));
     }
 }
 
