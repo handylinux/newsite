@@ -44,6 +44,11 @@ def data_uri(path):
         return 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode()
 
 
+def data_uri_webp(path):
+    with open(path, 'rb') as f:
+        return 'data:image/webp;base64,' + base64.b64encode(f.read()).decode()
+
+
 def main():
     book = load_book()
     by_name = {r['name']: r for r in book['recipes']}
@@ -55,17 +60,21 @@ def main():
     small = [r for r in recipes_of('mod-oruzhiya', book)
              if (r['subgroup'] or '').upper().startswith('МОДИФИКАЦИИ ТРОСТИ')]
 
+    art = data_uri_webp(os.path.join(os.path.dirname(OUT), 'sample-art.webp'))
     samples = [
-        ('страница рецепта: материалы указаны в книге', build_recipe_page(by_name['Антибиотики'], book)),
+        ('страница рецепта: картинка из каталога сайта (images/hero/<алиас>.webp)',
+         build_recipe_page(by_name['Запечёный Дутень'], book, img_src=art)),
+        ('страница рецепта: картинки нет — слот с заглушкой; материалы указаны в книге',
+         build_recipe_page(by_name['Антибиотики'], book, img_src='')),
         ('страница рецепта: материалы выводятся из материалоёмкости',
          build_recipe_page([r for r in book['recipes']
-                            if r['name'] == 'Усиленный'][0], book)),
+                            if r['name'] == 'Усиленный'][0], book, img_src='')),
         ('страница рецепта: в книге не заполнена редкость',
-         build_recipe_page(by_name['Стейк из Гнуса'], book)),
+         build_recipe_page(by_name['Стейк из Гнуса'], book, img_src='')),
         ('страница рецепта из companion',
          build_recipe_page(
              [r for r in recipes_of('boepripasy', book, load_companion())
-              if r['name'] == 'Патрон .38'][0], book)),
+              if r['name'] == 'Патрон .38'][0], book, img_src='')),
         ('список категории 6+ — таблица по дизайну книги',
          build_index_page('preparaty', preparaty,
                           {r['name']: '#' + str(i) for i, r in enumerate(preparaty)})),

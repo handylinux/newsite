@@ -80,10 +80,18 @@ companion. Файлов в `out/kraft`: 354 = 344 страницы рецепт�
 
 ## Картинки
 
-В `art-cache` нет ни одного файла, совпадающего с рецептами (0/316), поэтому слот
-`hero-img` пустой и `<img>` не выводится (в `build_weapon_article` пустой
-`img_src` больше не даёт битую картинку). Как появятся — подставляются без
-изменения разметки.
+Превью берутся из каталога сайта по алиасу статьи: `images/hero/<алиас>.webp`
+(у еды крупные) или `images/cards/<алиас>.webp`. Карта «рецепт → файл» —
+`overrides/kraft-art.json`, 63 рецепта из 344 (расходники, у которых есть статья
+в каталоге). Остальные 281 страница — слот с заглушкой.
+
+Заглушка — `hero-img--empty`: пунктирный бокс 240×140 с иконкой, `opacity .55`,
+как `.ccard__img--empty` / `.v-card__img--empty` в каталоге. Слот есть всегда и не
+схлопывается (правило вёрстки). Когда появится арт — кладётся файл с алиасом
+и добавляется строка в `overrides/kraft-art.json`, разметка не меняется.
+
+Рецепты модов (оружие/броня/силовая броня/роботы) своих статей в каталоге не
+имеют, поэтому у них арта нет вовсе — только заглушка.
 
 ## Что добавилось в CSS
 
@@ -91,6 +99,9 @@ companion. Файлов в `out/kraft`: 354 = 344 страницы рецепт�
 чтобы четыре колонки списка влезали в 390 px:
 
 ```css
+.hero-img--empty{display:grid;place-items:center;width:min(100%,240px);height:140px;
+  margin:0 auto;border:1px dashed currentColor;border-radius:4px;opacity:.55}
+.hero-img--empty svg{width:2rem;height:2rem}
 .kraft-src{font-size:13px;line-height:1.45;color:#5f5a50;margin:6px 0 0;text-align:center}
 @media(max-width:767px){
   .kraft-idx table.amod{font-size:12px}

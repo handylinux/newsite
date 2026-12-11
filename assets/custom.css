@@ -358,6 +358,9 @@ h3.sec{font-size:22px}
 .hstat-table td{background:rgb(255,235,205);border:1px solid #000;text-align:center;
   padding:6px 12px;font-size:14px;line-height:1.45;vertical-align:middle}
 @media(max-width:767px){.hstat-table th,.hstat-table td{padding:4px 6px;font-size:12.5px}}
+.hero-img--empty{display:grid;place-items:center;width:min(100%,240px);height:140px;
+  margin:0 auto;border:1px dashed currentColor;border-radius:4px;opacity:.55}
+.hero-img--empty svg{width:2rem;height:2rem}
 .kraft-src{font-size:13px;line-height:1.45;color:#5f5a50;margin:6px 0 0;text-align:center}
 
 /* --- список рецептов крафта: 4 колонки должны влезать в 390 px без прокрутки --- */

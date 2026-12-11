@@ -67,6 +67,19 @@ def load_book():
                           encoding='utf-8'))
 
 
+ART_MAP = os.path.join(ROOT, 'overrides/kraft-art.json')
+
+
+def recipe_art(name):
+    """Картинка рецепта: превью из каталога сайта (images/hero|carts/<алиас>).
+    Нет файла — слот показывает заглушку, вёрстка не едет."""
+    try:
+        arts = json.load(open(ART_MAP, encoding='utf-8'))
+    except (OSError, ValueError):
+        return ''
+    return arts.get(name) or ''
+
+
 def load_companion():
     p = os.path.join(ROOT, 'overrides/recipes-dump.json')
     if not os.path.exists(p):
@@ -151,9 +164,11 @@ def page_title(recipe):
     return recipe['name']
 
 
-def build_recipe_page(recipe, book, img_src=''):
+def build_recipe_page(recipe, book, img_src=None):
     """Страница рецепта: 6+6, картинка слева, таблица справа (как у оружия)."""
     title = page_title(recipe)
+    if img_src is None:
+        img_src = recipe_art(recipe['name'])
     return build_weapon_article(title, img_src, render_recipe_table(recipe, book))
 
 

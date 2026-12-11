@@ -169,6 +169,16 @@ def build_article(title, img_src, parts_html, descr=None,
     return ('<div class="catalog"><div class="container">\n' + ''.join(rows) +
             '</div></div>\n')
 
+# Заглушка слота картинки: пунктирный бокс с иконкой, как .ccard__img--empty в каталоге.
+# Слот есть всегда и не схлопывается — правило вёрстки (RULES.md, «Фиксировано»).
+HERO_EMPTY = ('<div class="hero-img--empty" role="img" aria-label="Изображения пока нет">'
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<rect x="3" y="4" width="18" height="16" rx="2"></rect>'
+              '<circle cx="8.5" cy="9.5" r="1.5"></circle>'
+              '<path d="M21 15l-5-5L5 20"></path></svg></div>')
+
+
 def build_weapon_article(title, img_src, hstat_html, descr=None,
                          notes=None, mods=None):
     """Оружие: строка 1 = 6+6 (заголовок+картинка | hstat-таблица),
@@ -182,7 +192,8 @@ def build_weapon_article(title, img_src, hstat_html, descr=None,
             '    </div>\n'
             '    <div class="col-12 col-lg-6">%s</div>\n'
             '  </div>\n' % (esc(title),
-                            ('<img alt="%s" src="%s">' % (esc(title), img_src)) if img_src else '',
+                            (('<img alt="%s" src="%s" loading="lazy" decoding="async">'
+                              % (esc(title), img_src)) if img_src else HERO_EMPTY),
                             hstat_html))
     rows = [head]
     if descr:
