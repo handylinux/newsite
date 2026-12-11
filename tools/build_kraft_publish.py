@@ -109,11 +109,14 @@ def main():
                 'art': art.get(r['name']) or '',
             })
 
-    menu = [{'title': 'Крафт', 'alias': 'kraft', 'parent_alias': None,
+    # Меню в шапке сайта — secondmenu (модуль «Новое fallout menu»); mainmenu
+    # выводится в сайдбаре, поэтому пункты ставим в secondmenu.
+    menu = [{'menutype': 'secondmenu', 'title': 'Крафт', 'alias': 'kraft', 'parent_alias': None,
              'view': 'categories', 'category': 'kraft',
              'params': {'pageclass_sfx': '', 'show_category_title': '1'}}]
     for slug in index['_order']:
-        menu.append({'title': index[slug]['title'], 'alias': 'kraft-' + slug,
+        menu.append({'menutype': 'secondmenu', 'title': index[slug]['title'],
+                     'alias': 'kraft-' + slug,
                      'parent_alias': 'kraft', 'view': 'category',
                      'category': slug, 'params': dict(MENU_PARAMS)})
 

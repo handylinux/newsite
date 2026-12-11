@@ -149,10 +149,11 @@ foreach ($data['menu'] as $mi) {
     if (!empty($mi['parent_alias']) && isset($menuId[$mi['parent_alias']])) {
         $parentId = $menuId[$mi['parent_alias']];
     }
-    $r = $m->query("SELECT id FROM {$p}menu WHERE menutype='mainmenu' AND alias='$alias' LIMIT 1");
+    $mtype = $e($mi['menutype'] ?? 'mainmenu');
+    $r = $m->query("SELECT id FROM {$p}menu WHERE menutype='$mtype' AND alias='$alias' LIMIT 1");
     if ($r && $row = $r->fetch_row()) {
         $id = (int) $row[0];
-        echo "  пункт меню есть: {$mi['title']} (id=$id)\n";
+        echo "  пункт меню есть: {$mi['title']} (id=$id, $mtype)\n";
         if ($apply) {
             $m->query("UPDATE {$p}menu SET title='$title', link='$link', params='$params',
                        published=1, component_id=$extId WHERE id=$id");
@@ -163,12 +164,12 @@ foreach ($data['menu'] as $mi) {
              component_id, checked_out, checked_out_time, browserNav, access, img,
              template_style_id, params, lft, rgt, home, language, client_id,
              publish_up, publish_down)
-            VALUES ('mainmenu', '$title', '$alias', '', '$alias', '$link', 'component', 1,
+            VALUES ('$mtype', '$title', '$alias', '', '$alias', '$link', 'component', 1,
                     $parentId, 1, $extId, NULL, NULL, 0, 1, '',
                     0, '$params', 0, 0, 0, '*', 0, UTC_TIMESTAMP(), NULL)");
         if ($m->error) { fwrite(STDERR, 'SQL: ' . $m->error . "\n"); exit(1); }
         $id = (int) $m->insert_id;
-        echo "  пункт меню создан: {$mi['title']} (id=$id)\n";
+        echo "  пункт меню создан: {$mi['title']} (id=$id, $mtype)\n";
     } else {
         $id = -1;
         echo "  (dry) создать пункт меню {$mi['title']}\n";

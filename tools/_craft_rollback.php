@@ -37,7 +37,7 @@ $artIds = [];
 while ($row = $art->fetch_row()) { $artIds[] = (int) $row[0]; }
 $artIn = $artIds ? implode(',', $artIds) : '0';
 
-$menu = $m->query("SELECT id FROM {$p}menu WHERE menutype='mainmenu' AND alias LIKE 'kraft%'");
+$menu = $m->query("SELECT id FROM {$p}menu WHERE alias LIKE 'kraft%'");
 $menuIds = [];
 while ($row = $menu->fetch_row()) { $menuIds[] = (int) $row[0]; }
 $menuIn = $menuIds ? implode(',', $menuIds) : '0';
