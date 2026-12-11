@@ -9,7 +9,12 @@
  * ВИД СТРАНИЦЫ ЗАДАЁТСЯ ТЕГОМ КАТЕГОРИИ (основной способ) — «Категория →
  * вкладка «Публикация» → поле «Теги»»:
  *
- *     vitrina     — витрина карточек (blog_showcase.php)
+ *     vitrina     — витрина карточек (blog_showcase.php), 3 столбца
+ *     vitrina-2   — витрина, 2 столбца
+ *     vitrina-3   — витрина, 3 столбца
+ *     vitrina-4   — витрина, 4 столбца
+ *     (число в суффиксе = число столбцов на широком экране; слово остаётся
+ *      CSS-классом обёртки, правила — в custom.css, блок «vitrina-cols.css»)
  *     plain       — «обычный блог»: витрина выключена и НЕ наследуется от родителя
  *     perks-page  — карточки перков (blog_perks.php)
  *     origins-page— витрина происхождений (blog_origins.php)
@@ -32,6 +37,11 @@
  *
  * Заголовок страницы: если у пункта меню «Заголовок страницы» выключен, но в
  * параметрах категории `show_page_heading` включён — берём его (и `page_heading`).
+ *
+ * ЧИСЛО МАТЕРИАЛОВ: если пункт меню не задал num_intro_articles больше 10
+ * (то есть настроек «по 12/24 на страницу» нет), витрина показывает ВСЕ
+ * опубликованные материалы категории по алфавиту — пагинация при этом
+ * подавляется, потому что делить уже нечего.
  *
  * Ничего не совпало — нативный вывод ядра Joomla, без изменений.
  *
@@ -84,7 +94,14 @@ if (!function_exists('helix_vitrina_has_marker')) {
     /** Есть ли среди слов маркер вида страницы. */
     function helix_vitrina_has_marker(array $words): bool
     {
-        return (bool) array_intersect($words, ['vitrina', 'perks-page', 'origins-page']);
+        foreach ($words as $word) {
+            if (in_array($word, ['perks-page', 'origins-page'], true)
+                || preg_match('/^vitrina(-\d+)?$/', $word)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
 
@@ -127,21 +144,24 @@ if (!$tagLayout && !$tagPlain && $catId > 0) {
     }
 }
 
-// `plain` отменяет витрину у самой категории.
+// `plain` отменяет витрину у самой категории (все варианты vitrina-N тоже).
 if ($tagPlain) {
-    $tagWords = array_values(array_diff($tagWords, ['vitrina']));
+    $tagWords = array_values(array_filter(
+        $tagWords,
+        static fn (string $w): bool => !preg_match('/^vitrina(-\d+)?$/', $w)
+    ));
 }
 
 // --- 3. объединённый набор слов ------------------------------------------
 $sfx = trim(preg_replace(
     '/\s+/u',
     ' ',
-    implode(' ', array_filter([
+    implode(' ', array_unique(array_filter(preg_split('/\s+/u', implode(' ', [
         $menuSfx,
         implode(' ', $tagWords),
         implode(' ', $metaWords),
         $paramSfx,
-    ]))
+    ])) ?: [])))
 ));
 
 // --- 4. заголовок страницы из параметров категории ------------------------
@@ -165,7 +185,8 @@ $wrapClass = implode(' ', array_unique($classes));
 // --- 6. выбор макета ------------------------------------------------------
 $layout   = null;
 $sfxWords = preg_split('/\s+/u', $sfx) ?: [];
-if (in_array('vitrina', $sfxWords, true) && is_file(__DIR__ . '/blog_showcase.php')) {
+$isVitrina = (bool) array_filter($sfxWords, static fn (string $w): bool => (bool) preg_match('/^vitrina(-\d+)?$/', $w));
+if ($isVitrina && is_file(__DIR__ . '/blog_showcase.php')) {
     $layout = 'blog_showcase.php';
 } elseif (in_array('perks-page', $sfxWords, true) && is_file(__DIR__ . '/blog_perks.php')) {
     $layout = 'blog_perks.php';
@@ -205,6 +226,10 @@ if ($layout === 'blog_showcase.php'
             $this->lead_items  = $items;
             $this->intro_items = [];
             $this->link_items  = [];
+            // Выборка подменена целиком: штатная пагинация ядра уже ничего не
+            // делит, но её блок остаётся и врёт («Страница 1 из 3» при всех
+            // карточках на одной странице). Макет его не выводит.
+            $f2d20ShowAll = true;
         }
     } catch (\Throwable $e) {
         // Ничего не делаем: останется штатная выборка ядра.
@@ -224,6 +249,7 @@ if ($wrapClass !== '') {
     echo '<div class="' . htmlspecialchars($wrapClass, ENT_QUOTES, 'UTF-8') . '">';
 }
 if ($layout !== null) {
+    // $f2d20ShowAll выставляет ветка выше, если показаны все материалы
     require __DIR__ . '/' . $layout;
 } else {
     require JPATH_ROOT . '/components/com_content/tmpl/category/blog.php';
