@@ -27,11 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ── структура раздела «Крафт»: категория -> (раздел книги, подгруппы или None)
 CRAFT = [
-    ('eda', 'Еда', [('СТАНЦИЯ ПРИГОТОВЛЕНИЯ ПИЩИ', ['ЕДА'])]),
+    ('eda', 'Еда', [('СТАНЦИЯ ПРИГОТОВЛЕНИЯ ПИЩИ', ['ВЕРСТАК', 'ЕДА'])]),
     ('napitki', 'Напитки', [('СТАНЦИЯ ПРИГОТОВЛЕНИЯ ПИЩИ', ['НАПИТКИ'])]),
     ('preparaty', 'Препараты', [('ХИМИЧЕСКАЯ ЛАБОРАТОРИЯ', None),
                                 ('ШПРИЦЫ ДЛЯ ИНЪЕКЦИОННОГО КАРАБИНА', None)]),
-    ('stancii', 'Станции', [('СТАНЦИЯ ПРИГОТОВЛЕНИЯ ПИЩИ', ['ВЕРСТАК'])]),
     ('vzryvchatka', 'Взрывчатка', [('ВЗРЫВЧАТКА', None)]),
     ('mod-oruzhiya', 'Модификации оружия', [('ОРУЖЕЙНЫЙ ВЕРСТАК', None)]),
     ('mod-broni', 'Модификации брони', [('ВЕРСТАК ДЛЯ БРОНИ', None)]),
@@ -152,12 +151,10 @@ def page_title(recipe):
     return recipe['name']
 
 
-def build_recipe_page(recipe, book, img_src='', note=None):
+def build_recipe_page(recipe, book, img_src=''):
     """Страница рецепта: 6+6, картинка слева, таблица справа (как у оружия)."""
     title = page_title(recipe)
-    notes = [('Источник', note)] if note else None
-    return build_weapon_article(title, img_src, render_recipe_table(recipe, book),
-                                notes=notes)
+    return build_weapon_article(title, img_src, render_recipe_table(recipe, book))
 
 
 # ── страницы-списки ---------------------------------------------------------
@@ -174,7 +171,7 @@ def build_index_page(cat_slug, recipes, links=None, note=None):
             '<h2 id="own-title" class="page-title">%s</h2></div></div>\n' % esc(title))
     if note:
         head += ('  <div class="row"><div class="col-12">'
-                 '<div class="note-block">%s</div></div></div>\n' % note)
+                 '<p class="kraft-src">%s</p></div></div>\n' % note)
     if len(recipes) <= 5:
         items = ''.join('<li>%s — сл. %s</li>'
                         % (esc(r['name']), r['complexity']) for r in recipes)
@@ -249,19 +246,14 @@ def build_all(dest=None):
         links = {r['name']: r['slug'] + '.html' for r in rows}
         note = None
         if cat_slug == 'boepripasy':
-            note = ('Рецептов боеприпасов в основной книге правил нет: данные '
-                    'взяты из companion и не являются книжными '
-                    '(отмечены звёздочкой).')
+            note = ('Рецептов боеприпасов в основной книге правил нет: данные взяты '
+                    'из companion и не являются книжными (отмечены звёздочкой).')
         with open(os.path.join(dest, cat_slug + '.html'), 'w', encoding='utf-8') as f:
             f.write(build_index_page(cat_slug, rows, links, note))
         for r in rows:
-            note = None
-            if not r.get('page'):
-                note = ('Данные взяты из companion: рецептов боеприпасов в основной '
-                        'книге правил нет.')
             with open(os.path.join(dest, r['slug'] + '.html'), 'w',
                       encoding='utf-8') as f:
-                f.write(build_recipe_page(r, book, note=note))
+                f.write(build_recipe_page(r, book))
     json.dump(index, open(os.path.join(dest, 'index.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     return index

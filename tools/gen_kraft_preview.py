@@ -62,18 +62,14 @@ def main():
                             if r['name'] == 'Усиленный'][0], book)),
         ('страница рецепта: в книге не заполнена редкость',
          build_recipe_page(by_name['Стейк из Гнуса'], book)),
-        ('страница рецепта из companion — с пометкой источника',
+        ('страница рецепта из companion',
          build_recipe_page(
              [r for r in recipes_of('boepripasy', book, load_companion())
-              if r['name'] == 'Патрон .38'][0], book,
-             note=('Данные взяты из companion: рецептов боеприпасов в основной '
-                   'книге правил нет.'))),
+              if r['name'] == 'Патрон .38'][0], book)),
         ('список категории 6+ — таблица по дизайну книги',
          build_index_page('preparaty', preparaty,
                           {r['name']: '#' + str(i) for i, r in enumerate(preparaty)})),
-        ('список категории до 5 — перечисление',
-         build_index_page('stancii', recipes_of('stancii', book))),
-        ('категория из companion: рецептов в книге нет — пометка источника',
+        ('категория из companion: рецептов в книге нет — строка-пояснение',
          build_index_page('boepripasy',
                           recipes_of('boepripasy', book, load_companion()),
                           None, AMP_NOTE)),
