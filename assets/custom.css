@@ -1217,3 +1217,213 @@ table.xposed td {
     max-height: var(--v-img-box, 230px); max-width: 100%;
     width: auto; height: auto; object-fit: contain;
 }
+
+/* ================= ПРАВИЛА (rules.css) ================= */
+/* Таблицы на страницах «Правила игры» (Навыки, Тесты навыков, Очки действий).
+   Палитра та же, что у карточек оружия: чёрная шапка, кремовые ячейки, рамка 1px #000. */
+.rules-table{border-collapse:collapse;width:100%;margin:18px 0 10px}
+.rules-table th{background:#000;border:1px solid #fff;color:#fff;text-align:left;
+  padding:6px 12px;font-weight:600;font-size:14px}
+.rules-table td{background:rgb(255,235,205);border:1px solid #000;padding:6px 12px;
+  font-size:14px;line-height:1.45;vertical-align:top}
+.rules-table td:first-child{white-space:nowrap}
+@media(max-width:767px){
+  .rules-table th,.rules-table td{padding:4px 6px;font-size:12.5px}
+  .rules-table td:first-child{white-space:normal}}
+
+/* --- статьи раздела «Правила игры» (com_content, без SPPB) --- */
+.rules-lead{font-size:1.06rem;line-height:1.7;margin-bottom:1.4rem}
+.com-content-article__body h2{font-size:30px;line-height:1.2;font-weight:700;
+  margin:2.6rem 0 .9rem}
+.com-content-article__body h3{font-size:22px;line-height:1.25;font-weight:700;
+  margin:1.9rem 0 .6rem}   /* черты по умолчанию нет — см. art-line.css */
+.com-content-article__body p{margin:0 0 .9rem;line-height:1.65}
+.com-content-article__body ul{margin:.4rem 0 1.1rem;padding-left:1.35rem}
+.com-content-article__body li{margin:.25rem 0;line-height:1.6}
+.com-content-article__body table.rules-table{margin:1rem 0 1.4rem}
+@media(max-width:767px){
+  .com-content-article__body h2{font-size:24px;margin:2rem 0 .7rem}
+  .com-content-article__body h3{font-size:19px;margin:1.5rem 0 .5rem}}
+
+/* ================= ШАПКА-БАННЕР (header-hero.css) ================= */
+/* ============================================================================
+   header-hero.css — шапка-баннер сайта (модуль «Header», позиция title).
+
+   Как устроено:
+     • модуль mod_custom «Header» (позиция title) выводит только разметку
+       <div class="site-hero"><img class="site-hero__logo" …></div>;
+     • графика — здесь: фон-пейзаж, затемнение и логотип поверх него;
+     • где показывать — решает привязка модуля к меню (Модули → «Header» →
+       вкладка «Привязка к меню»): сейчас только главная, остальные страницы
+       владелец добавляет сам, CSS от этого не зависит.
+
+   Файл кладётся в custom.css шаблона блоком с маркерами:
+   правки — здесь, затем tools/sync_header_css.sh (идемпотентно, с бэкапом).
+   ============================================================================ */
+
+/* --- полоса на всю ширину окна -------------------------------------------- */
+
+/* Колонка шапки — flex-контейнер (Helix добавляет d-flex), поэтому обёртки
+   модуля растягиваем явно, иначе баннер сжимается по ширине логотипа. */
+#sp-title.site-hero-col,
+.site-hero-col { padding-left: 0 !important; padding-right: 0 !important; }
+
+.site-hero-col .sp-module,
+.site-hero-col .sp-module-content,
+.site-hero-col .mod-custom {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.site-hero-row > .row { margin-left: 0 !important; margin-right: 0 !important; }
+
+/* --- баннер --------------------------------------------------------------- */
+
+.site-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    min-height: 300px;
+    padding: 24px 16px;
+    background: #1c1c1c url('/images/fallout-76.jpg') 50% 55% / cover no-repeat;
+    overflow: hidden;
+}
+
+/* затемнение: центр чуть светлее, края уходят в тёмное — логотип читается */
+.site-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 100% at 50% 45%, rgba(0, 0, 0, .18) 30%, rgba(0, 0, 0, .78) 100%);
+    pointer-events: none;
+}
+
+.site-hero__logo {
+    position: relative;
+    display: block;
+    width: min(720px, 68vw);
+    height: auto;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .65));
+}
+
+/* --- планшет / телефон ---------------------------------------------------- */
+
+@media (max-width: 991px) {
+    .site-hero { min-height: 240px; }
+    .site-hero__logo { width: min(520px, 72vw); }
+}
+
+@media (max-width: 767px) {
+    .site-hero { min-height: 160px; padding: 16px 12px; }
+    .site-hero__logo { width: min(300px, 76vw); }
+}
+
+/* ================= /ШАПКА-БАННЕР ================= */
+
+/* ================= ЛИНИИ В ТЕКСТЕ (art-line.css) ================= */
+/* Черта под заголовком — вещь ситуативная: в одном материале она разделяет
+   подразделы, в другом лезет на картинку или дублирует рамку таблицы.
+   Поэтому по умолчанию линий НЕТ нигде. Включаются они тремя способами:
+
+   1. Отдельный элемент — там, где линия нужна:
+        <hr class="art-line">                 (рекомендуется)
+        <div class="art-line"></div>          (равнозначно)
+      Модификаторы: art-line--short (34em), art-line--tight, art-line--bold.
+
+   2. Класс на самом заголовке:
+        <h3 class="art-line-below">Ранг навыка</h3>
+
+   3. Класс-обёртка или суффикс страницы «content-lines»:
+        <div class="content-lines"> … </div>
+      либо Page Class Suffix = content-lines в пункте меню — тогда линии
+      получают все h3 внутри материала этой страницы.
+      Отменить одну линию внутри такого блока: <h3 class="art-line-off">.
+
+   Ничего из этого не срабатывает само: без класса/элемента черты не будет. */
+
+/* 1. Отдельная линия ------------------------------------------------------- */
+.com-content-article__body hr.art-line,
+.com-content-article__body div.art-line,
+hr.art-line,
+div.art-line{
+  display:block;height:0;margin:1.6rem 0;padding:0;
+  border:0;border-top:1px solid #b9b1a5;background:none;
+  opacity:1;                            /* BS5 гасит hr через opacity */
+  float:none;clear:both;                /* не «ныряет» под обтекающие картинки */
+}
+hr.art-line.art-line--short,
+div.art-line.art-line--short{max-width:34em}
+hr.art-line.art-line--tight,
+div.art-line.art-line--tight{margin:.9rem 0}
+hr.art-line.art-line--bold,
+div.art-line.art-line--bold{border-top-width:2px;border-top-color:#000}
+
+/* 1b. Голый <hr> из редактора (кнопка «горизонтальная линия») ---------------
+   Он появляется только там, где его вставили руками, поэтому его можно
+   оформить в палитру сайта: иначе Bootstrap рисует серую полупрозрачную полосу. */
+.com-content-article__body hr{height:0;margin:1.6rem 0;border:0;
+  border-top:1px solid #b9b1a5;opacity:1}
+
+/* 2. Линия под конкретным заголовком -------------------------------------- */
+h1.art-line-below,
+h2.art-line-below,
+h3.art-line-below,
+h4.art-line-below{
+  padding-bottom:.35rem;border-bottom:1px solid #b9b1a5;
+}
+
+/* 3. Линии у подзаголовков внутри области (обёртка или суффикс страницы) ----
+   Только h3/h4: заголовки разделов (h1/h2) линию не получают — под ними и так
+   идёт пауза, а крупный заголовок с чертой выглядит как подчёркнутый абзац. */
+.content-lines h3:not(.art-line-off),
+.content-lines h4:not(.art-line-off){
+  padding-bottom:.35rem;border-bottom:1px solid #b9b1a5;
+}
+/* Заголовок с картинкой внутри (или сразу после картинки) — без черты:
+   линия не должна липнуть к изображению. */
+.content-lines h3:has(img),
+.content-lines h4:has(img),
+.content-lines figure + h3,
+.content-lines figure + h4{border-bottom:0;padding-bottom:0}
+
+/* Внутри рамок/карточек своих линий не добавляем — там уже есть границы. */
+.rules-table h1,.rules-table h2,.rules-table h3,.rules-table h4,
+.card h1,.card h2,.card h3,.card h4{border-bottom:0;padding-bottom:0}
+
+@media(max-width:767px){
+  hr.art-line,div.art-line{margin:1.2rem 0}
+}
+
+/* ================= ВИТРИНА: ЧИСЛО СТОЛБЦОВ (vitrina-cols.css) =================
+   Тег/класс страницы vitrina-N задаёт число столбцов на широком экране:
+   vitrina-2 → 2, vitrina-3 → 3, vitrina-4 → 4. Без суффикса — 3 (как раньше).
+   Телефон и планшет не меняются: 1 колонка, с 576px — 2.
+   Карточка в сетке тянется по столбцу; ширина карточки = (ширина контейнера
+   минус зазоры) / число столбцов.
+   ============================================================================= */
+.vitrina-2 .v-grid,
+.vitrina-3 .v-grid,
+.vitrina-4 .v-grid { grid-template-columns: 1fr; }
+
+@media (min-width: 576px) {
+    .vitrina-2 .v-grid,
+    .vitrina-3 .v-grid,
+    .vitrina-4 .v-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Бокс под картинку пропорционален ширине карточки (65%), а не зашит в 230 px:
+   при 3 столбцах картинка ~232 px, при 4 — ~178 px, при 2 — ~355 px. */
+.vitrina .v-card__media { flex: 0 0 auto; min-height: 0; height: auto; width: 100%; aspect-ratio: 1 / .65; }
+.vitrina .v-card__media a { height: 100%; }
+.vitrina .v-card__img { max-height: 100%; }
+
+@media (min-width: 992px) {
+    .vitrina-2 .v-grid { grid-template-columns: repeat(2, 1fr); }
+    .vitrina-3 .v-grid { grid-template-columns: repeat(3, 1fr); }
+    .vitrina-4 .v-grid { grid-template-columns: repeat(4, 1fr); }
+}

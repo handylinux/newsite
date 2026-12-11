@@ -1,0 +1,85 @@
+/* ============================================================================
+   Блок «Описание» в статьях расходников (еда / напитки / препараты / прочие).
+   Картинка слева, лор-описание справа, ПЕРЕД таблицей свойств.
+
+   Разметка:
+   <div class="consumable-desc">
+     <div class="consumable-desc__art"><img src="..." alt=""></div>   — или
+     <div class="consumable-desc__art is-placeholder"><span>арт</span></div>
+     <div class="consumable-desc__body">
+       <p>2–5 предложений лора из книги.</p>
+       <p class="consumable-desc__use"><b>Применение:</b> ...</p>
+     </div>
+   </div>
+
+   КУДА: в конец css/custom.css шаблона (после каталожных правил).
+   ========================================================================== */
+
+.consumable-desc {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin: 0 0 1.6rem;
+}
+
+.consumable-desc__art {
+  width: 200px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #F8F1DA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.consumable-desc__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* заглушка, пока арта нет: та же рамка и размер, только пунктир внутри */
+.consumable-desc__art.is-placeholder {
+  border-style: dashed;
+  border-color: #c9c1a4;
+  background: repeating-linear-gradient(45deg, #F8F1DA 0 10px, #f3ebd2 10px 20px);
+}
+.consumable-desc__art.is-placeholder span {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9a937d;
+}
+
+.consumable-desc__body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1b1b1b;
+}
+.consumable-desc__body p { margin: 0 0 .7rem; }
+.consumable-desc__body p:last-child { margin-bottom: 0; }
+
+/* «Применение» / правила использования — отбивка чёрной полосой */
+.consumable-desc__use {
+  margin-top: .9rem;
+  padding: .55rem .8rem;
+  background: #F8F1DA;
+  border-left: 3px solid #FBC638;
+  font-size: 14px;
+}
+.consumable-desc__use b { font-weight: 700; }
+
+@media (max-width: 700px) {
+  .consumable-desc {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .consumable-desc__art {
+    width: 140px;
+  }
+  .consumable-desc__art.is-placeholder span { font-size: 11px; }
+}
