@@ -143,7 +143,8 @@ $vReadMore = 'Подробнее';
 
     <?php // Подкатегории в витрине не выводятся — для них свои пункты меню. ?>
 
-    <?php if (($this->params->def('show_pagination', 1) == 1 || ($this->params->get('show_pagination') == 2)) && ($this->pagination->pagesTotal > 1)) : ?>
+    <?php // Если диспетчер показал все материалы, страниц нет — счётчик не выводим. ?>
+    <?php if (empty($f2d20ShowAll) && ($this->params->def('show_pagination', 1) == 1 || ($this->params->get('show_pagination') == 2)) && ($this->pagination->pagesTotal > 1)) : ?>
         <div class="com-content-category-blog__navigation w-100 v-pagination">
             <?php if ($this->params->def('show_pagination_results', 1)) : ?>
                 <p class="com-content-category-blog__counter counter float-md-end pt-3 pe-2">
