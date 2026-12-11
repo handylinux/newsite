@@ -349,6 +349,8 @@ bash tools/server.sh sql  "SELECT ..."                 # один запрос, 
 
 ## 13. Переопределения шаблона
 
+Обновление Joomla (бэкап, PHP, порядок для J5 → J6, проверка после) — `docs/joomla-update.md`.
+
 Исходники в `templates-override/helix/com_content/`, на сайте — в
 `templates/shaper_helixultimate/html/com_content/`.
 
