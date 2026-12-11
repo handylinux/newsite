@@ -64,7 +64,20 @@ $vPlaceholder = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" 
     . '</svg>';
 
 $vReadMore = 'Подробнее';
+
+// Маркер карточки «картинка + текст статьи» (img+fulltext-N, img-fulltext-N,
+// img_fulltext_N — разделители нормализуются): карточка без CTA, в теле — таблица
+// рецепта из текста статьи. Маркер и число столбцов разбирает blog.php,
+// здесь только спрашиваем, включён ли он.
+$vImgFull = false;
+foreach ((array) ($sfxWords ?? []) as $vWord) {
+    if (function_exists('helix_vitrina_is_imgfulltext') && helix_vitrina_is_imgfulltext($vWord)) {
+        $vImgFull = true;
+        break;
+    }
+}
 ?>
+
 <div class="com-content-category-blog blog vitrina <?php echo $this->escape($sfx); ?>">
     <?php if ($this->params->get('show_page_heading')) : ?>
         <div class="page-header">
@@ -101,6 +114,16 @@ $vReadMore = 'Подробнее';
                 //   1) готовое превью images/cards/<алиас>.webp (240 px — его и грузим);
                 //   2) PNG по алиасу в папке витрины (старые разделы);
                 //   3) первое <img> из introtext статьи (каталоги держат фото в тексте).
+                // Текст статьи для карточки: только таблица (.hstat-table),
+                // чтобы не дублировать заголовок и картинку карточки.
+                $vBody = '';
+                if ($vImgFull) {
+                    $vRaw = (string) $item->introtext . (string) $item->fulltext;
+                    if (preg_match('#<table[^>]*class="[^"]*hstat-table[^"]*"[^>]*>.*?</table>#is', $vRaw, $vMT)) {
+                        $vBody = $vMT[0];
+                    }
+                }
+
                 $thumb = 'images/cards/' . $item->alias . '.webp';
                 $src  = $folder . '/' . $item->alias . '.png';
                 $path = JPATH_ROOT . '/' . $src;
@@ -130,12 +153,18 @@ $vReadMore = 'Подробнее';
                     </div>
                     <?php endif; ?>
 
+                    <?php if ($vImgFull && $vBody !== '') : ?>
+                    <div class="v-card__body"><?php echo $vBody; ?></div>
+                    <?php endif; ?>
+
+                    <?php if (!$vImgFull) : ?>
                     <div class="wrapper">
                         <a class="cta" href="<?php echo $link; ?>">
                             <span><?php echo $this->escape($vReadMore); ?></span>
                             <span><?php echo $vArrow; ?></span>
                         </a>
                     </div>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </div>

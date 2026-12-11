@@ -90,13 +90,30 @@ if (!function_exists('helix_vitrina_category_tags')) {
     }
 }
 
+if (!function_exists('helix_vitrina_norm_word')) {
+    /** Слово-маркер к единому виду: нижний регистр, разделители «+» и «_» → «-». */
+    function helix_vitrina_norm_word(string $word): string
+    {
+        return str_replace(['+', '_'], '-', mb_strtolower(trim($word)));
+    }
+}
+
+if (!function_exists('helix_vitrina_is_imgfulltext')) {
+    /** Маркер карточки «картинка + текст статьи», суффикс — число столбцов. */
+    function helix_vitrina_is_imgfulltext(string $word): bool
+    {
+        return (bool) preg_match('/^img-fulltext(-\d+)?$/', helix_vitrina_norm_word($word));
+    }
+}
+
 if (!function_exists('helix_vitrina_has_marker')) {
     /** Есть ли среди слов маркер вида страницы. */
     function helix_vitrina_has_marker(array $words): bool
     {
         foreach ($words as $word) {
             if (in_array($word, ['perks-page', 'origins-page'], true)
-                || preg_match('/^vitrina(-\d+)?$/', $word)) {
+                || preg_match('/^vitrina(-\d+)?$/', $word)
+                || helix_vitrina_is_imgfulltext($word)) {
                 return true;
             }
         }
@@ -150,7 +167,8 @@ if (!$tagPlain && $catId > 0) {
             if ($w === 'plain') {
                 continue;
             }
-            $isMarker = (bool) preg_match('/^(vitrina(-\d+)?|perks-page|origins-page)$/', $w);
+            $isMarker = (bool) preg_match('/^(vitrina(-\d+)?|perks-page|origins-page)$/', $w)
+                || helix_vitrina_is_imgfulltext($w);
             if ($isMarker) {
                 if (!$tagLayout) {                  // свой маркер главнее
                     $ancestorWords[] = $w;
@@ -177,6 +195,7 @@ if ($tagPlain) {
     $tagWords = array_values(array_filter(
         $tagWords,
         static fn (string $w): bool => !preg_match('/^vitrina(-\d+)?$/', $w)
+            && !helix_vitrina_is_imgfulltext($w)
     ));
 }
 
@@ -206,6 +225,16 @@ foreach (preg_split('/\s+/u', $sfx) as $word) {
     if ($word === '' || preg_match('/^(folder-|.*-page$|plain$)/i', $word)) {
         continue;                                   // служебные маркеры
     }
+    if (helix_vitrina_is_imgfulltext($word)) {
+        // маркер карточки с текстом: сам по себе классом не становится,
+        // но задаёт число столбцов той же сеткой, что и витрина
+        if (preg_match('/-(\d+)$/', helix_vitrina_norm_word($word), $mm)) {
+            $classes[] = 'vitrina-' . $mm[1];
+        } elseif (!in_array('vitrina', $classes, true)) {
+            $classes[] = 'vitrina';
+        }
+        continue;
+    }
     $classes[] = $word;
 }
 $wrapClass = implode(' ', array_unique($classes));
@@ -213,7 +242,8 @@ $wrapClass = implode(' ', array_unique($classes));
 // --- 6. выбор макета ------------------------------------------------------
 $layout   = null;
 $sfxWords = preg_split('/\s+/u', $sfx) ?: [];
-$isVitrina = (bool) array_filter($sfxWords, static fn (string $w): bool => (bool) preg_match('/^vitrina(-\d+)?$/', $w));
+$isVitrina = (bool) array_filter($sfxWords, static fn (string $w): bool =>
+    (bool) preg_match('/^vitrina(-\d+)?$/', $w) || helix_vitrina_is_imgfulltext($w));
 if ($isVitrina && is_file(__DIR__ . '/blog_showcase.php')) {
     $layout = 'blog_showcase.php';
 } elseif (in_array('perks-page', $sfxWords, true) && is_file(__DIR__ . '/blog_perks.php')) {

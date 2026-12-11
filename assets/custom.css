@@ -1438,3 +1438,11 @@ h4.art-line-below{
     .vitrina-3 .v-grid { grid-template-columns: repeat(3, 1fr); }
     .vitrina-4 .v-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* --- карточка img+fulltext: таблица рецепта внутри карточки витрины --- */
+.v-card__body{margin-top:10px}
+.v-card__body .hstat-table{font-size:12.5px}
+.v-card__body .hstat-table th{white-space:normal;width:44%;font-size:11.5px;padding:4px 6px}
+.v-card__body .hstat-table td{padding:4px 6px}
+.v-card__body .hstat-table td p.ing{margin:0 0 2px}
+.v-card__body .hstat-table td p.ing:last-child{margin-bottom:0}

@@ -29,7 +29,9 @@ if ($r && $r->num_rows) {
         'служебный маркер витрины: число столбцов', '', 1, NULL, NULL, 1, '{}', '', '', '{}',
         0, UTC_TIMESTAMP(), '', 0, UTC_TIMESTAMP(), '{}', '{}', 0, '*', 1, NULL, NULL)");
     $m->commit();
-    $tag = (int) $m->insert_id;
+    // insert_id после commit() в этом окружении приходит нулём — берём id по алиасу
+    $tag = (int) ($m->query("SELECT id FROM {$p}tags WHERE alias='$alias' LIMIT 1")->fetch_row()[0] ?? 0);
+    if (!$tag) { fwrite(STDERR, 'тег создан, но id не найден' . PHP_EOL); exit(1); }
     echo "тег $alias создан: id $tag" . PHP_EOL;
 }
 $m->query("DELETE FROM {$p}contentitem_tag_map WHERE type_alias='com_content.category'
