@@ -32,6 +32,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -63,12 +64,21 @@ GENERIC_ICONS = ('iconweight', 'icondamage', 'iconrad', 'iconap', 'iconhp', 'ico
 GOOD_WORDS = ('icon', 'inv', 'inventory')
 
 
-def api(params: dict) -> dict:
+def api(params: dict, tries: int = 3) -> dict:
     params = dict(params, format='json')
     url = WIKI_API + '?' + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode('utf-8'))
+    # вики иногда отвечает 429/5xx при частых запросах — повторяем с паузой,
+    # иначе прогон ложно показывает «нет страницы» и портит отчёт
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode('utf-8'))
+        except Exception:
+            if attempt == tries - 1:
+                raise
+            time.sleep(1.5 * (attempt + 1))
+    return {}
 
 
 def norm(s: str) -> str:
@@ -224,6 +234,35 @@ def search_files(name: str) -> list[dict]:
 
 # Приоритет владельца: классика (Fallout 1, 2) → Fallout 4 → New Vegas → Fallout 3 → 76.
 # Для каждой игры на вики своя страница предмета: «Jet (Fallout 2)», «Med-X (Fallout 4)» …
+# Вариант хема без собственной иконки → берём арт базового предмета.
+# Правило владельца: «Психобафф? Значит психо. Баффвинт? Значит баффаут.
+# Ментаты ягодные/оранжевые/виноградные — ментаты». Список составлен осознанно,
+# по одному предмету; ничего не выводится автоматически из названия.
+PARENT = {
+    'mentats-orange': 'mentats',
+    'mentats-grape': 'mentats',
+    'psychobuff': 'psycho',
+    'psychotats': 'psycho',
+    'psycho-jet': 'psycho',
+    'buffjet': 'buffout',
+    'ultra-jet': 'jet',
+    'jet-fuel': 'jet',
+    # дополнено по инфобоксам самой вики (она сама ставит этим предметам иконку
+    # базового): Overdrive → Psycho, Calmex → Med-X, Skeeto Spit → Blood pack,
+    # Refreshing beverage → Beer
+    'overdrive': 'psycho',
+    'calmex': 'med-x',
+    'skeeto-spit': 'blood-pack',
+    'refreshing-beverage': 'beer',
+}
+
+# Предметы, у которых на вики своя страница с «чужой» иконкой в инфобоксе:
+# берём её как есть, без проверки имени файла. Сок смоляники в FO76 рисуется
+# иконкой ежевичного сока — другой картинки для него не существует.
+PARENT_FILE = {
+    'tarberry-juice': 'Tarberry juice',
+}
+
 GAME_PRIORITY = (
     ('FO1', '(Fallout)'),
     ('FO2', '(Fallout 2)'),
@@ -437,6 +476,13 @@ def main() -> None:
             entry = known.get(alias, {})
             # из карты берём только то, что человек поправил руками (manual: true)
             manual = entry if entry.get('manual') else {}
+            if (ART / f'{alias}.webp').exists() and entry:
+                rows.append({'alias': alias, 'item': title, 'id': iid, 'query': name_en,
+                             'page': entry.get('page', ''), 'file': f'{alias}.webp',
+                             'source': entry.get('source', ''), 'score': '',
+                             'status': 'ок, уже есть в кэше'})
+                print(f'  = {alias:24} {title:26} уже есть: {alias}.webp')
+                continue
             if entry.get('skip'):
                 rows.append({'alias': alias, 'item': title, 'id': iid, 'query': name_en,
                              'page': '', 'file': '', 'source': '', 'score': '',
@@ -516,6 +562,51 @@ def main() -> None:
                 row['status'] = f'ошибка загрузки: {e}'
             rows.append(row)
             time.sleep(PAUSE)
+
+    # ── варианты без своей иконки получают арт базового предмета ──────────────
+    for alias, parent in PARENT.items():
+        dst = ART / f'{alias}.webp'
+        src = ART / f'{parent}.webp'
+        if not src.exists():
+            continue
+        row = next((r for r in rows if r['alias'] == alias), None)
+        if row is None or row['status'].startswith('ок'):
+            continue
+        if not args.dry and not dst.exists():
+            shutil.copyfile(src, dst)
+        pend = known.get(parent, {})
+        row.update({'file': f'{alias}.webp', 'source': pend.get('source', ''),
+                    'page': pend.get('page', ''), 'status': f'ок, арт родителя: {parent}'})
+        mapping[alias] = {'file': f'{alias}.webp', 'page': pend.get('page', ''),
+                          'source': pend.get('source', ''), 'parent': parent, 'manual': True}
+        print(f'  ↳ {alias:24} {row["item"]:26} арт родителя: {parent}')
+
+    for alias, page in PARENT_FILE.items():
+        dst = ART / f'{alias}.webp'
+        row = next((r for r in rows if r['alias'] == alias), None)
+        if row is None or row['status'].startswith('ок'):
+            continue
+        if dst.exists() and not args.dry:
+            pend = known.get(alias, {})
+            row.update({'file': dst.name, 'source': pend.get('source', ''), 'page': page,
+                        'status': 'ок, иконка со страницы вики'})
+            mapping[alias] = {'file': dst.name, 'page': page,
+                              'source': pend.get('source', ''), 'manual': True}
+            print(f'  ↳ {alias:24} {row["item"]:26} иконка уже есть: {dst.name}')
+            continue
+        img = infobox_image(page) or page_image(page)
+        if not img:
+            continue
+        if not args.dry:
+            try:
+                dst.write_bytes(to_card(download(img['url'] + '?width=400'), args.size))
+            except Exception as e:
+                row['status'] = f'ошибка загрузки: {e}'
+                continue
+        row.update({'file': f'{alias}.webp', 'source': img['url'], 'page': page,
+                    'status': 'ок, иконка со страницы вики'})
+        mapping[alias] = {'file': f'{alias}.webp', 'page': page, 'source': img['url'], 'manual': True}
+        print(f'  ↳ {alias:24} {row["item"]:26} иконка со страницы: {page} / {Path(img["title"]).name}')
 
     if rows:
         new = not REPORT.is_file()
