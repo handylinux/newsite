@@ -30,7 +30,19 @@ HINTS = {
 
 
 def index_html():
+    """Общий список: выбор арта, скриншоты, живые страницы."""
+    art = OUT / 'art' / 'index.html'
+    shots = OUT / 'shots' / 'index.html'
     rows = []
+
+    def card(href, title, hint):
+        rows.append('<li><a href="%s">%s</a><span>%s</span></li>' % (href, title, hint))
+
+    if art.exists():
+        n = len([p for p in (OUT / 'art').iterdir() if p.is_dir()])
+        card('/out/art/index.html', 'Выбор арта', 'кандидаты-референсы для генерации, %d предмет(ов)' % n)
+    if shots.exists():
+        card('/out/shots/index.html', 'Скриншоты страниц', 'desktop и phone, напитки')
     for f in sorted(OUT.glob('*.html')):
         title = f.name
         try:
@@ -39,31 +51,24 @@ def index_html():
                 title = re.sub(r'\s+', ' ', m.group(1)).strip()
         except OSError:
             pass
-        hint = HINTS.get(f.name, '')
-        rows.append('<li><a href="/out/%s">%s</a>%s</li>'
-                    % (f.name, title, ('<span>%s</span>' % hint) if hint else ''))
+        card('/out/%s' % f.name, title, HINTS.get(f.name, 'страница превью'))
     if not rows:
-        rows.append('<li>пусто — соберите превью: <code>python3 tools/build_drinks.py</code></li>')
+        card('/previews', 'пусто', 'соберите: python3 tools/build_drinks.py')
     return """<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Превью каталога</title>
 <style>
-body{margin:0;padding:38px 22px;font:15px/1.6 system-ui,sans-serif;background:#f7f3ec;color:#1c1c1c}
-h1{font-size:24px;margin:0 0 4px} p.sub{color:#6b6357;margin:0 0 22px}
+body{margin:0;padding:34px 20px;font:15px/1.6 system-ui,sans-serif;background:#f7f3ec;color:#1c1c1c}
+h1{font-size:23px;margin:0 0 4px} p.sub{color:#6b6357;margin:0 0 20px;font-size:13px}
 ul{list-style:none;padding:0;margin:0;max-width:760px}
-li{background:#fff;border:1px solid #e2d9c8;border-radius:8px;padding:14px 16px;margin:0 0 10px}
+li{background:#fff;border:1px solid #e2d9c8;border-radius:8px;padding:13px 16px;margin:0 0 10px}
 li a{font-weight:700;color:#8a3b12;text-decoration:none} li a:hover{text-decoration:underline}
-li span{display:block;color:#6b6357;font-size:13px}
+li span{display:block;color:#6b6357;font-size:12.5px}
 code{background:#efe8db;padding:1px 5px;border-radius:4px}
 </style></head><body>
 <h1>Превью каталога</h1>
-<p class="sub">Собранные страницы из <code>out/</code>. Пересборка:
-<code>python3 tools/build_drinks.py</code>.</p>
+<p class="sub">Собранное из <code>out/</code>.</p>
 <ul>%s</ul></body></html>""" % ''.join(rows)
-
-
-GALLERY = OUT / 'shots' / 'index.html'       # на «/» — скриншоты, если они есть
-FIRST = OUT / 'preview-drinks.html'          # иначе — собранная страница
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -71,13 +76,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # панель превью открывает корень: если собраны скриншоты — показываем их,
         # иначе собранную страницу; список превью — /previews
         if self.path == '/':
-            target = GALLERY if GALLERY.exists() else FIRST
-            if target.exists():
-                self.send_response(302)
-                self.send_header('Location', '/' + target.relative_to(ROOT).as_posix())
-                self.send_header('Content-Length', '0')
-                self.end_headers()
-                return
+            self.send_response(302)
+            self.send_header('Location', '/previews')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
         if self.path in ('/previews', '/index.html'):
             body = index_html().encode('utf-8')
             self.send_response(200)
