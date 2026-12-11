@@ -254,6 +254,11 @@ PARENT = {
     'calmex': 'med-x',
     'skeeto-spit': 'blood-pack',
     'refreshing-beverage': 'beer',
+    # по решению владельца: «Картофельный сок» — иконка дынного сока (своего
+    # файла на вики нет вообще), «Фьюри» — иконка Психо (на странице только
+    # записка-рецепт)
+    'potato-juice': 'melon-juice',
+    'fury': 'psycho',
 }
 
 # Предметы, у которых на вики своя страница с «чужой» иконкой в инфобоксе:
@@ -483,6 +488,12 @@ def main() -> None:
                              'status': 'ок, уже есть в кэше'})
                 print(f'  = {alias:24} {title:26} уже есть: {alias}.webp')
                 continue
+            if alias in PARENT:
+                rows.append({'alias': alias, 'item': title, 'id': iid, 'query': name_en,
+                             'page': '', 'file': '', 'source': '', 'score': '',
+                             'status': f'ждёт арт родителя: {PARENT[alias]}'})
+                print(f'  … {alias:24} {title:26} своя иконка не ищется (вариант {PARENT[alias]})')
+                continue
             if entry.get('skip'):
                 rows.append({'alias': alias, 'item': title, 'id': iid, 'query': name_en,
                              'page': '', 'file': '', 'source': '', 'score': '',
@@ -570,9 +581,9 @@ def main() -> None:
         if not src.exists():
             continue
         row = next((r for r in rows if r['alias'] == alias), None)
-        if row is None or row['status'].startswith('ок'):
+        if row is None or row['status'].startswith('ок, арт родителя'):
             continue
-        if not args.dry and not dst.exists():
+        if not args.dry:
             shutil.copyfile(src, dst)
         pend = known.get(parent, {})
         row.update({'file': f'{alias}.webp', 'source': pend.get('source', ''),
