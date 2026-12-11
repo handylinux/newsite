@@ -52,6 +52,10 @@ def art_bytes(name: str) -> bytes:
         local = folder / name
         if local.is_file():
             return local.read_bytes()
+        # свои арты кладём в WebP (art_finalize --local): ищем и его
+        alt = local.with_suffix('.webp')
+        if alt.is_file():
+            return alt.read_bytes()
     with urllib.request.urlopen(RAW + name, timeout=60) as r:
         data = r.read()
     CACHE.mkdir(parents=True, exist_ok=True)

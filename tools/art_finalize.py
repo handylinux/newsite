@@ -112,6 +112,9 @@ def main():
     ap.add_argument('--obj-min', type=int, default=OBJ_MIN,
                     help='яркость, ниже которой пиксель считается предметом (200); '
                          'для генераций с пятнами на бумаге снизить до 170')
+    ap.add_argument('--local', action='store_true',
+                    help='положить исходник ещё и в art-local/<alias>.(webp|png) — оттуда '
+                         'скрипты раскладывают версии на сайт (в git)')
     ap.add_argument('--keep-margin', action='store_true',
                     help='не обрезать поле (если предмет уже по центру с нужными полями)')
     args = ap.parse_args()
@@ -143,6 +146,18 @@ def main():
         im.save(out, 'WEBP', quality=88, method=6)
     else:
         im.save(out, 'PNG', optimize=True)
+    if args.local:
+        local_dir = ROOT / 'art-local'
+        local_dir.mkdir(parents=True, exist_ok=True)
+        # в git кладём WebP, если он есть: PNG с полупрозрачной бумагой весит
+        # в 10 раз больше, а на сайте всё равно пережимается
+        local = local_dir / (args.alias + ('.webp' if args.webp else '.png'))
+        if args.webp:
+            im.save(local, 'WEBP', quality=92, method=6)
+        else:
+            im.save(local, 'PNG', optimize=True)
+        print('  источник для сайта: %s (%.0f КБ)' % (local.relative_to(ROOT),
+                                                    local.stat().st_size / 1024))
     kb = out.stat().st_size / 1024
     print('%s → %s  %dx%d, %.0f КБ%s' % (src.name, out.relative_to(ROOT), im.width, im.height,
                                         kb, ', бумага вырезана' if args.transparent else ''))

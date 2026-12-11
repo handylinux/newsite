@@ -55,12 +55,17 @@ def main():
             size = f.stat().st_size / 1024
             with Image.open(f) as im:
                 w, h = im.size
+                alpha = 0.0
+                if im.mode == 'RGBA':
+                    alpha = im.split()[3].histogram()[0] / (w * h) * 100
             title = names.get(f.stem, f.stem.replace('-', ' '))
             rows.append(
                 '<figure><img src="/images/%s/%s" alt="%s" loading="lazy">'
-                '<figcaption><b>%s</b><span>/%s/%s · %dx%d · %.0f КБ</span></figcaption></figure>'
+                '<figcaption><b>%s</b><span>/%s/%s · %dx%d · %.0f КБ%s</span>'
+                '</figcaption></figure>'
                 % (esc(section.name), esc(f.name), esc(title), esc(title),
-                   esc(section.name), esc(f.name), w, h, size))
+                   esc(section.name), esc(f.name), w, h, size,
+                   (' · фон прозрачный %d%%' % alpha) if alpha else ' · без альфы'))
             n += 1
         cards.append('<h2>%s <span>%d</span></h2><div class="grid">%s</div>'
                      % (esc(section.name), len(files), ''.join(rows)))
@@ -77,7 +82,10 @@ h2 span{color:#a4906f;font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 figure{margin:0;background:#fffdf9;border:1px solid #e2d9c8;border-radius:8px;
  display:flex;flex-direction:column;align-items:center;padding:10px 10px 8px}
-figure img{max-width:100%;max-height:300px;height:auto;display:block}
+figure img{max-width:100%;max-height:300px;height:auto;display:block;
+ background-image:linear-gradient(45deg,#e8e2d6 25%,transparent 25%,transparent 75%,#e8e2d6 75%),
+ linear-gradient(45deg,#e8e2d6 25%,transparent 25%,transparent 75%,#e8e2d6 75%);
+ background-size:16px 16px;background-position:0 0,8px 8px}
 figcaption{font-size:12.5px;text-align:center;margin-top:8px}
 figcaption b{display:block}
 figcaption span{color:#8b7f6d;font-size:11.5px;word-break:break-all}
