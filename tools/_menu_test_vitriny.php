@@ -66,6 +66,19 @@ $items = [
         ],
     ],
     [
+        'title'  => 'Тест: витрина 3 столбца, карточка 274, зазор 20',
+        'alias'  => 'vitrina-3-274-g20',
+        'params' => [
+            'pageclass_sfx'      => 'vitrina vitrina-3 vitrina-w274 vitrina-g20',
+            'num_lead'           => '0',
+            'num_intro_articles' => '0',
+            'num_links'          => '0',
+            'show_pagination'    => '0',
+            'show_page_heading'  => '0',
+            'show_category_title' => '1',
+        ],
+    ],
+    [
         'title'  => 'Тест: витрина 4 столбца',
         'alias'  => 'vitrina-4',
         'params' => [

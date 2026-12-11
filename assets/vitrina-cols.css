@@ -32,6 +32,11 @@
     }
 }
 
+/* зазор между столбцами 20 px (1,25rem) — складывается с vitrina-w274 */
+@media (min-width: 992px) {
+    .vitrina-g20 .v-grid { column-gap: 1.25rem; }
+}
+
 /* компактная карточка: тест «мелких» карточек */
 .vitrina-compact { --v-img-box: 160px; --v-img-max: 160px; }
 .vitrina-compact .v-grid { gap: 1.6rem .8rem; }
