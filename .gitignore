@@ -4,7 +4,6 @@ datacache/
 previews/
 image-search/
 art-cache/
-art-local/
 *.bak-*
 __pycache__/
 .venv/
