@@ -2,8 +2,8 @@
    Тег/класс страницы vitrina-N задаёт число столбцов на широком экране:
    vitrina-2 → 2, vitrina-3 → 3, vitrina-4 → 4. Без суффикса — 3 (как раньше).
    Телефон и планшет не меняются: 1 колонка, с 576px — 2.
-   vitrina-compact — модификатор для теста: карточка и картинка примерно на 30%
-   меньше (бокс под картинку 160px, карточка не шире 250px, заголовок 1rem).
+   Карточка в сетке тянется по столбцу; ширина карточки = (ширина контейнера
+   минус зазоры) / число столбцов.
    ============================================================================= */
 .vitrina-2 .v-grid,
 .vitrina-3 .v-grid,
@@ -15,27 +15,14 @@
     .vitrina-4 .v-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Бокс под картинку пропорционален ширине карточки (65%), а не зашит в 230 px:
+   при 3 столбцах картинка ~232 px, при 4 — ~178 px, при 2 — ~355 px. */
+.vitrina .v-card__media { flex: 0 0 auto; min-height: 0; height: auto; width: 100%; aspect-ratio: 1 / .65; }
+.vitrina .v-card__media a { height: 100%; }
+.vitrina .v-card__img { max-height: 100%; }
+
 @media (min-width: 992px) {
     .vitrina-2 .v-grid { grid-template-columns: repeat(2, 1fr); }
     .vitrina-3 .v-grid { grid-template-columns: repeat(3, 1fr); }
     .vitrina-4 .v-grid { grid-template-columns: repeat(4, 1fr); }
 }
-
-/* фиксированная карточка 274 px: 3 столбца, узкие промежутки, сетка по центру
-   (вариант владельца: карточка как в 4-колоночной витрине, но столбцов три) */
-@media (min-width: 992px) {
-    .vitrina-w274 .v-grid {
-        grid-template-columns: repeat(3, 274px);
-        justify-content: center;
-        column-gap: .6rem;
-        row-gap: 1.6rem;
-    }
-}
-
-/* компактная карточка: тест «мелких» карточек */
-.vitrina-compact { --v-img-box: 160px; --v-img-max: 160px; }
-.vitrina-compact .v-grid { gap: 1.6rem .8rem; }
-.vitrina-compact .v-card { padding: .7rem .55rem .65rem; width: 100%; max-width: 250px; margin-inline: auto; }
-.vitrina-compact .v-card__title { font-size: 1rem; margin: 0 0 .5rem; }
-.vitrina-compact .v-card__media { margin: 0 0 .6rem; }
-.vitrina-compact .cta { padding: 6px 18px; font-size: 14px; }
