@@ -424,14 +424,40 @@ def download(url: str) -> bytes:
 
 
 def to_card(raw: bytes, size: int = SIZE) -> bytes:
-    """Квадрат с прозрачным фоном, вписанный по длинной стороне; webp."""
+    """Холст 240×240, предмет вписан в бокс 150×200 — один «вес» у всех.
+
+    Разные спрайты приходят с разным количеством прозрачных полей: бутылка
+    занимает 55×186, банка ментолов — 198×206. Если вписывать по длинной стороне,
+    банка на карточке выглядит вдвое крупнее бутылки («дынный сок крупно, пиво
+    нормально»). Поэтому предмет вписывается в прямоугольник 150×200 внутри
+    холста:
+      • узкое и высокое (бутылка, шприц) упирается в 200 по высоте — как раньше;
+      • широкое (банка, пакет крови) упирается в 150 по ширине и выходит мельче.
+    Прозрачные поля обрезаются по альфе до вписывания, чтобы «воздух» исходника
+    не влиял. Пиксель-арт классики (≤96 px) поднимаем целым множителем с NEAREST.
+    """
     im = Image.open(io.BytesIO(raw)).convert('RGBA')
-    im.thumbnail((size, size), Image.LANCZOS)
-    # Классические иконки крошечные (40–80 px) — слегка поднимаем, но без фанатизма.
-    if min(im.size) < 96:
-        k = min(2.5, 160 / min(im.size))
-        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    bbox = im.getbbox()
+    if bbox:
+        im = im.crop(bbox)
+
+    box_w, box_h = int(size * 0.625), int(size * 0.833)   # 150 × 200
+    k = min(box_w / im.width, box_h / im.height)
+
+    if k < 1:                                    # уменьшаем
+        im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    elif k > 1:                                  # увеличиваем
+        if max(im.size) <= 96:                   # классика: целый множитель + NEAREST
+            step = max(2, int(k))
+            im = im.resize((im.width * step, im.height * step), Image.NEAREST)
+            k2 = min(box_w / im.width, box_h / im.height)
+            if k2 < 1:
+                im = im.resize((max(1, round(im.width * k2)), max(1, round(im.height * k2))), Image.LANCZOS)
+        else:
+            im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+
     canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    # по вертикали — прижимаем к низу бокса: предметы «стоят» на одной линии
     canvas.paste(im, ((size - im.width) // 2, (size - im.height) // 2), im)
     buf = io.BytesIO()
     canvas.save(buf, 'WEBP', quality=92, method=6)
