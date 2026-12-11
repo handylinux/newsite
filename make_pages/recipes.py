@@ -111,14 +111,19 @@ def ingredients(recipe, book):
     return [(material_name(m['name']), m['count']) for m in rows or []]
 
 
+CRAFT_ATTRIBUTE = 'ИНТ'
+
+
 def check_text(recipe):
-    """«Проверка»: навык и перки книги (перк — требованием, навык — проверкой)."""
-    parts = []
-    if recipe['perks']:
-        parts.append(', '.join(recipe['perks']))
+    """«Проверка» — атрибут + навык: «ИНТ + Наука». Перки в проверку не входят,
+    они выводятся отдельной строкой «Перки»."""
     if recipe['skill']:
-        parts.append(recipe['skill'])
-    return ' + '.join(parts) if len(parts) < 2 else parts[0] + ' · ' + parts[1]
+        return '%s + %s' % (CRAFT_ATTRIBUTE, recipe['skill'])
+    return CRAFT_ATTRIBUTE
+
+
+def perks_text(recipe):
+    return ', '.join(recipe['perks'] or [])
 
 
 def render_recipe_table(recipe, book):
@@ -130,6 +135,8 @@ def render_recipe_table(recipe, book):
     out = ['<table class="hstat-table wep-auto"><tbody>']
     out.append('<tr><th>Ингредиенты</th><td>%s</td></tr>' % ing_html)
     out.append('<tr><th>Проверка</th><td>%s</td></tr>' % esc(check_text(recipe)))
+    if recipe['perks']:
+        out.append('<tr><th>Перки</th><td>%s</td></tr>' % esc(perks_text(recipe)))
     out.append('<tr><th>Сложность</th><td>%s</td></tr>'
                % (recipe['complexity'] if recipe['complexity'] else '—'))
     out.append('<tr><th>Редкость</th><td>%s</td></tr>'
