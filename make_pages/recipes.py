@@ -50,9 +50,13 @@ def slugify(s):
 
 
 def unique_slug(recipe, used):
-    """Слаг уникален: имя + подгруппа (в книге 26 повторяющихся имён)."""
-    base = slugify('%s %s' % (recipe['name'], recipe.get('subgroup') or
-                              recipe.get('section') or ''))
+    """Слаг уникален: имя + подгруппа (в книге 26 повторяющихся имён).
+    «ВЕРСТАК» у станции приготовления пищи — артефакт разбора шапки, в слаг не идёт."""
+    subgroup = recipe.get('subgroup')
+    if subgroup == 'ВЕРСТАК':
+        subgroup = None
+    base = slugify('%s %s' % (recipe['name'], subgroup) if subgroup
+                   else recipe['name'])
     slug = base
     n = 1
     while slug in used:
@@ -255,7 +259,8 @@ def build_all(dest=None):
             r['slug'] = unique_slug(r, used)
             slugs.append(r['slug'])
         index[cat_slug] = {'title': title, 'count': len(rows),
-                           'recipes': [{'name': r['name'], 'slug': r['slug'],
+                           'recipes': [{'name': r['name'], 'title': page_title(r),
+                                        'slug': r['slug'],
                                         'complexity': r['complexity'],
                                         'page': r.get('page')} for r in rows]}
         links = {r['name']: r['slug'] + '.html' for r in rows}
