@@ -754,8 +754,8 @@ companion. Перед созданием кастомных полей чита�
 
 ```html
 <div class="row">
-<div class="col-12 col-lg-5 hero-img"><img alt="Название" src="/images/cards/<алиас>.webp" loading="lazy" decoding="async"></div>
-<div class="col-12 col-lg-7">
+<div class="col-12 col-lg-6 hero-img"><img alt="Название" src="/images/cards/<алиас>.webp" loading="lazy" decoding="async"></div>
+<div class="col-12 col-lg-6">
 <p class="descr">…</p>
 </div></div>
 <div class="note-block"><p class="descr"><b>Применение:</b> …</p></div>
@@ -767,6 +767,8 @@ companion. Перед созданием кастомных полей чита�
   заглушка, без плашки и без заливки (`docs/art-spec-karty.md`).
 - «Применение / Как пользоваться» — `note-block` с `<p class="descr">`, один блок на статью,
   даже если абзацев несколько.
+- Пропорции блока — **6+6** (картинка | текст). Это дефолт; 5+7 и прочие деления — только
+  если владелец их явно попросил. Расходники переведены на 6+6 (57 статей).
 - Расходники переведены на эту разметку: `tools/_unify_consumable_desc.php` (`--dry` / `--apply`),
   обработано 57 статей кат. 50/51/52. Мой прежний `.consumable-desc` из custom.css удалён.
 - Еда арта не требует сверх блока: у неё `images/hero/<алиас>.webp` (640 px), у расходников
