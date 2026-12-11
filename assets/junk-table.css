@@ -1,0 +1,33 @@
+/* ================= ХЛАМ: таблицы d20 (junk-table.css) =================
+   Страница-справочник: 9 таблиц по броску d20, у каждой строки id="junk_<key>",
+   на него ссылаются рецепты и материалы. Артов и карточек нет — только таблицы. */
+.junk-lead { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.6rem; }
+
+.junk-grid { display: grid; gap: 1.5rem 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 1200px) { .junk-grid { grid-template-columns: 1fr 1fr; } }
+
+.junk-block { margin: 0; }
+.junk-block__title { font-size: 1.02rem; font-weight: 700; margin: 0 0 .5rem; line-height: 1.25; }
+.junk-block__face { font-weight: 400; opacity: .65; font-size: .82rem; white-space: nowrap; }
+
+.junk-table { width: 100%; font-size: .84rem; table-layout: fixed; }
+.junk-col-face { width: 3.4rem; }
+.junk-col-num { width: 3.8rem; }
+.junk-table th { font-size: .72rem; letter-spacing: .02em; padding: 5px 8px; }
+.junk-table td { padding: 5px 8px; line-height: 1.35; vertical-align: top; }
+.junk-face { white-space: nowrap; color: #6a6a6a; }
+.junk-name { font-weight: 600; }
+.junk-cost, .junk-weight { text-align: center; white-space: nowrap; }
+.junk-salv { font-size: .8rem; }
+.junk-extra { color: #4a6b3a; white-space: nowrap; }
+.junk-or { color: #8a5a2b; font-size: .76rem; text-transform: uppercase; }
+.junk-none { color: #999; }
+
+/* переход по ссылке #junk_… из рецепта или материала */
+tr[id^="junk_"] { scroll-margin-top: 110px; }
+tr[id^="junk_"]:target > td { background: #fff3cf; }
+tr[id^="junk_"]:target > td:first-child { box-shadow: inset 3px 0 0 #c9a227; }
+
+/* вариант раскладки: таблицы в один поток (порядок книжный, ничего не рвётся) */
+.junk--stack .junk-grid { grid-template-columns: 1fr; }
+.junk--stack .junk-block { margin-bottom: 1.4rem; }
