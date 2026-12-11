@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
-PAD = 0.04          # поля вокруг предмета — 4% от большей стороны
+PAD = 0.06          # поля вокруг предмета — 6% от большей стороны
 THRESH = 12         # насколько пиксель должен отличаться от белого
 
 
@@ -28,11 +28,16 @@ def flatten(im):
     return im.convert('RGB')
 
 
+WHITE_MIN = 246     # пиксель светлее этого по всем каналам — считаем бумагой
+OBJ_MIN = 200       # темнее этого — точно предмет (светлее: пыль, царапины, зерно)
+
+
 def make_transparent(im):
     """Белый фон → альфа-канал, чтобы предмет стоял на кремовой бумаге сайта.
 
-    Прозрачность нарастает мягко (232…252), иначе по контуру остаётся
-    белая кайма от сглаживания.
+    Бумага у генерации не чисто белая (242…255 с зерном), поэтому сначала
+    всё светлее WHITE_MIN выравниваем в чистый белый, и только потом
+    вырезаем по порогу: иначе зерно даёт серую дымку поверх кремового фона.
     """
     im = im.convert('RGB')
     px = im.load()
@@ -41,19 +46,22 @@ def make_transparent(im):
     for y in range(im.height):
         for x in range(im.width):
             r, g, b = px[x, y]
-            light = min(r, g, b)
-            if light >= 252:
-                continue
-            a = 255 if light <= 232 else int(255 * (252 - light) / 20)
-            dst[x, y] = (r, g, b, a)
+            if min(r, g, b) >= WHITE_MIN:
+                continue                      # бумага — прозрачно
+            dst[x, y] = (r, g, b, 255)
     return out
 
 
 def content_box(im):
-    """bbox всего, что отличается от белого; None — если картинка пустая."""
-    white = Image.new('RGB', im.size, (255, 255, 255))
-    diff = ImageChops.difference(im, white).convert('L')
-    mask = diff.point(lambda p: 255 if p > THRESH else 0)
+    """bbox самого предмета; None — если картинка пустая.
+
+    Считаем только плотные пиксели (темнее OBJ_MIN): редкие царапины и зерно
+    бумаги по краям кадра не должны растягивать рамку — иначе предмет
+    выглядит мелким на странице.
+    """
+    r, g, b = im.split()
+    dark = ImageChops.darker(ImageChops.darker(r, g), b)
+    mask = dark.point(lambda p: 255 if p < OBJ_MIN else 0)
     return mask.getbbox()
 
 
@@ -65,6 +73,8 @@ def main():
     ap.add_argument('--height', type=int, default=1200)
     ap.add_argument('--transparent', action='store_true',
                     help='сделать белый фон прозрачным (для страниц на кремовой бумаге)')
+    ap.add_argument('--webp', action='store_true',
+                    help='сохранить в WebP (в 3–4 раза легче PNG)')
     ap.add_argument('--keep-margin', action='store_true',
                     help='не обрезать поле (если предмет уже по центру с нужными полями)')
     args = ap.parse_args()
@@ -88,10 +98,13 @@ def main():
 
     out_dir = ROOT / 'images' / args.section
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / (args.alias + '.png')
+    out = out_dir / (args.alias + ('.webp' if args.webp else '.png'))
     if args.transparent:
         im = make_transparent(im)
-    im.save(out, 'PNG', optimize=True)
+    if args.webp:
+        im.save(out, 'WEBP', quality=88, method=6)
+    else:
+        im.save(out, 'PNG', optimize=True)
     kb = out.stat().st_size / 1024
     print('%s → %s  %dx%d, %.0f КБ%s' % (src.name, out.relative_to(ROOT), im.width, im.height,
                                         kb, ', фон прозрачный' if args.transparent else ''))

@@ -55,7 +55,7 @@ h3.sec{font-size:22px}
 
 /* --- картинка --- */
 .hero-img img{display:block;margin:0 auto;max-width:100%;height:auto}
-@media(min-width:992px){.hero-img img{max-width:440px;max-height:620px;width:auto}}
+@media(min-width:992px){.hero-img img{max-width:560px;max-height:620px;width:auto}}
 
 /* --- карточка части: левый столбец чёрный/белый, правый кремовый --- */
 .part-cell{text-align:center}
