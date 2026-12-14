@@ -372,8 +372,8 @@ def validate(c):
             e.append('trait: нужен ref либо name')
     for key in ('loot', 'lore', 'attrs', 'vitals', 'attacks', 'traits', 'skills', 'name'):
         blob = json.dumps(c.get(key, ''), ensure_ascii=False)
-        if re.search(r'<(?!/?a[ >]|/?b>|/?i>|/?span|/?br|/?p>|img )', blob):
-            e.append('%s: HTML допустим только в loot/lore и только теги a,b,i,span,br,p,img' % key)
+        if re.search(r'<(?!/?a[ >]|/?b>|/?strong>|/?i>|/?span|/?br|/?p>|img )', blob):
+            e.append('%s: HTML допустим только в loot/lore и только теги a,b,strong,i,span,br,p,img' % key)
     return e
 
 
