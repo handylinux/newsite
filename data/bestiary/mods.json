@@ -1,0 +1,49 @@
+{
+ "_comment": "Числовые поправки от особенностей. Ключ — ref из traits.json. Используется сверкой (tools/rules_audit.py) и может использоваться вёрсткой.",
+ "_fields": {
+  "hp_per_level": "прибавка к ОЗ за каждый уровень",
+  "hp_formula": "half — ОЗ = ТЕЛО + ½ уровня",
+  "defence": "поправка к Защите",
+  "attr": "подмена атрибута (СИЛ силовой брони)",
+  "resist": "прибавка к СУ по видам урона",
+  "immune": "виды урона, к которым существо получает иммунитет"
+ },
+ "big": {
+  "hp_per_level": 1,
+  "defence": -1
+ },
+ "big_f": {
+  "hp_per_level": 1,
+  "defence": -1
+ },
+ "small": {
+  "hp_formula": "half",
+  "defence": 1
+ },
+ "power_armor": {
+  "attr": {
+   "СИЛ": 11
+  }
+ },
+ "barbarian": {
+  "resist": {
+   "ФИЗ. СУ": 2,
+   "ЭНЕРГО. СУ": 2
+  }
+ },
+ "poison_immunity": {
+  "immune": [
+   "ЯД СУ"
+  ]
+ },
+ "rad_immunity": {
+  "immune": [
+   "РАД. СУ"
+  ]
+ },
+ "atom_glow": {
+  "resist": {
+   "РАД. СУ": 2
+  }
+ }
+}

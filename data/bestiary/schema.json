@@ -1,0 +1,479 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://fallout2d20.na4u.ru/schema/bestiary-card.json",
+ "title": "Карточка существа Fallout 2d20",
+ "description": "Одна статья = одно существо. Порядок секций на странице задаёт генератор (атрибуты → навыки → ОЗ/инициатива/защита → вес/бонус/удача → СУ → атаки → особенности → добыча → лор), в JSON он не важен: массивы можно писать в любом порядке. Партия для заполнения передаётся как {\"creatures\": [ … ]}.",
+ "type": "object",
+ "properties": {
+  "creatures": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/definitions/card"
+   }
+  }
+ },
+ "required": [
+  "creatures"
+ ],
+ "additionalProperties": false,
+ "definitions": {
+  "card": {
+   "type": "object",
+   "required": [
+    "alias",
+    "name",
+    "passport",
+    "vitals",
+    "attrs",
+    "attacks"
+   ],
+   "properties": {
+    "alias": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]*$",
+     "description": "Слаг статьи = адрес на сайте. У существующих статей НЕ меняется, у новых — латиницей через дефис."
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "human",
+      "creature"
+     ],
+     "description": "Тип карточки. human — 7 атрибутов SPECIAL, навыки, вес/бонус/удача. creature — 5 атрибутов ТЕЛО…ПРОЧЕЕ, без навыков и веса. Генератор выводит секции по наличию данных, поле справочное."
+    },
+    "name": {
+     "type": "string",
+     "description": "Заголовок статьи так, как печатается в книге (капсом): «КОГОТЬ СМЕРТИ», «Рейдер-Босс»."
+    },
+    "passport": {
+     "type": "object",
+     "required": [
+      "level",
+      "type",
+      "rank"
+     ],
+     "properties": {
+      "level": {
+       "type": [
+        "integer",
+        "string"
+       ],
+       "description": "Уровень существом числом",
+       "examples": [
+        11
+       ]
+      },
+      "type": {
+       "type": "string",
+       "description": "Тип как в книге",
+       "examples": [
+        "Мутировавшая Рептилия",
+        "Человек Рейдер",
+        "Робот"
+       ]
+      },
+      "rank": {
+       "type": "string",
+       "enum": [
+        "Обычное существо",
+        "Обычный персонаж",
+        "Основной персонаж",
+        "Известный персонаж"
+       ],
+       "description": "Ранг по книге"
+      },
+      "xp": {
+       "type": [
+        "string",
+        "integer"
+       ],
+       "description": "Опыт: «81 XP» или 81 — генератор допишет XP",
+       "examples": [
+        "81 XP",
+        81
+       ]
+      }
+     },
+     "additionalProperties": false
+    },
+    "img": {
+     "type": "string",
+     "description": "Путь к картинке: /images/hero/<alias>.webp. Пустая строка — слот остаётся с заглушкой.",
+     "examples": [
+      "/images/hero/kogot-smerti.webp",
+      ""
+     ]
+    },
+    "attrs": {
+     "type": "array",
+     "minItems": 1,
+     "description": "Атрибуты парами [подпись, значение]. Люди — 7 SPECIAL: СИЛ ВОС ВЫН ХАР ИНТ ЛОВ УДЧ. Существа — 5: ТЕЛО РАЗУМ Б.БОЙ Д.БОЙ ПРОЧЕЕ. Выводятся горизонтально полосами.",
+     "items": {
+      "$ref": "#/definitions/pair"
+     }
+    },
+    "skills": {
+     "type": "array",
+     "description": "Только люди. Сетка 2 колонки; нечётное число — норма, правая половина последней строки остаётся пустой.",
+     "items": {
+      "$ref": "#/definitions/skill"
+     }
+    },
+    "vitals": {
+     "type": "array",
+     "minItems": 1,
+     "description": "Строго в порядке ОЗ → ИНИЦИАТИВА → ЗАЩИТА.",
+     "items": {
+      "$ref": "#/definitions/pair"
+     },
+     "examples": [
+      [
+       [
+        "ОЗ",
+        "20"
+       ],
+       [
+        "ИНИЦИАТИВА",
+        "14"
+       ],
+       [
+        "ЗАЩИТА",
+        "2"
+       ]
+      ]
+     ]
+    },
+    "extra": {
+     "type": "array",
+     "description": "Только люди, порядок: ПЕРЕНОСИМЫЙ ВЕС → БОНУС Б.БОЯ → ОЧКИ УДАЧИ.",
+     "items": {
+      "$ref": "#/definitions/pair"
+     }
+    },
+    "resist": {
+     "type": "array",
+     "description": "Сопротивления по порядку ФИЗ. СУ → ЭНЕРГО. СУ → РАД. СУ → ЯД СУ. Значение — строка или список локаций.",
+     "items": {
+      "type": "array",
+      "items": [
+       {
+        "type": "string"
+       },
+       {
+        "$ref": "#/definitions/resistValue"
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "attacks": {
+     "type": "array",
+     "description": "1 атака = 1 строка карточки. Атак может быть сколько угодно.",
+     "items": {
+      "$ref": "#/definitions/attack"
+     }
+    },
+    "traits": {
+     "type": "array",
+     "description": "1 особенность = 1 строка карточки. По максимуму полный текст, ничего не обрезать.",
+     "items": {
+      "$ref": "#/definitions/trait"
+     }
+    },
+    "loot": {
+     "type": "string",
+     "description": "Блок «Добыча» — просто текст, без режимов. Разрешён ограниченный HTML: <a>, <b>, <i>, <span>, <br>. Кубик — <img class=\"cd-die\" src=\"/images/CD.png\" alt=\"КД\">."
+    },
+    "lore": {
+     "type": "string",
+     "description": "Лор под карточкой, ряд на 12 колонок. HTML: <p>, <b>, <i>, <a>."
+    },
+    "_source": {
+     "type": "object",
+     "description": "Служебное: id/catid статьи на сайте. Для новых статей не нужно.",
+     "properties": {
+      "id": {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      "catid": {
+       "type": [
+        "integer",
+        "string"
+       ]
+      }
+     }
+    },
+    "_book_fix": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Служебное: исправленные по правилам системы места книги (опечатки)."
+    },
+    "_dropped": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Служебное: особенности, снятые при разборе книги."
+    },
+    "_issues": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Служебное: замечания по карточке."
+    },
+    "_zu_book": {
+     "type": "object",
+     "description": "Служебное: печатные ЗУ книги, если расходятся с расчётом."
+    }
+   },
+   "additionalProperties": false
+  },
+  "pair": {
+   "type": "array",
+   "description": "[подпись, значение]. Подпись печатается капсом в чёрной шапке, значение — обычным начертанием.",
+   "items": [
+    {
+     "type": "string",
+     "minLength": 1
+    },
+    {
+     "type": [
+      "string",
+      "number"
+     ]
+    }
+   ],
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "resistValue": {
+   "description": "Строка («Иммунитет», «0») либо список локаций — каждая печатается отдельной строкой в своей ячейке.",
+   "oneOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "v"
+      ],
+      "properties": {
+       "v": {
+        "type": "string",
+        "description": "Значение СУ: «6», «Иммунитет», «0»"
+       },
+       "loc": {
+        "type": "string",
+        "description": "Зона: «Везде», «Руки, Тело», «Ноги»"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "trait": {
+   "description": "Особенность. Предпочтительно ref — полный книжный текст берётся из библиотеки data/bestiary/traits.json (одна запись обслуживает всех; {name} — название существа, {name_gent} — родительный падеж). name+text — когда текст уникален для существа. Сокращать текст нельзя.",
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "ref"
+     ],
+     "properties": {
+      "ref": {
+       "type": "string",
+       "enum": [
+        "aggressive",
+        "aliens",
+        "atom_glow",
+        "barbarian",
+        "big",
+        "big_f",
+        "burrow",
+        "burrow_scorpion",
+        "chain_that_binds",
+        "disease_immunity",
+        "dive_bomb",
+        "fear_immunity",
+        "fear_immunity_m",
+        "flight",
+        "full_of_action",
+        "ghoul",
+        "glow",
+        "huge_strength",
+        "institute_access",
+        "keen_senses",
+        "lab_coat",
+        "leader",
+        "master_trader",
+        "mini_nuke_bomb",
+        "mister_gutsy",
+        "mister_handy",
+        "night_vision",
+        "pilot_vertibird",
+        "playing_dead",
+        "poison_immunity",
+        "power_armor",
+        "prewar_expertise",
+        "protektron_lasers",
+        "protektron_overdrive",
+        "pulsing_radiation",
+        "rad_immunity",
+        "radio_broadcast",
+        "rend",
+        "robot",
+        "robot_body",
+        "robot_synths",
+        "salvage_10mm",
+        "salvage_556",
+        "salvage_laser",
+        "self_destruct",
+        "shop",
+        "small",
+        "stealthy",
+        "summon_larvae",
+        "swimmer",
+        "synth_gen3",
+        "underground_agent",
+        "vulnerable_muzzle",
+        "vulnerable_muzzle_f",
+        "warning_howl",
+        "weak_body",
+        "weak_head",
+        "wear_out",
+        "wear_out_pistol",
+        "wear_out_rifle",
+        "well_equipped_7",
+        "well_equipped_8",
+        "wild"
+       ]
+      }
+     },
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "required": [
+      "name"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Как печатать — капсом, как в книге",
+       "examples": [
+        "РАЗДИРАНИЕ",
+        "МАЛЕНЬКИЙ"
+       ]
+      },
+      "text": {
+       "type": "string",
+       "description": "Полный книжный текст без сокращений. Допустимы {name}, {name_gent}, {alias}."
+      }
+     },
+     "additionalProperties": false
+    }
+   ]
+  },
+  "attack": {
+   "type": "object",
+   "required": [
+    "name",
+    "check"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Название капсом",
+     "examples": [
+      "КОГТИ",
+      "ОХОТНИЧЬЯ ВИНТОВКА"
+     ]
+    },
+    "check": {
+     "type": "string",
+     "description": "Проверка капсом: АТРИБУТ + НАВЫК",
+     "examples": [
+      "ТЕЛО + Б. БОЙ",
+      "ЛОВ + СТРЕЛКОВОЕ ОРУЖИЕ"
+     ]
+    },
+    "zu": {
+     "type": "string",
+     "description": "ЗУ = сумма атрибута и навыка, заявленных в проверке атаки (атрибут + навык). Печатные ЗУ книги содержат опечатки и не используются: расхождения фиксируются в _zu_book/_book_fix. Пустая строка только если проверки у атаки нет.",
+     "examples": [
+      "14",
+      "6"
+     ]
+    },
+    "dmg": {
+     "type": "string",
+     "description": "Урон в КД — печатается жирным перед кубиком",
+     "examples": [
+      "6",
+      "4"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "description": "Тип урона как в книге",
+     "examples": [
+      "Проникающий Физический урон",
+      "Оглушающий Физический урон",
+      "Радиационный урон"
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "description": "Свойства через запятую после урона. Словарь книги: Дистанция Бл / Ср / Дл, Метательное, Двуручное, Взрыв, Скорострельность N, Вплотную, Ненадёжный, Неточный, Точный, Пробивающий.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "_zu_book": {
+     "type": "string",
+     "description": "Служебное: ЗУ, напечатанное в книге, если оно расходится с расчётом."
+    }
+   },
+   "additionalProperties": false
+  },
+  "skill": {
+   "type": "object",
+   "required": [
+    "name",
+    "value"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Название навыка как в книге, не капсом"
+    },
+    "value": {
+     "type": "string",
+     "description": "Значение или прочерк",
+     "examples": [
+      "2",
+      "-"
+     ]
+    },
+    "tagged": {
+     "type": "boolean",
+     "description": "Отмеченный навык: печатается ■ и попадает в сноску",
+     "default": false
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

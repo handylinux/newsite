@@ -1,0 +1,28 @@
+{
+  "name": "АГЕНТ ПОДЗЕМКИ",
+  "attrs": [],
+  "vitals": [],
+  "resist": [],
+  "extra": [],
+  "skills": [],
+  "attacks": [],
+  "traits": [],
+  "loot": "",
+  "lore": "",
+  "passport": {
+    "level": 7,
+    "type": "Человек",
+    "rank": "Обычный персонаж",
+    "xp": "39 XP"
+  },
+  "kind": "creature",
+  "_book": {
+    "page": 84,
+    "block": 52
+  },
+  "_issues": [
+    "атрибуты 0/5",
+    "витали 0/3",
+    "СУ 0/4"
+  ]
+}

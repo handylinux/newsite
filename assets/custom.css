@@ -1439,6 +1439,19 @@ h4.art-line-below{
     .vitrina-4 .v-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
+
+/* ===== отступы секций в статьях каталога ===== */
+/* Структура статьи — блоки по границам:
+   1) заголовок  2) строка «картинка + описание» (6+6)  3) врезка .note-block  4) таблица.
+   Отступы считаются МЕЖДУ БЛОКАМИ, от границы блока, а не от последней строки текста:
+   24 px от строки 6+6 до врезки и 24 px от врезки до таблицы.
+   Строки .row в этом шаблоне идут с отрицательным margin -15px, поэтому в CSS
+   к 24 прибавлены эти 15: 39 - 15 гуттера = 24 визуально. */
+.catalog:not(.origins-article) .note-block {
+  margin-top: 39px;
+  margin-bottom: 39px;
+}
+
 /* --- карточка img+fulltext: таблица рецепта внутри карточки витрины --- */
 .v-card__body{margin-top:10px}
 .v-card__body .hstat-table{font-size:12.5px}
@@ -1446,3 +1459,349 @@ h4.art-line-below{
 .v-card__body .hstat-table td{padding:4px 6px}
 .v-card__body .hstat-table td p.ing{margin:0 0 2px}
 .v-card__body .hstat-table td p.ing:last-child{margin-bottom:0}
+
+/* ================= БЕСТИАРИЙ: КАРТОЧКА (bestiary.css) ================= */
+/* ============================================================================
+   БЕСТИАРИЙ — карточка существа (утверждённый шаблон 2026-12-12)
+   Одна статья = одно существо. Классы .bst*; стили добавляются в custom.css.
+   Лист: между ячейками границ нет, тон чередуется; у чёрных шапок белые волоски.
+   ========================================================================== */
+
+.bst .bst-passport { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: #3a3a3a; }
+.bst .bst-hero img { display: block; width: 100%; max-height: 380px; object-fit: contain; }
+.bst .bst-hero-empty {
+    min-height: 140px; border: 1px dashed #b9ab8c; border-radius: 6px; color: #b9ab8c;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+
+/* лист: секции в своих контейнерах, зазор 8 px */
+.bst .bst-sheet { display: flex; flex-direction: column; gap: 8px; }
+.bst .bst-sec {
+    display: grid; grid-template-columns: var(--cols, repeat(var(--n, 1), minmax(0, 1fr)));
+    gap: 0; border-radius: 2px; overflow: hidden;
+}
+.bst .bst-c {
+    background: #FFF9EC; padding: 5px 6px; font-size: 12.5px; line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.bst .bst-th {
+    background: #000; color: #fff; font-weight: 600; font-size: 10.5px; letter-spacing: 0;
+    text-transform: uppercase; text-align: center; padding: 6px 3px; line-height: 1.25;
+}
+.bst .bst-th + .bst-th { border-left: 1px solid #fff; }   /* границы только у чёрных */
+.bst .bst-bar {
+    grid-column: 1 / -1; background: #000; color: #fff; font-weight: 600; font-size: 12.5px;
+    letter-spacing: 0; text-transform: uppercase; padding: 6px 9px; text-align: center;
+}
+.bst .bst-v { text-align: center; font-weight: 400; font-size: 13px; }
+.bst .bst-v-sm { font-size: 11px; line-height: 1.2; }
+.bst .bst-v-multi { font-size: 10.5px; line-height: 1.3; padding: 6px 4px; }
+.bst .bst-v-multi .bst-line { display: block; }
+.bst .bst-v-multi i { font-style: normal; color: #5d5548; font-size: 9.5px; }
+.bst .bst-z-a { background: #FFEBCD; }
+.bst .bst-z-b { background: #FFCC99; }
+.bst .bst-pad { background: #FFF9EC; }
+.bst .bst-pad-wide { grid-column: 1 / 3; }
+.bst .bst-note { font-size: 10px; color: #6b6154; display: flex; align-items: center; }
+.bst .bst-star { color: #B15B23; font-style: normal; font-size: 9px; margin-left: 2px; vertical-align: 1px; }
+.bst .bst-note .bst-star { margin-left: 0; margin-right: 2px; }
+
+/* навыки: значение прижато к правому краю своей половины, границы нет */
+.bst .bst-sk-v { text-align: right; padding-right: 9px; }
+.bst .bst-sk-note { justify-content: flex-start; padding: 6px 8px; }
+
+/* атаки и особенности: одна запись — одна строка */
+.bst .bst-b {
+    display: inline-block; width: 6px; height: 6px; background: #B15B23;
+    margin-right: 6px; vertical-align: 1px;
+}
+.bst .bst-a-name { display: block; font-weight: 700; }
+.bst .bst-a-dmg { display: block; margin-top: 2px; }
+.bst .bst-a-dmg b { font-size: 13.5px; }
+.bst .bst-zu {
+    background: #000; color: #fff; font-size: 10px; font-weight: 600;
+    padding: 1px 4px; border-radius: 2px; white-space: nowrap;
+}
+.bst .bst-tags { color: #5d5548; }
+.bst .bst .cd-die, .bst .cd-die { height: 1.05em; width: auto; vertical-align: -.16em; margin: 0 1px; }
+
+.bst .bst-lore { margin-top: 14px; }
+.bst .bst-lore .descr { margin: 0; font-size: 14px; line-height: 1.55; }
+
+/* планшет и шире: шапки того же кегля, что таблицы сайта */
+@media (min-width: 768px) {
+    .bst .bst-th { font-size: 14px; letter-spacing: 0; padding: 7px 4px; }
+    .bst .bst-bar { font-size: 14px; letter-spacing: 0; padding: 8px 11px; }
+}
+
+/* широкий экран */
+@media (min-width: 992px) {
+    .bst .bst-sheet-col { display: flex; justify-content: flex-end; }
+    .bst .bst-sheet { width: 100%; max-width: 430px; }
+    .bst .bst-hero img { max-height: 420px; }
+    .bst .bst-c { padding: 6px 9px; font-size: 13px; }
+    .bst .bst-v { font-size: 13.5px; }
+    .bst .bst-v-multi { font-size: 11px; padding: 7px 5px; }
+    .bst .bst-a-dmg b { font-size: 15px; }
+}
+
+/* ============================================================================
+   БЕСТИАРИЙ — карточка существа (утверждённый шаблон 2026-12-12)
+   Одна статья = одно существо. Классы .bst*; стили добавляются в custom.css.
+   Лист: между ячейками границ нет, тон чередуется; у чёрных шапок белые волоски.
+   ========================================================================== */
+
+.bst .bst-passport { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: #3a3a3a; }
+.bst .bst-hero img { display: block; width: 100%; max-height: 380px; object-fit: contain; }
+.bst .bst-hero-empty {
+    min-height: 140px; border: 1px dashed #b9ab8c; border-radius: 6px; color: #b9ab8c;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+
+/* лист: секции в своих контейнерах, зазор 8 px */
+.bst .bst-sheet { display: flex; flex-direction: column; gap: 8px; }
+.bst .bst-sec {
+    display: grid; grid-template-columns: var(--cols, repeat(var(--n, 1), minmax(0, 1fr)));
+    gap: 0; border-radius: 2px; overflow: hidden;
+}
+.bst .bst-c {
+    background: #FFF9EC; padding: 5px 6px; font-size: 12.5px; line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.bst .bst-th {
+    background: #000; color: #fff; font-weight: 600; font-size: 11.5px; letter-spacing: 0;
+    text-transform: uppercase; text-align: center; padding: 6px 2px; line-height: 1.25;
+    white-space: nowrap;
+}
+.bst .bst-th + .bst-th { border-left: 1px solid #fff; }   /* границы только у чёрных */
+.bst .bst-su { font-size: .7em; }   /* «СУ» в заголовках сопротивлений — мельче, чтобы не ломалось */
+.bst .bst-bar {
+    grid-column: 1 / -1; background: #000; color: #fff; font-weight: 600; font-size: 12.5px;
+    letter-spacing: 0; text-transform: uppercase; padding: 6px 9px; text-align: center;
+}
+.bst .bst-v { text-align: center; font-weight: 400; font-size: 13px; }
+.bst .bst-v-sm { font-size: 11px; line-height: 1.2; }
+.bst .bst-v-multi { font-size: 10.5px; line-height: 1.3; padding: 6px 4px; }
+.bst .bst-v-multi .bst-line { display: block; }
+.bst .bst-v-multi i { font-style: normal; color: #5d5548; font-size: 9.5px; }
+.bst .bst-z-a { background: #FFEBCD; }
+.bst .bst-z-b { background: #FFCC99; }
+.bst .bst-pad { background: #FFF9EC; }
+.bst .bst-pad-wide { grid-column: 1 / 3; }
+.bst .bst-note { font-size: 10px; color: #6b6154; display: flex; align-items: center; }
+.bst .bst-star { color: #B15B23; font-style: normal; font-size: 9px; margin-left: 2px; vertical-align: 1px; }
+.bst .bst-note .bst-star { margin-left: 0; margin-right: 2px; }
+
+/* навыки: значение прижато к правому краю своей половины, границы нет */
+.bst .bst-sk-v { text-align: right; padding-right: 9px; }
+.bst .bst-sk-note { justify-content: flex-start; padding: 6px 8px; }
+
+/* атаки и особенности: одна запись — одна строка */
+.bst .bst-b {
+    display: inline-block; width: 6px; height: 6px; background: #B15B23;
+    margin-right: 6px; vertical-align: 1px;
+}
+.bst .bst-a-name { display: block; font-weight: 700; }
+.bst .bst-a-dmg { display: block; margin-top: 2px; }
+.bst .bst-a-dmg b { font-size: 13.5px; }
+.bst .bst-zu {
+    background: #000; color: #fff; font-size: 10px; font-weight: 600;
+    padding: 1px 4px; border-radius: 2px; white-space: nowrap;
+}
+.bst .bst-tags { color: #5d5548; }
+.bst .bst .cd-die, .bst .cd-die { height: 1.05em; width: auto; vertical-align: -.16em; margin: 0 1px; }
+
+.bst .bst-lore { margin-top: 14px; }
+.bst .bst-lore .descr { margin: 0; font-size: 14px; line-height: 1.55; }
+
+/* широкий экран */
+@media (min-width: 992px) {
+    .bst .bst-sheet-col { display: flex; justify-content: flex-end; }
+    .bst .bst-sheet { width: 100%; max-width: 430px; }
+    .bst .bst-hero img { max-height: 420px; }
+    .bst .bst-c { padding: 6px 9px; font-size: 13px; }
+    .bst .bst-th { font-size: 14px; letter-spacing: 0; padding: 7px 4px; }
+    .bst .bst-bar { font-size: 14px; letter-spacing: 0; padding: 8px 11px; }
+    .bst .bst-v { font-size: 13.5px; }
+    .bst .bst-v-multi { font-size: 11px; padding: 7px 5px; }
+    .bst .bst-a-dmg b { font-size: 15px; }
+}
+
+/* ============================================================================
+   БЕСТИАРИЙ — карточка существа (утверждённый шаблон 2026-12-12)
+   Одна статья = одно существо. Классы .bst*; стили добавляются в custom.css.
+   Лист: между ячейками границ нет, тон чередуется; у чёрных шапок белые волоски.
+   ========================================================================== */
+
+.bst .bst-passport { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: #3a3a3a; }
+.bst .bst-hero img { display: block; width: 100%; max-height: 380px; object-fit: contain; }
+.bst .bst-hero-empty {
+    min-height: 140px; border: 1px dashed #b9ab8c; border-radius: 6px; color: #b9ab8c;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+
+/* лист: секции в своих контейнерах, зазор 8 px */
+.bst .bst-sheet { display: flex; flex-direction: column; gap: 8px; }
+.bst .bst-sec {
+    display: grid; grid-template-columns: var(--cols, repeat(var(--n, 1), minmax(0, 1fr)));
+    gap: 0; border-radius: 2px; overflow: hidden;
+}
+.bst .bst-c {
+    background: #FFF9EC; padding: 5px 6px; font-size: 12.5px; line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.bst .bst-th {
+    background: #000; color: #fff; font-weight: 600; font-size: 10.5px; letter-spacing: .01em;
+    text-transform: uppercase; text-align: center; padding: 6px 3px; line-height: 1.25;
+}
+.bst .bst-th + .bst-th { border-left: 1px solid #fff; }   /* границы только у чёрных */
+.bst .bst-bar {
+    grid-column: 1 / -1; background: #000; color: #fff; font-weight: 600; font-size: 11.5px;
+    letter-spacing: .02em; text-transform: uppercase; padding: 6px 9px; text-align: center;
+}
+.bst .bst-v { text-align: center; font-weight: 400; font-size: 13px; }
+.bst .bst-v-sm { font-size: 11px; line-height: 1.2; }
+.bst .bst-v-multi { font-size: 10.5px; line-height: 1.3; padding: 6px 4px; }
+.bst .bst-v-multi .bst-line { display: block; }
+.bst .bst-v-multi i { font-style: normal; color: #5d5548; font-size: 9.5px; }
+.bst .bst-z-a { background: #FFEBCD; }
+.bst .bst-z-b { background: #FFCC99; }
+.bst .bst-pad { background: #FFF9EC; }
+.bst .bst-pad-wide { grid-column: 1 / 3; }
+.bst .bst-note { font-size: 10px; color: #6b6154; display: flex; align-items: center; }
+.bst .bst-star { color: #B15B23; font-style: normal; font-size: 9px; margin-left: 2px; vertical-align: 1px; }
+.bst .bst-note .bst-star { margin-left: 0; margin-right: 2px; }
+
+/* навыки: значение прижато к правому краю своей половины, границы нет */
+.bst .bst-sk-v { text-align: right; padding-right: 9px; }
+.bst .bst-sk-note { justify-content: flex-start; padding: 6px 8px; }
+
+/* атаки и особенности: одна запись — одна строка */
+.bst .bst-b {
+    display: inline-block; width: 6px; height: 6px; background: #B15B23;
+    margin-right: 6px; vertical-align: 1px;
+}
+.bst .bst-a-name { display: block; font-weight: 700; }
+.bst .bst-a-dmg { display: block; margin-top: 2px; }
+.bst .bst-a-dmg b { font-size: 13.5px; }
+.bst .bst-zu {
+    background: #000; color: #fff; font-size: 10px; font-weight: 600;
+    padding: 1px 4px; border-radius: 2px; white-space: nowrap;
+}
+.bst .bst-tags { color: #5d5548; }
+.bst .bst .cd-die, .bst .cd-die { height: 1.05em; width: auto; vertical-align: -.16em; margin: 0 1px; }
+
+.bst .bst-lore { margin-top: 14px; }
+.bst .bst-lore .descr { margin: 0; font-size: 14px; line-height: 1.55; }
+
+/* широкий экран */
+@media (min-width: 992px) {
+    .bst .bst-sheet-col { display: flex; justify-content: flex-end; }
+    .bst .bst-sheet { width: 100%; max-width: 430px; }
+    .bst .bst-hero img { max-height: 420px; }
+    .bst .bst-c { padding: 6px 9px; font-size: 13px; }
+    .bst .bst-th { font-size: 11.5px; letter-spacing: 0; padding: 7px 4px; }
+    .bst .bst-bar { font-size: 13px; letter-spacing: 0; padding: 8px 11px; }
+    .bst .bst-v { font-size: 13.5px; }
+    .bst .bst-v-multi { font-size: 11px; padding: 7px 5px; }
+    .bst .bst-a-dmg b { font-size: 15px; }
+}
+
+/* ============================================================================
+   БЕСТИАРИЙ — карточка существа (утверждённый шаблон 2026-12-12)
+   Одна статья = одно существо. Классы .bst*; стили добавляются в custom.css.
+   Лист: между ячейками границ нет, тон чередуется; у чёрных шапок белые волоски.
+   ========================================================================== */
+
+.bst .bst-passport { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: #3a3a3a; }
+.bst .bst-hero img { display: block; width: 100%; max-height: 380px; object-fit: contain; }
+.bst .bst-hero-empty {
+    min-height: 140px; border: 1px dashed #b9ab8c; border-radius: 6px; color: #b9ab8c;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+
+/* лист: секции в своих контейнерах, зазор 8 px */
+.bst .bst-sheet { display: flex; flex-direction: column; gap: 8px; }
+.bst .bst-sec {
+    display: grid; grid-template-columns: var(--cols, repeat(var(--n, 1), minmax(0, 1fr)));
+    gap: 0; border-radius: 2px; overflow: hidden;
+}
+.bst .bst-c {
+    background: #FFF9EC; padding: 5px 6px; font-size: 12.5px; line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.bst .bst-th {
+    background: #000; color: #fff; font-weight: 700; font-size: 9px; letter-spacing: .03em;
+    text-transform: uppercase; text-align: center; padding: 6px 3px;
+}
+.bst .bst-th + .bst-th { border-left: 1px solid #fff; }   /* границы только у чёрных */
+.bst .bst-bar {
+    grid-column: 1 / -1; background: #000; color: #fff; font-weight: 700; font-size: 10px;
+    letter-spacing: .09em; text-transform: uppercase; padding: 6px 9px; text-align: center;
+}
+.bst .bst-v { text-align: center; font-weight: 400; font-size: 13px; }
+.bst .bst-v-sm { font-size: 11px; line-height: 1.2; }
+.bst .bst-v-multi { font-size: 10.5px; line-height: 1.3; padding: 6px 4px; }
+.bst .bst-v-multi .bst-line { display: block; }
+.bst .bst-v-multi i { font-style: normal; color: #5d5548; font-size: 9.5px; }
+.bst .bst-z-a { background: #FFEBCD; }
+.bst .bst-z-b { background: #FFCC99; }
+.bst .bst-pad { background: #FFF9EC; }
+.bst .bst-pad-wide { grid-column: 1 / 3; }
+.bst .bst-note { font-size: 10px; color: #6b6154; display: flex; align-items: center; }
+.bst .bst-star { color: #B15B23; font-style: normal; font-size: 9px; margin-left: 2px; vertical-align: 1px; }
+.bst .bst-note .bst-star { margin-left: 0; margin-right: 2px; }
+
+/* навыки: значение прижато к правому краю своей половины, границы нет */
+.bst .bst-sk-v { text-align: right; padding-right: 9px; }
+.bst .bst-sk-note { justify-content: flex-start; padding: 6px 8px; }
+
+/* атаки и особенности: одна запись — одна строка */
+.bst .bst-b {
+    display: inline-block; width: 6px; height: 6px; background: #B15B23;
+    margin-right: 6px; vertical-align: 1px;
+}
+.bst .bst-a-name { display: block; font-weight: 700; }
+.bst .bst-a-dmg { display: block; margin-top: 2px; }
+.bst .bst-a-dmg b { font-size: 13.5px; }
+.bst .bst-zu {
+    background: #000; color: #fff; font-size: 10px; font-weight: 600;
+    padding: 1px 4px; border-radius: 2px; white-space: nowrap;
+}
+.bst .bst-tags { color: #5d5548; }
+.bst .bst .cd-die, .bst .cd-die { height: 1.05em; width: auto; vertical-align: -.16em; margin: 0 1px; }
+
+.bst .bst-lore { margin-top: 14px; }
+.bst .bst-lore .descr { margin: 0; font-size: 14px; line-height: 1.55; }
+
+/* широкий экран */
+@media (min-width: 992px) {
+    .bst .bst-sheet-col { display: flex; justify-content: flex-end; }
+    .bst .bst-sheet { width: 100%; max-width: 430px; }
+    .bst .bst-hero img { max-height: 420px; }
+    .bst .bst-c { padding: 6px 9px; font-size: 13px; }
+    .bst .bst-th { font-size: 9.5px; padding: 7px 4px; }
+    .bst .bst-bar { font-size: 10.5px; padding: 7px 11px; }
+    .bst .bst-v { font-size: 13.5px; }
+    .bst .bst-v-multi { font-size: 11px; padding: 7px 5px; }
+    .bst .bst-a-dmg b { font-size: 15px; }
+}
+
+
+/* ===== Заглушка портрета в витрине (без картинки) ===========================
+   Область портрета сохраняется для всех карточек: если PNG/WEBP не найден,
+   вместо картинки рисуется аккуратный пунктирный бокс с иконкой.
+   Кубик /images/CD.png и маскот перков в витрину больше не попадают. */
+.vitrina .v-card__media .v-card__img--empty {
+    width: min(100%, 220px);
+    height: 220px;
+    max-width: none;
+    max-height: none;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px dashed rgba(177, 91, 35, .55);
+    border-radius: 6px;
+    opacity: .7;
+}
+.vitrina .v-card__media .v-card__img--empty svg { width: 2rem; height: 2rem; }

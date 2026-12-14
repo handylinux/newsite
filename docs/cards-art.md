@@ -59,7 +59,10 @@ python3 tools/fetch_cards.py --category all --upload  # залить webp на �
 ```
 
 Шаблон витрины (`blog_showcase.php`) ищет картинку в порядке:
-`images/cards/<alias>.webp` → `images/<folder>/<alias>.png` → первое `<img>` из текста.
+`images/<полный путь категории>/<alias>.<ext>` (точный алиас) → «мягкое» совпадение имени
+в той же папке → `folder-<имя>` из класса меню → `images/cards/<alias>.webp` (легаси,
+не для бестиария) → первое `<img>` из текста (кроме `/images/CD.png` и маскота перков) →
+заглушка `.v-card__img--empty`. Подробно — `docs/art-paths.md`.
 
 ## Результат прогона (drinks + chems)
 

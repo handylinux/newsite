@@ -122,8 +122,37 @@ def check_text(recipe):
     return CRAFT_ATTRIBUTE
 
 
-def perks_text(recipe):
-    return ', '.join(recipe['perks'] or [])
+PERK_LEVELS = os.path.join(ROOT, 'overrides/perk-levels.json')
+
+
+def _perk_levels():
+    """Уровни по рангам: {'Бронник': [1, 5, 9, 13], ...}. Файл-справочник,
+    правится без кода: overrides/perk-levels.json."""
+    try:
+        with open(PERK_LEVELS, encoding='utf-8') as f:
+            return json.load(f)['perks']
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def perk_label(cell, levels=None):
+    """«Бронник 3» -> «Бронник 3 (уровень 10+)». Ячейка с двумя перками
+    («Кузнец 3, Наука! 1») остаётся как в книге — по решению владельца."""
+    if ',' in cell:
+        return cell
+    m = re.match(r'^(?P<name>.+?)\s+(?P<rank>\d+)$', cell.strip())
+    if not m:
+        return cell
+    rank_levels = (levels or _perk_levels()).get(m.group('name'), {}).get('levels') or []
+    rank = int(m.group('rank'))
+    if 0 < rank <= len(rank_levels):
+        return '%s (уровень %s+)' % (cell, rank_levels[rank - 1])
+    return cell
+
+
+def perks_text(recipe, levels=None):
+    levels = _perk_levels() if levels is None else levels
+    return ', '.join(perk_label(c, levels) for c in (recipe['perks'] or []))
 
 
 def render_recipe_table(recipe, book):

@@ -124,34 +124,145 @@ foreach ((array) ($sfxWords ?? []) as $vWord) {
                     }
                 }
 
-                $thumb = 'images/cards/' . $item->alias . '.webp';
-                $src  = $folder . '/' . $item->alias . '.png';
-                $path = JPATH_ROOT . '/' . $src;
-                if (is_file(JPATH_ROOT . '/' . $thumb)) {
-                    $src  = '/' . $thumb;
-                    $path = JPATH_ROOT . '/' . $thumb;
-                } elseif (!is_file($path)
-                    && preg_match('#<img[^>]+src="([^"]+)"#i', (string) $item->introtext, $mImg)) {
-                    $src  = $mImg[1];
-                    $path = JPATH_ROOT . '/' . ltrim($src, '/');
+                // Портрет ищем ПО ПОЛНОМУ ПУТИ КАТЕГОРИИ, повторяя дерево Joomla:
+                //   10-мм пистолет (снаряжение → оружие → стрелковое оружие)
+                //   → images/snaryazhenie/oruzhie/strelkovoe-oruzhie/10-mm-pistolet.png
+                //   Житель убежища (бестиарий → жители пустоши)
+                //   → images/bestiarij/zhiteli-pustoshi/zhitel-ubezhishcha.png
+                // Так одинаковые имена из разных разделов (перк «Стрелок» и NPC
+                // «Стрелок») физически не могут перепутаться.
+                // Внутри папки первой смотрим точный алиас, потом «мягкое» совпадение
+                // (10mm-pistol.png ≈ 10-mm-pistolet) — папка уже ограничена категорией,
+                // поэтому это безопасно.
+                // Дальше: папка из пункта меню (folder-<имя>), легаси images/cards/,
+                // первое <img> из текста (кроме служебных), заглушка.
+                $catPath  = trim((string) ($this->category->path ?? ''), '/');
+                $isBestiary = ($catPath !== '' && strpos($catPath . '/', 'bestiarij/') === 0);
+                $dirs = [];
+                if ($catPath !== '') {
+                    $dirs[] = 'images/' . $catPath;
                 }
+                if (!$isBestiary) {
+                    $dirs[] = $folder;
+                }
+                $exts = ['png', 'webp', 'jpg', 'jpeg']; // PNG главнее: рабочий формат владельца (прозрачный фон)
+                $norm = static function (string $v): string {
+                    return strtolower(preg_replace('/[^a-z0-9]+/i', '', $v));
+                };
+                $src  = '';
+                $path = '';
+                foreach ($dirs as $dir) {
+                    $dir  = rtrim($dir, '/');
+                    $absD = JPATH_ROOT . '/' . $dir;
+                    if (!is_dir($absD)) {
+                        continue;
+                    }
+                    // 1) точный алиас статьи
+                    foreach ($exts as $ext) {
+                        if (is_file($absD . '/' . $item->alias . '.' . $ext)) {
+                            $src  = '/' . $dir . '/' . $item->alias . '.' . $ext;
+                            $path = $absD . '/' . $item->alias . '.' . $ext;
+                            break 2;
+                        }
+                    }
+                    // 2) мягкое совпадение имени файла с алиасом
+                    $want = $norm($item->alias);
+                    foreach ((array) scandir($absD) as $f) {
+                        $ff = (string) $f;
+                        if ($ff === '.' || $ff === '..') {
+                            continue;
+                        }
+                        $pi = pathinfo($ff);
+                        if (!in_array(strtolower($pi['extension'] ?? ''), $exts, true)) {
+                            continue;
+                        }
+                        if ($norm($pi['filename'] ?? '') === $want) {
+                            $src  = '/' . $dir . '/' . $ff;
+                            $path = $absD . '/' . $ff;
+                            break 2;
+                        }
+                    }
+                }
+                // Защита от чужого арта: у бестиария картинка должна физически
+                // лежать внутри images/bestiarij/ — ссылка «наружу» игнорируется,
+                // иначе совпавший алиас (перк «Стрелок», происхождение «Синт»)
+                // подставит в карточку существа чужой рисунок.
+                if ($path !== '' && $isBestiary) {
+                    $real = realpath($path);
+                    $base = realpath(JPATH_ROOT . '/images/bestiarij');
+                    if ($real === false || $base === false || strpos($real, $base . '/') !== 0) {
+                        $src  = '';
+                        $path = '';
+                    }
+                }
+
+                // Витрина показывает ОБЛЕГЧЁННУЮ копию (thumb.php) для бестиария и
+                // снаряжения: мастер-оригинал не пережимаем, он нужен владельцу как есть.
+                // Остальные разделы (перки и прочее) — без изменений, оригиналом.
+                $srcOut = $src;
+                if ($path !== '') {
+                    $relPath = ltrim(str_replace('\\', '/', str_replace(JPATH_ROOT, '', $path)), '/');
+                    if (preg_match('#^images/(bestiarij|snaryazhenie)/#', $relPath)) {
+                        $srcOut = '/thumb.php?src=/' . $relPath . '&w=480';
+                    }
+                }
+
+                // Легаси-плоская папка: только там, где нет категорийного совпадения.
+                if ($path === '' && !$isBestiary && is_file(JPATH_ROOT . '/images/cards/' . $item->alias . '.webp')) {
+                    $src  = '/images/cards/' . $item->alias . '.webp';
+                    $path = JPATH_ROOT . '/images/cards/' . $item->alias . '.webp';
+                }
+                if ($path === '' && preg_match('#<img[^>]+src="([^"]+)"#i', (string) $item->introtext, $mImg)) {
+                    $inline = $mImg[1];
+                    if (!preg_match('#(?:^|/)(?:CD\.png|perks/images/default\.)#i', $inline)) {
+                        $inlinePath = JPATH_ROOT . '/' . ltrim($inline, '/');
+                        if (is_file($inlinePath)) {
+                            $src  = $inline;
+                            $path = $inlinePath;
+                        }
+                    }
+                }
+                ?>
+                <?php
+                // Крупные противники показываются крупнее: карта масштаба лежит в
+                // /vitrina-scale.json (алиас → множитель высоты кадра, 1.0 = как все).
+                if (!isset($GLOBALS['vScaleMap'])) {
+                    $GLOBALS['vScaleMap'] = [];
+                    $scaleFile = JPATH_ROOT . '/vitrina-scale.json';
+                    if (is_file($scaleFile)) {
+                        $scaleTmp = json_decode(@file_get_contents($scaleFile), true);
+                        if (is_array($scaleTmp)) {
+                            foreach ($scaleTmp as $sk => $sv) {
+                                if ($sk !== '' && $sk[0] !== '_' && is_numeric($sv)) {
+                                    $GLOBALS['vScaleMap'][(string) $sk] = (float) $sv;
+                                }
+                            }
+                        }
+                    }
+                }
+                $vScale = isset($GLOBALS['vScaleMap'][$item->alias])
+                    ? max(0.5, min(3.0, (float) $GLOBALS['vScaleMap'][$item->alias]))
+                    : 1.0;
                 ?>
                 <div class="v-card">
                     <h3 class="v-card__title">
                         <a href="<?php echo $link; ?>"><?php echo $this->escape($item->title); ?></a>
                     </h3>
 
-                    <?php if (is_file($path)) : ?>
-                    <div class="v-card__media">
+                    <div class="v-card__media"<?php if ($vScale != 1.0) : ?> style="aspect-ratio:1/<?php echo rtrim(rtrim(number_format(0.65 * $vScale, 3, '.', ''), '0'), '.'); ?>"<?php endif; ?>>
+                        <?php if (is_file($path)) : ?>
                         <a href="<?php echo $link; ?>">
                             <img class="v-card__img"
-                                 src="<?php echo $this->escape($src); ?>"
+                                 src="<?php echo $this->escape($srcOut); ?>"
                                  alt="<?php echo $this->escape($item->title); ?>"
                                  width="240" height="240"
                                  loading="lazy" decoding="async">
                         </a>
+                        <?php else : ?>
+                        <a class="v-card__img v-card__img--empty" href="<?php echo $link; ?>"
+                           aria-label="<?php echo $this->escape($item->title); ?>" tabindex="-1"><?php echo $vPlaceholder; ?></a>
+                        <?php endif; ?>
                     </div>
-                    <?php endif; ?>
 
                     <?php if ($vImgFull && $vBody !== '') : ?>
                     <div class="v-card__body"><?php echo $vBody; ?></div>
