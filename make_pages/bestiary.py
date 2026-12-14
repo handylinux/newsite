@@ -119,7 +119,9 @@ def substitute(text, card):
                        ('{name}', shown),
                        ('{alias}', card['alias'])):
         text = text.replace(key, value)
-    return text
+    # Existing trait-library entries use the textual abbreviation; publish the
+    # Joomla token instead so it renders as the combat die icon.
+    return re.sub(r'(\d+)\s*КД(?![А-Яа-яЁё])', r'\1 {/CD}', text)
 
 
 def load_library():
@@ -132,7 +134,8 @@ def load_library():
 
 LIBRARY = load_library()
 
-CD = '<img class="cd-die" src="/images/CD.png" alt="КД"> '
+# Joomla replaces this token with the combat die icon.
+CD = '{/CD} '
 
 
 # ── ячейки ───────────────────────────────────────────────────────────────────
@@ -348,8 +351,9 @@ def validate(c):
     for k in PASSPORT_KEYS:
         if not p.get(k):
             e.append('passport.%s: пусто' % k)
-    if p.get('rank') and p['rank'] not in ('Обычное существо', 'Обычный персонаж',
-                                           'Основной персонаж', 'Известный персонаж'):
+    if p.get('rank') and p['rank'] not in ('Обычное существо', 'Могучее существо',
+                                           'Легендарное существо', 'Обычный персонаж', 'Основной персонаж',
+                                           'Известный персонаж'):
         e.append('passport.rank: «%s» вне книжного списка' % p['rank'])
     for key in ('attrs', 'vitals', 'extra', 'resist'):
         for row in c.get(key) or []:
