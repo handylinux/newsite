@@ -153,6 +153,17 @@ node tools/shot_pages.js                       # out/shots/desk-*.png, mob-*.png
 node tools/shot_pages.js --only nyuka-kola --width 1440
 ```
 
+## Превью: поднять с нуля
+
+`out/`, `images/` и `node_modules` песочница не сохраняет — после перезапуска
+одна команда собирает всё заново (bootstrap в `out/vendor`, картинки из
+`art-local`, страницы напитков, готовый арт) и поднимает сервер:
+
+```bash
+tools/preview_up.sh              # собрать и открыть на 0.0.0.0:8123
+tools/preview_up.sh --no-serve   # только собрать
+```
+
 ## Арт предметов: поиск → выбор → своя генерация
 
 ```bash
